@@ -126,10 +126,6 @@ jobs:
           AI_PREVIEW: 'false'
         run: npm test
 
-      - name: Confirmar avanço dos diários após validar acervo
-        if: steps.validate_catalog.outcome == 'success' && env.PERSIST_STATE == 'true' && env.PENDING_DELIVERY_IDS == ''
-        run: node scripts/commit-gazette-cursors.mjs
-
       - name: Atualizar sessão criptografada
         id: encrypt_session
         if: always() && steps.restore_session.outcome == 'success'
@@ -146,18 +142,26 @@ jobs:
           if [ "${{ steps.encrypt_session.outcome }}" = "success" ]; then
             git add -- state/auth.enc state/auth.sha256
           fi
+          changed=false
+          persist_staged() {
+            if git diff --cached --quiet; then return; fi
+            git commit -m "$1 [skip ci]"
+            git -c rebase.autoStash=true pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+            changed=true
+          }
+          # Salvar os recibos mesmo se o push do acervo for recusado.
+          persist_staged "chore: salvar recibos e estado do radar"
           if [ "${{ steps.validate_catalog.outcome }}" = "success" ]; then
             git add -- data/catalogo
+            persist_staged "chore: salvar acervo validado do radar"
+            if [ -z "$PENDING_DELIVERY_IDS" ]; then
+              node scripts/commit-gazette-cursors.mjs
+              git add -- state/news-state.json
+              persist_staged "chore: confirmar avanço dos diários"
+            fi
           fi
-          if git diff --cached --quiet; then
-            echo "Nenhuma alteração de estado."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          git commit -m "chore: atualizar estado do radar [skip ci]"
-          git -c rebase.autoStash=true pull --rebase origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
 
       - name: Guardar relatórios de coleta
         if: always() && steps.freshness.outputs.run == 'true' && env.PENDING_DELIVERY_IDS == ''

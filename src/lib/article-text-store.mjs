@@ -1,6 +1,5 @@
+import { readArticleTexts, writeArticleTexts } from './article-text-files.mjs';
 import { createHash } from 'node:crypto';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import path from 'node:path';
 import { canonicalUrl } from './dedupe.mjs';
 
 // Preserve a complete reading without persisting obvious personal identifiers.
@@ -12,9 +11,7 @@ export function redactPublicText(value) {
 }
 
 export async function reuseArticleTexts(directory, items, { includeGazettes = false } = {}) {
-  let rows;
-  try { rows = (await readFile(path.join(directory, 'textos-artigos.ndjson'), 'utf8')).split(/\r?\n/).filter(Boolean).map(JSON.parse); }
-  catch (error) { if (error.code === 'ENOENT') return { items, reused: 0 }; throw error; }
+  const rows = await readArticleTexts(directory);
   const byUrl = new Map();
   for (const row of rows) {
     if (!row.texto || row.texto.length < 100 ||
@@ -45,10 +42,7 @@ export async function reuseArticleTexts(directory, items, { includeGazettes = fa
 // Keep the first complete reading; a later shorter response must not overwrite
 // evidence recovered or checked by an editor. Content changes need a new review.
 export async function persistArticleTexts(directory, items, now = new Date()) {
-  const file = path.join(directory, 'textos-artigos.ndjson');
-  let rows = [];
-  try { rows = (await readFile(file, 'utf8')).split(/\r?\n/).filter(Boolean).map(JSON.parse); }
-  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  const rows = await readArticleTexts(directory);
   const byId = new Map(rows.map((row) => [row.documento_id, row]));
   let added = 0;
   for (const item of items) {
@@ -68,10 +62,7 @@ export async function persistArticleTexts(directory, items, now = new Date()) {
       texto_sha256: createHash('sha256').update(texto).digest('hex'), texto });
     added += 1;
   }
-  if (added) {
-    await mkdir(directory, { recursive: true });
-    await writeFile(file, [...byId.values()].sort((a, b) => a.documento_id.localeCompare(b.documento_id))
-      .map(JSON.stringify).join('\n') + '\n', 'utf8');
-  }
+  if (added) await writeArticleTexts(directory, [...byId.values()]
+    .sort((a, b) => a.documento_id.localeCompare(b.documento_id)));
   return added;
 }

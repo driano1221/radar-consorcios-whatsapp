@@ -1,3 +1,4 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
 // Read-only replay: originals, complete readings and alternatives remain separate.
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { classifyItem } from '../src/lib/classifier.mjs';
@@ -21,7 +22,7 @@ if (historical) {
   const proof=inline(imports(source('event-proof.mjs')));
   classify=(await import(inline(imports(source('classifier.mjs').replace("from './event-proof.mjs'",`from '${proof}'`))))).classifyItem;
 }
-const archive = await rows('arquivo-coletas'), texts = await rows('textos-artigos');
+const archive = await rows('arquivo-coletas'), texts = await readArticleTexts('data/catalogo');
 const alternatives = await rows('fontes-alternativas'), reviews = await rows('revisoes-eventos');
 const byText = new Map(texts.map(t => [t.documento_id, t]));
 const byReview = new Map(reviews.map(r => [r.documento_id, r]));

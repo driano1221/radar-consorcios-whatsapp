@@ -1,3 +1,5 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
+import { fileURLToPath as articleDirectory } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -7,7 +9,7 @@ import { materializeDocumentActs } from '../src/lib/document-acts.mjs';
 import { buildDashboardData } from '../scripts/build-dashboard.mjs';
 import { applyAiReview, AI_PROMPT_VERSION } from '../src/lib/ai-review.mjs';
 const read=async name=>(await readFile(new URL(`../data/catalogo/${name}.ndjson`,import.meta.url),'utf8')).trim().split('\n').map(JSON.parse);
-const archive=await read('arquivo-coletas'), texts=await read('textos-artigos');
+const archive=await read('arquivo-coletas'), texts=await readArticleTexts(articleDirectory(new URL('../data/catalogo/', import.meta.url)));
 const reviews=await read('revisoes-eventos'), definitions=await read('atos-identificados');
 const pdf=await read('recuperacao-pdf-google');
 const parent=archive.find(r=>r.id.startsWith('51841641'));

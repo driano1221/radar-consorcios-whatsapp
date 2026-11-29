@@ -1,3 +1,4 @@
+import { readArticleTexts, writeArticleTexts, isArticleTextFile } from '../src/lib/article-text-files.mjs';
 // Offline maintenance: no collectors, AI/API clients or WhatsApp imports.
 import assert from 'node:assert/strict';
 import {readFile, writeFile, mkdir, mkdtemp, cp, readdir} from 'node:fs/promises';
@@ -15,7 +16,7 @@ const json=async file=>JSON.parse(await readFile(file,'utf8'));
 export async function prepareJointReview(dir='data/catalogo') {
   const manifest=await json(path.join(dir,'revisao-conjunta-39.json'));
   const addedText=await json(path.join(dir,'revisao-conjunta-39-texto.json'));
-  const [archive,texts,reviews]=await Promise.all(['arquivo-coletas','textos-artigos','revisoes-eventos'].map(n=>rows(dir,n)));
+  const [archive,texts,reviews]=await Promise.all([rows(dir,'arquivo-coletas'),readArticleTexts(dir),rows(dir,'revisoes-eventos')]);
   assert.equal(manifest.cases.length,39); assert.equal(new Set(manifest.cases.map(c=>c.id)).size,39);
   const byId=new Map(archive.map(r=>[r.id,r])),byText=new Map(texts.map(t=>[t.documento_id,t]));
   assert.equal(sha(addedText.texto),addedText.texto_sha256);
@@ -67,7 +68,7 @@ export async function applyJointReview({apply=false,dir='data/catalogo'}={}) {
       await writeFile(path.join(staged,`${name}.ndjson`),old+(old.endsWith('\n')?'':'\n')+values.map(JSON.stringify).join('\n')+'\n');
     };
     await append('revisoes-eventos',resolved.map(c=>c.review));
-    if(!batch.texts.some(t=>t.documento_id===addedText.documento_id)) await append('textos-artigos',[addedText]);
+    if(!batch.texts.some(t=>t.documento_id===addedText.documento_id)) await writeArticleTexts(staged,[...batch.texts,addedText]);
     // Keep the original 1–39 report frozen. Only the actual unresolved case
     // gains its new, precise checks in the operational review projection.
     const pending=new Map(manifest.cases.filter(c=>c.review.decisao==='pendente').map(c=>[c.id,c.review]));
@@ -81,7 +82,9 @@ export async function applyJointReview({apply=false,dir='data/catalogo'}={}) {
     assert.deepEqual((await rows(staged,'revisoes-eventos')).slice(0,reviews.length),reviews,'Histórico reescrito');
     assert.deepEqual(before,await protectedSnapshot(),'Simulação alterou produção');
     report.staged=staged;
+    if(apply && !batch.texts.some(t=>t.documento_id===addedText.documento_id)) await writeArticleTexts(dir, [...batch.texts, addedText]);
     if(apply) for(const name of await readdir(staged)) {
+      if (isArticleTextFile(name)) continue;
       const content=await readFile(path.join(staged,name));
       const original=await readFile(path.join(dir,name)).catch(e=>e.code==='ENOENT'?null:Promise.reject(e));
       if(!original?.equals(content)) await writeFile(path.join(dir,name),content);

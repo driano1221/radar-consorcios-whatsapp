@@ -1,3 +1,5 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
+import { fileURLToPath as catalogPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdtemp,rm} from 'node:fs/promises';
@@ -15,7 +17,7 @@ const hash=s=>createHash('sha256').update(s).digest('hex');
 const nd=async name=>(await readFile(new URL('../data/catalogo/'+name,import.meta.url),'utf8')).trim().split(/\r?\n/).map(JSON.parse);
 async function budget(){
  const row=(await nd('arquivo-coletas.ndjson')).find(r=>r.url==='https://amm.diariomunicipal.org/publicacao/1929786/');
- const text=(await nd('textos-artigos.ndjson')).find(t=>t.documento_id===row.id);
+ const text=(await readArticleTexts(catalogPath(new URL('../data/catalogo/', import.meta.url)))).find(t=>t.documento_id===row.id);
  assert.equal(hash(text.texto),text.texto_sha256);
  return {row,text,item:{kind:'gazette',title:row.titulo,url:row.url,rawText:text.texto}};
 }

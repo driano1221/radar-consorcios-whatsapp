@@ -1,3 +1,4 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
 // Live read-only checks of the readers repaired in the historical batch.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -5,7 +6,7 @@ import { enrichArticle } from '../src/lib/article-enrichment.mjs';
 import { protectedSnapshot } from './pilot-retroactive-ten.mjs';
 const snapshot = await protectedSnapshot();
 const nd = async name => (await readFile(`data/catalogo/${name}`, 'utf8')).trim().split(/\r?\n/).filter(Boolean).map(JSON.parse);
-const texts = await nd('textos-artigos.ndjson'), reviews = await nd('revisoes-eventos.ndjson');
+const texts = await readArticleTexts('data/catalogo'), reviews = await nd('revisoes-eventos.ndjson');
 const alternatives = await nd('fontes-alternativas.ndjson');
 const archive = await nd('arquivo-coletas.ndjson');
 const results = [];

@@ -1,3 +1,4 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
 // GitHub-only recovery in an isolated copy. Production data and delivery stay untouched.
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir,mkdtemp,cp,symlink,rm} from 'node:fs/promises';
@@ -33,7 +34,7 @@ try {
     {cwd:work,env,timeout:9*60000,maxBuffer:128*1024*1024});
  }
  const archive=(await nd(path.join(work,'data/catalogo/arquivo-coletas.ndjson'))).filter(r=>ids.includes(r.id));
- const texts=(await nd(path.join(work,'data/catalogo/textos-artigos.ndjson'))).filter(r=>ids.includes(r.documento_id));
+ const texts=(await readArticleTexts(path.join(work,'data/catalogo'))).filter(r=>ids.includes(r.documento_id));
  const audits=(await nd(path.join(work,'data/catalogo/recuperacao-pdf-google.ndjson'))).filter(r=>ids.includes(r.documento_id));
  await mkdir('output/public-recovery',{recursive:true});
  await writeFile('output/public-recovery/pending-batch-study.json',JSON.stringify({version:1,at:new Date().toISOString(),runId:process.env.GITHUB_RUN_ID,

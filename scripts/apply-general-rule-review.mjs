@@ -1,3 +1,4 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
 // Fixed, inspected delta from the 1,946-document replay. Never sends or queues.
 import assert from 'node:assert/strict';
 import { readFile,writeFile,mkdir,mkdtemp,cp,readdir } from 'node:fs/promises';
@@ -27,7 +28,7 @@ if(reviews.some(r=>r.lote_retroativo===batch)){
   assert.equal(reviews.filter(r=>r.lote_retroativo===batch).length,4);
   console.log('Delta já aplicado; nenhum arquivo ou envio alterado.');
 }else{
-  const before=await protectedSnapshot(),archive=await rows('arquivo-coletas'),texts=await rows('textos-artigos');
+  const before=await protectedSnapshot(),archive=await rows('arquivo-coletas'),texts=await readArticleTexts(dir);
   const evidence=await rows('evidencias-complementares'),now=new Date().toISOString();
   for(const d of definitions){
     const row=archive.find(r=>r.id.startsWith(d.prefix)),t=texts.find(t=>t.documento_id===row?.id);

@@ -1,3 +1,4 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
 // Live read-only test, separate from the archive and from WhatsApp credentials.
 import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -6,8 +7,7 @@ import { recoverPublicDocuments } from './recover-public-documents.mjs';
 
 await mkdir('output/public-recovery', { recursive: true });
 const archive = (await readFile('data/catalogo/arquivo-coletas.ndjson', 'utf8')).trim().split('\n').map(JSON.parse);
-const storedTexts = new Map((await readFile('data/catalogo/textos-artigos.ndjson', 'utf8')).trim().split('\n')
-  .map(JSON.parse).map(row => [row.documento_id, row]));
+const storedTexts = new Map(readArticleTexts('data/catalogo').map(row => [row.documento_id, row]));
 const original = archive.find(row => row.id.startsWith('0783e43a'));
 assert.ok(original, 'Caso real de referência ausente');
 const url = 'https://s3.amazonaws.com/el.com.br/portal/uploads/3177/arquivos/A31B91791FFD4A8D976910AE16B155A0.pdf';

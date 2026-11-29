@@ -1,3 +1,5 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
+import { fileURLToPath as catalogPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdtemp,rm} from 'node:fs/promises';
@@ -64,7 +66,7 @@ test('recaptura com cache antigo não muda classificação/etapa canônicas grav
   const temp=await mkdtemp(path.join(os.tmpdir(),'radar-canonical-reread-'));
   t.after(()=>rm(temp,{recursive:true,force:true}));
   for(const name of ['triagem-reprocessada.ndjson','textos-artigos.ndjson','fontes-alternativas.ndjson','triagem-fontes-alternativas.ndjson']) {
-    const rows=(await nd(name)).filter(r=>ids.has(r.documentId||r.documento_id));
+    const rows=(await (name === 'textos-artigos.ndjson' ? readArticleTexts(catalogPath(new URL('../data/catalogo/', import.meta.url))) : nd(name))).filter(r=>ids.has(r.documentId||r.documento_id));
     await writeFile(path.join(temp,name),rows.map(JSON.stringify).join('\n')+'\n');
   }
   await saveCatalog(temp,records);

@@ -1,3 +1,4 @@
+import { readArticleTexts, writeArticleTexts } from '../src/lib/article-text-files.mjs';
 // Apply only the requested batch, from preserved bodies and the GitHub reading artifact.
 import assert from 'node:assert/strict';
 import {readFile,writeFile,readdir} from 'node:fs/promises';
@@ -23,7 +24,7 @@ const hashes=new Map(await Promise.all(frozen.map(async f=>[f,sha(await readFile
 const state=JSON.parse(await readFile('state/news-state.json','utf8'));
 const records=await loadCatalog(path.join(directory,'arquivo-coletas.ndjson'));
 const beforeRows=new Map([...records].map(([id,r])=>[id,JSON.stringify(r)]));
-const texts=new Map((await nd('textos-artigos')).map(t=>[t.documento_id,t]));
+const texts=new Map((await readArticleTexts(directory)).map(t=>[t.documento_id,t]));
 const beforeTexts=new Map([...texts].map(([id,t])=>[id,JSON.stringify(t)]));
 const decisions=new Map((await nd('triagem-reprocessada')).map(d=>[d.documentId,d]));
 const beforeDecisions=new Map([...decisions].map(([id,d])=>[id,JSON.stringify(d)]));
@@ -52,8 +53,9 @@ for(const target of batch.targets){
  records.set(row.id,updated);outcomes.push(d);
 }
 if(process.argv.includes('--apply')){
- for(const[name,map]of[['textos-artigos',texts],['triagem-reprocessada',decisions]])
-  await writeFile(path.join(directory,name+'.ndjson'),[...map.values()].sort((a,b)=>(a.documentId||a.documento_id).localeCompare(b.documentId||b.documento_id)).map(JSON.stringify).join('\n')+'\n');
+ const sorted = (map) => [...map.values()].sort((a,b)=>(a.documentId||a.documento_id).localeCompare(b.documentId||b.documento_id));
+ await writeArticleTexts(directory, sorted(texts));
+ await writeFile(path.join(directory,'triagem-reprocessada.ndjson'),sorted(decisions).map(JSON.stringify).join('\n')+'\n');
  await saveCatalog(directory,records);
  const after=await loadCatalog(path.join(directory,'arquivo-coletas.ndjson'));
  for(const[id,before]of beforeRows)if(!ids.has(id))assert.equal(JSON.stringify(after.get(id)),before,'Registro externo alterado: '+id);

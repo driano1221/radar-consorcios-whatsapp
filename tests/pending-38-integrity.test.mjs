@@ -1,3 +1,5 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
+import { fileURLToPath as articleDirectory } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -10,7 +12,7 @@ const directory='data/catalogo',nd=async n=>(await readFile(`${directory}/${n}.n
 test('recaptura com título normalizado não invalida o selo do lote; adulteração de título ou corpo continua inválida',async()=>{
  const rows=await nd('arquivo-coletas'),decisions=await loadOriginalTriage(directory);
  const row=rows.find(r=>r.id==='d38a2b2ec15e50412522ecce365a4a966de5358b247a848071c0b4c8fbc51288'),decision=decisions.get(row.id);
- const text=(await nd('textos-artigos')).find(t=>t.documento_id===row.id);
+ const text=(await readArticleTexts(articleDirectory(new URL('../data/catalogo/', import.meta.url)))).find(t=>t.documento_id===row.id);
  assert.ok(validOriginalTriage(row,decision));
  const title=row.titulo.replace(/ \(CNM\)$/,'');assert.notEqual(title,row.titulo);
  const item={kind:'news',url:row.url,title,source:row.fonte,summary:text.texto,rawText:text.texto,
@@ -35,7 +37,7 @@ test('38 conclusões mantêm corpo/prova íntegros e bloqueios retroativos, incl
  const batch=JSON.parse(await readFile(`${directory}/conclusao-pendencias-38.json`,'utf8'));
  assert.equal(batch.decisions.length,38);assert.deepEqual([batch.aiCalls,batch.whatsappSends],[0,0]);
  const rows=new Map((await nd('arquivo-coletas')).map(r=>[r.id,r]));
- const texts=new Map((await nd('textos-artigos')).map(r=>[r.documento_id,r]));
+ const texts=new Map((await readArticleTexts(articleDirectory(new URL('../data/catalogo/', import.meta.url)))).map(r=>[r.documento_id,r]));
  const humans=new Set((await nd('revisoes-eventos')).map(r=>r.documento_id));
  const decisions=await loadOriginalTriage(directory);
  for(const original of batch.decisions){

@@ -1,3 +1,4 @@
+import { readArticleTexts, writeArticleTexts, isArticleTextFile } from '../src/lib/article-text-files.mjs';
 // Apply only the ten proposals explicitly approved by the user, never a general backfill.
 import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdir, mkdtemp, cp, readdir } from 'node:fs/promises';
@@ -39,7 +40,7 @@ if (applied.length) {
   const local = await read('report.json'), ci = await read('ci-first/retroactive-ten/report.json');
   const recovered = ci.results.map(r => r.error ? local.results.find(l => l.id === r.id) : r);
   recovered[0] = await read('29164a2c-ocr.json');
-  const texts = await rows(directory, 'textos-artigos.ndjson');
+  const texts = await readArticleTexts(directory);
   const pdfRows = await rows(directory, 'recuperacao-pdf-google.ndjson');
   const evidence = await rows(directory, 'evidencias-complementares.ndjson');
   const reviews = [...existingReviews];
@@ -91,7 +92,7 @@ if (applied.length) {
   const staged = await mkdtemp(path.join(output, 'aplicacao-'));
   await cp(directory, staged, { recursive: true });
   await writeRows(staged, 'revisoes-eventos.ndjson', reviews);
-  await writeRows(staged, 'textos-artigos.ndjson', texts);
+  await writeArticleTexts(staged, texts);
   await writeRows(staged, 'recuperacao-pdf-google.ndjson', pdfRows);
   await writeRows(staged, 'evidencias-complementares.ndjson', evidence);
   await writeFile(path.join(staged, 'lote-retroativo-10.json'), JSON.stringify({ lote: batch,
@@ -107,7 +108,9 @@ if (applied.length) {
   assert.equal(eventIds.length, oldIds.length + 5);
   assert.deepEqual(await protectedSnapshot(), snapshot, 'Produção mudou durante preparação');
   if (process.argv.includes('--apply')) {
+    await writeArticleTexts(directory, texts);
     for (const name of await readdir(staged)) {
+      if (isArticleTextFile(name)) continue;
       const next = await readFile(path.join(staged, name));
       const previous = await readFile(path.join(directory, name)).catch(e => e.code === 'ENOENT' ? null : Promise.reject(e));
       if (!previous || !previous.equals(next)) await writeFile(path.join(directory, name), next);

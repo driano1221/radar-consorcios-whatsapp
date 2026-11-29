@@ -1,3 +1,4 @@
+import { readArticleTexts, writeArticleTexts } from '../src/lib/article-text-files.mjs';
 // Offline application of the bounded GitHub study. Never connect messaging/AI.
 import assert from 'node:assert/strict';
 import {readFile,writeFile,readdir,mkdir} from 'node:fs/promises';
@@ -24,7 +25,7 @@ const protectedPaths=[...(await readdir('state')).filter(n=>!n.startsWith('.')).
 const protectedHashes=new Map(await Promise.all(protectedPaths.map(async p=>[p,sha(await readFile(p))])));
 const records=await loadCatalog(path.join(directory,'arquivo-coletas.ndjson'));
 const beforeRows=new Map([...records].map(([id,row])=>[id,JSON.stringify(row)]));
-const texts=new Map((await nd('textos-artigos.ndjson')).map(t=>[t.documento_id,t]));
+const texts=new Map((await readArticleTexts(directory)).map(t=>[t.documento_id,t]));
 const beforeTexts=new Map([...texts].map(([id,t])=>[id,JSON.stringify(t)]));
 const decisions=new Map((await nd('triagem-reprocessada.ndjson')).map(d=>[d.documentId,d]));
 const beforeDecisions=new Map([...decisions].map(([id,d])=>[id,JSON.stringify(d)]));
@@ -74,8 +75,9 @@ const result={version:1,studyRun:'https://github.com/driano1221/radar-consorcios
 if(process.argv.includes('--apply')){
   await mkdir(path.join(directory,'leituras-boletins'),{recursive:true});
   await writeFile(path.join(directory,'leituras-boletins/itanhaem-829-2023.json'),JSON.stringify(context,null,2)+'\n');
-  for(const [name,map]of[['textos-artigos',texts],['triagem-reprocessada',decisions]])
-    await writeFile(path.join(directory,name+'.ndjson'),[...map.values()].sort((a,b)=>(a.documentId||a.documento_id).localeCompare(b.documentId||b.documento_id)).map(JSON.stringify).join('\n')+'\n');
+  const sorted = (map) => [...map.values()].sort((a,b)=>(a.documentId||a.documento_id).localeCompare(b.documentId||b.documento_id));
+  await writeArticleTexts(directory, sorted(texts));
+  await writeFile(path.join(directory,'triagem-reprocessada.ndjson'),sorted(decisions).map(JSON.stringify).join('\n')+'\n');
   await saveCatalog(directory,records);
   await writeFile(path.join(directory,'admissibilidade-pendencias-5.json'),JSON.stringify(result,null,2)+'\n');
   const after=await loadCatalog(path.join(directory,'arquivo-coletas.ndjson'));

@@ -1,3 +1,4 @@
+import { readArticleTexts } from './article-text-files.mjs';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -152,8 +153,7 @@ export async function loadOriginalTriage(directory) {
   const rows = groups.flat();
   if (!rows.length) return new Map();
   const ids = new Set(rows.map(r => r.documentId));
-  const hashes = new Map((await readFile(path.join(directory, 'textos-artigos.ndjson'), 'utf8'))
-    .split(/\r?\n/).filter(Boolean).map(JSON.parse).filter(t => ids.has(t.documento_id))
+  const hashes = new Map((await readArticleTexts(directory)).filter(t => ids.has(t.documento_id))
     .map(t => [t.documento_id, sha(t.texto || '')]));
   return new Map(rows.map(d => [d.documentId, { ...d, bodyMatches: d.bodyHash === (hashes.get(d.documentId) || sha('')) }]));
 }

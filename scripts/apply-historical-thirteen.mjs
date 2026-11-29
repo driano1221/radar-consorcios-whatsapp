@@ -1,3 +1,4 @@
+import { readArticleTexts, writeArticleTexts, isArticleTextFile } from '../src/lib/article-text-files.mjs';
 // Fixed, document-reviewed historical batch. Never imports WhatsApp or edits its state.
 import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdtemp, cp, readdir, mkdir } from 'node:fs/promises';
@@ -74,7 +75,7 @@ if (applied.length) {
 } else {
   const snapshot = await protectedSnapshot();
   const archive = await rows(directory, 'arquivo-coletas.ndjson');
-  const texts = await rows(directory, 'textos-artigos.ndjson');
+  const texts = await readArticleTexts(directory);
   const alternatives = await rows(directory, 'fontes-alternativas.ndjson');
   const pdfs = await rows(directory, 'recuperacao-pdf-google.ndjson');
   const evidence = await rows(directory, 'evidencias-complementares.ndjson');
@@ -141,7 +142,8 @@ if (applied.length) {
   await mkdir(output, { recursive: true });
   const staged = await mkdtemp(path.join(output, 'aplicacao-'));
   await cp(directory, staged, { recursive: true });
-  for (const [name, data] of [['revisoes-eventos', reviews], ['textos-artigos', texts],
+  await writeArticleTexts(staged, texts);
+  for (const [name, data] of [['revisoes-eventos', reviews],
     ['fontes-alternativas', alternatives], ['recuperacao-pdf-google', pdfs], ['evidencias-complementares', evidence]])
     await writeRows(staged, `${name}.ndjson`, data);
   await writeFile(path.join(staged, 'lote-historicos-13.json'), JSON.stringify({ lote: batch,
@@ -159,7 +161,9 @@ if (applied.length) {
   assert.equal(participants.length, 4, 'Quatro vínculos documentados, sem inventar ingressos');
   assert.deepEqual(await protectedSnapshot(), snapshot, 'Produção mudou durante preparação');
   if (process.argv.includes('--apply')) {
+    await writeArticleTexts(directory, texts);
     for (const name of await readdir(staged)) {
+      if (isArticleTextFile(name)) continue;
       const next = await readFile(path.join(staged, name));
       const prior = await readFile(path.join(directory, name)).catch(e => e.code === 'ENOENT' ? null : Promise.reject(e));
       if (!prior?.equals(next)) await writeFile(path.join(directory, name), next);

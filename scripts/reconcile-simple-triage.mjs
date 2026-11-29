@@ -1,3 +1,4 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
 // Offline: reuse verified texts and cached reviews. Never import WhatsApp or an API client.
 import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -13,7 +14,7 @@ assert.equal(batch.ids.length, 69); assert.equal(new Set(batch.ids).size, 69);
 const stateBytes = await readFile('state/news-state.json');
 const state = JSON.parse(stateBytes);
 const rows = new Map((await ndjson('arquivo-coletas.ndjson')).map(row => [row.id, row]));
-const texts = new Map((await ndjson('textos-artigos.ndjson')).map(row => [row.documento_id, row]));
+const texts = new Map((await readArticleTexts('data/catalogo')).map(row => [row.documento_id, row]));
 const protectedIds = new Set((await ndjson('revisoes-eventos.ndjson')).map(row => row.documento_id));
 if (batch.ids.some(id => protectedIds.has(id))) {
   console.log(JSON.stringify({ batch: 69, skipped: true,

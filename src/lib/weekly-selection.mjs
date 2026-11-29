@@ -1,3 +1,4 @@
+import { readArticleTexts } from './article-text-files.mjs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -28,7 +29,7 @@ export async function prepareWeeklyState(state, directory, window, options = {})
     .trim().split(/\r?\n/).filter(Boolean).map(JSON.parse);
   const [archive, reviews, definitions, guard, texts] = await Promise.all([
     read('arquivo-coletas.ndjson'), read('revisoes-eventos.ndjson'), read('atos-identificados.ndjson'),
-    loadEditorialGuard(directory), read('textos-artigos.ndjson'),
+    loadEditorialGuard(directory), readArticleTexts(directory),
   ]);
   const rows = [...archive, ...materializeDocumentActs(archive, definitions)];
   const byId = new Map(rows.map(row => [row.id, row]));

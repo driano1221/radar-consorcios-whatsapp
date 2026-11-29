@@ -1,3 +1,5 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
+import { fileURLToPath as articleDirectory } from 'node:url';
 import test from 'node:test';import assert from 'node:assert/strict';
 import{readFile}from'node:fs/promises';import{createHash}from'node:crypto';
 import{classifyItem}from'../src/lib/classifier.mjs';import{applySimpleTriage}from'../src/lib/simple-triage.mjs';
@@ -24,7 +26,7 @@ test('proposta, assinatura, modelo, data futura ou votação de anexo não compr
 test('Viçosa preserva as seis páginas e a aprovação histórica com bloqueios de envio',async()=>{
  const id='cb9ed2abbd7930c9ac25e7820e86061f934a61ae3331c6bfba4d42d6df009ac3';
  const nd=async name=>(await readFile('data/catalogo/'+name+'.ndjson','utf8')).split(/\r?\n/).filter(Boolean).map(JSON.parse);
- const row=(await nd('arquivo-coletas')).find(r=>r.id===id),text=(await nd('textos-artigos')).find(t=>t.documento_id===id),d=(await nd('triagem-reprocessada')).find(x=>x.documentId===id);
+ const row=(await nd('arquivo-coletas')).find(r=>r.id===id),text=(await readArticleTexts(articleDirectory(new URL('../data/catalogo/', import.meta.url)))).find(t=>t.documento_id===id),d=(await nd('triagem-reprocessada')).find(x=>x.documentId===id);
  assert.ok(text);assert.equal((text.texto.match(/\[Página \d+\]/g)||[]).length,6);
  assert.equal(createHash('sha256').update(text.texto).digest('hex'),'4b717215770aced9401e1c5a60bd2b69d18a34d5d4f111ccc08c3ce2e79a16e8');
  assert.equal(reviewCatalogRow(row,{},text).category,'GOVERNANÇA');assert.equal(d.status,'confirmado');assert.equal(d.method,'regra_documental_especifica');

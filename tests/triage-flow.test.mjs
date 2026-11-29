@@ -1,3 +1,4 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,readFile,writeFile,rm} from 'node:fs/promises';
@@ -128,7 +129,7 @@ test('os 310 preservam fonte e prova, não viram alertas e registram atos formai
  const archive=(await readFile(path.join(directory,'arquivo-coletas.ndjson'),'utf8')).split(/\r?\n/).filter(Boolean).map(JSON.parse);
  const byId=new Map(archive.map(r=>[r.id,r]));
  const decisions=await loadOriginalTriage(directory),guard=await loadEditorialGuard(directory),registry=await loadConfirmedEventRegistry(directory);
- const texts=(await readFile(path.join(directory,'textos-artigos.ndjson'),'utf8')).split(/\r?\n/).filter(Boolean).map(JSON.parse);
+ const texts=await readArticleTexts(directory);
  const byText=new Map(texts.map(t=>[t.documento_id,t]));let checked=0;
  for(const m of manifest) {
   const row=byId.get(m.id),d=decisions.get(m.id);assert.ok(row&&d);assert.ok(validOriginalTriage(row,d),m.id);
@@ -148,7 +149,7 @@ test('inferência autorizada classifica os dois atos sem inventar formalização
  const decisions=await loadOriginalTriage(directory),guard=await loadEditorialGuard(directory);
  const ids=['1bc1d2cd210804080585d795ebf74f33f55dda1d0cac75858080cccc40511700','4a51b6537e6254f1bbed7f0989e906aa01afc1a90ec5aa06015ca12dc499c45e'];
  const archive=(await readFile(path.join(directory,'arquivo-coletas.ndjson'),'utf8')).trim().split(/\r?\n/).map(JSON.parse);
- const texts=(await readFile(path.join(directory,'textos-artigos.ndjson'),'utf8')).trim().split(/\r?\n/).map(JSON.parse);
+ const texts=await readArticleTexts(directory);
  const reviews=(await readFile(path.join(directory,'revisoes-eventos.ndjson'),'utf8')).trim().split(/\r?\n/).map(JSON.parse);
  for(const id of ids) {
   const d=decisions.get(id),row=archive.find(r=>r.id===id),rawText=texts.find(t=>t.documento_id===id)?.texto;

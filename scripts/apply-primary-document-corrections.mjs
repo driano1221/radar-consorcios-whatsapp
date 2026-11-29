@@ -1,3 +1,4 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
 // Approved retrospective correction only. No collector, AI or WhatsApp imports.
 import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdir, readdir, cp, mkdtemp } from 'node:fs/promises';
@@ -77,7 +78,7 @@ export async function applyCorrections({directory = path.join(root,'data/catalog
   }
   const byId = new Map(archive.map(r=>[r.id,r]));
   for (const id of [IDS.div,IDS.duplicate,IDS.tce]) assert.ok(byId.has(id));
-  const texts = await rows(directory,'textos-artigos.ndjson');
+  const texts = await readArticleTexts(directory);
   const divTexts = [IDS.div,IDS.duplicate].map(id=>texts.find(t=>t.documento_id===id));
   assert.equal(divTexts[0].texto,divTexts[1].texto,'Duplicata precisa de corpo igual');
   assert.equal(sha(divTexts[0].texto),divTexts[0].texto_sha256);

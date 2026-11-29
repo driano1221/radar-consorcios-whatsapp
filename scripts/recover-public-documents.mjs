@@ -1,3 +1,4 @@
+import { readArticleTexts, writeArticleTexts } from '../src/lib/article-text-files.mjs';
 // Supplemental recovery only: no classifier, event writes or messaging imports.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -17,11 +18,10 @@ async function save(file, data) {
 export async function recoverPublicDocuments({ directory = 'data/catalogo', apply = false, limit = 2,ids=[],
   now = new Date(), readPdf = readGuanhaesPdf, alternatives = findAlternativeTexts, budgetMs = 150000 } = {}) {
   const archiveFile = path.join(directory, 'arquivo-coletas.ndjson');
-  const textFile = path.join(directory, 'textos-artigos.ndjson');
   const auditFile = path.join(directory, 'recuperacao-fontes-publicas.ndjson');
   const alternateFile = path.join(directory, 'fontes-alternativas.ndjson');
   const archive = await rows(archiveFile);
-  const texts = new Map((await rows(textFile, true)).map(row => [row.documento_id, row]));
+  const texts = new Map((await readArticleTexts(directory)).map(row => [row.documento_id, row]));
   const audits = new Map((await rows(auditFile, true)).map(row => [row.documento_id, row]));
   const alternativesSaved = new Map((await rows(alternateFile, true)).map(row => [row.id, row]));
   const selected = archive.filter(row => {
@@ -69,7 +69,7 @@ export async function recoverPublicDocuments({ directory = 'data/catalogo', appl
   if (apply && attempted) {
     await mkdir(directory, { recursive: true });
     await save(auditFile, [...audits.values()]);
-    if (stored) { await save(textFile, [...texts.values()]); await save(archiveFile, archive); }
+    if (stored) { await writeArticleTexts(directory, [...texts.values()]); await save(archiveFile, archive); }
     if (alternateCount) await save(alternateFile, [...alternativesSaved.values()]);
   }
   const result = { attempted, completePdfs: stored, alternativeTexts: alternateCount, apply };

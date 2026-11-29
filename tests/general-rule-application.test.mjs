@@ -1,3 +1,5 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
+import { fileURLToPath as articleDirectory } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -10,7 +12,7 @@ const directory=fileURLToPath(new URL('../data/catalogo/',import.meta.url));
 const rows=async name=>(await readFile(`${directory}/${name}.ndjson`,'utf8')).trim().split('\n').map(JSON.parse);
 test('general-rule replay adds two facts and two duplicate links with literal evidence',async()=>{
   const reviews=(await rows('revisoes-eventos')).filter(r=>r.lote_retroativo==='regras-gerais-2026-10-16');
-  const texts=await rows('textos-artigos'),archive=await rows('arquivo-coletas');
+  const texts=await readArticleTexts(articleDirectory(new URL('../data/catalogo/', import.meta.url))),archive=await rows('arquivo-coletas');
   assert.equal(reviews.length,4);assert.equal(reviews.filter(r=>r.decisao==='confirmar_evento').length,2);
   const events=await readFile(`${directory}/eventos.csv`,'utf8');
   for(const r of reviews){
@@ -34,7 +36,7 @@ test('new historical delta cannot enter daily messages or weekly report even if 
   assert.equal(result.highlights.length,0);assert.equal(result.events,0);
 });
 test('CNM original and Conclima reproduction are separate and the original preserves the real state',async()=>{
-  const original=(await rows('textos-artigos')).find(t=>t.documento_id.startsWith('74fb6772'));
+  const original=(await readArticleTexts(articleDirectory(new URL('../data/catalogo/', import.meta.url)))).find(t=>t.documento_id.startsWith('74fb6772'));
   const alternative=(await rows('fontes-alternativas')).find(t=>t.documento_id===original.documento_id);
   assert.equal(original.leitor,'cnm_inertia_publica');assert.match(original.url_artigo,/\/cnm.org.br\//);
   assert.match(original.texto,/12 Municípios do Paraná/);assert.ok(!original.texto.includes('noticias_relacionadas'));

@@ -1,3 +1,5 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
+import { fileURLToPath as articleDirectory } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -18,7 +20,7 @@ const classify=(title,rawText,kind='news')=>{
 };
 
 test('cadastro aberto é atuação iniciada, sem inferir mapeamento concluído de plano futuro ou de outro ator',async()=>{
- const text=(await read('textos-artigos')).find(t=>t.documento_id.startsWith('01ba9f2a32b9')).texto;
+ const text=(await readArticleTexts(articleDirectory(new URL('../data/catalogo/', import.meta.url)))).find(t=>t.documento_id.startsWith('01ba9f2a32b9')).texto;
  const title='Consórcio lança mapeamento cultural';
  const current=classify(title,text);
  assert.equal(current.triage.status,'confirmado');assert.equal(current.classification.category,'ATUAÇÃO');
@@ -32,7 +34,7 @@ test('cadastro aberto é atuação iniciada, sem inferir mapeamento concluído d
 });
 
 test('lei que ratifica alteração contratual confirma só a ratificação, sem exigir o anexo nem inventar ingresso',async()=>{
- const text=(await read('textos-artigos')).find(t=>t.documento_id.startsWith('5bd1b93b5c80')).texto;
+ const text=(await readArticleTexts(articleDirectory(new URL('../data/catalogo/', import.meta.url)))).find(t=>t.documento_id.startsWith('5bd1b93b5c80')).texto;
  const current=classify('LEI MUNICIPAL NR. 2.986, DE 15/10/2026',text,'gazette');
  assert.equal(current.triage.status,'confirmado');assert.equal(current.classification.category,'GOVERNANÇA');
  assert.match(current.triage.stage,/teor do anexo e novo ingresso não comprovados/);
@@ -43,7 +45,7 @@ test('lei que ratifica alteração contratual confirma só a ratificação, sem 
 
 test('casos manuais 3–13 preservam prova e escopo, não viram PDF integral nem liberam acervo no WhatsApp',async()=>{
  const [archive,reviews,texts,guard,originalDecisions]=await Promise.all([
-  read('arquivo-coletas'),read('revisoes-eventos'),read('textos-artigos'),loadEditorialGuard(directory),loadOriginalTriage(directory)]);
+  read('arquivo-coletas'),read('revisoes-eventos'),readArticleTexts(articleDirectory(new URL('../data/catalogo/', import.meta.url))),loadEditorialGuard(directory),loadOriginalTriage(directory)]);
  const batch=reviews.filter(r=>r.lote_retroativo==='revisao-manual-3-13-2026-10-22');
  assert.deepEqual(batch.map(r=>r.caso_lista_manual),[3,4,5,6,7,8,9,10,11,12,13]);
  assert.deepEqual(batch.filter(r=>r.decisao==='confirmar_evento').map(r=>r.caso_lista_manual),[9,13]);

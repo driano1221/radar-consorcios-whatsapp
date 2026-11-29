@@ -1,4 +1,5 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readArticleTexts, writeArticleTexts } from '../src/lib/article-text-files.mjs';
+import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,10 +36,7 @@ try { alternateUrls = (await readFile(path.join(directory, 'urls-recuperacao.ndj
 catch (error) { if (error.code !== 'ENOENT') throw error; }
 const alternateById = new Map(alternateUrls.filter((row) => row.documento_id && /^https:\/\//.test(row.url || ''))
   .map((row) => [row.documento_id, row.url]));
-const textFile = path.join(directory, 'textos-artigos.ndjson');
-let storedTexts = [];
-try { storedTexts = (await readFile(textFile, 'utf8')).split(/\r?\n/).filter(Boolean).map(JSON.parse); }
-catch (error) { if (error.code !== 'ENOENT') throw error; }
+const storedTexts = await readArticleTexts(directory);
 const textById = new Map(storedTexts.map((row) => [row.documento_id, row]));
 const attemptedAt = new Date().toISOString();
 const state=JSON.parse(await readFile(path.join(root,'state/news-state.json'),'utf8'));
@@ -136,9 +134,8 @@ for (const item of result.items) {
 }
 console.log(`[retroativo] ${candidates.length} selecionado(s), ${result.attempted} tentativa(s), ${changed} texto(s) recuperado(s), ${newCandidates} sugestão(ões) para revisão${includeSent ? '; envios antigos incluídos, sem reenviar' : ''}.`);
 if (apply && candidates.length) {
-  await writeFile(textFile, [...textById.values()]
-    .sort((a, b) => a.documento_id.localeCompare(b.documento_id))
-    .map((row) => JSON.stringify(row)).join('\n') + '\n', 'utf8');
+  await writeArticleTexts(directory, [...textById.values()]
+    .sort((a, b) => a.documento_id.localeCompare(b.documento_id)));
   // Save the recovered body and its decision together, rather than leaving only
   // a suggestion until another workflow happens to rediscover this publication.
   await saveCatalog(directory, records);

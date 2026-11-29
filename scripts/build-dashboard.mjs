@@ -1,3 +1,4 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
 import { readFile, mkdir, copyFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -637,7 +638,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       readNdjson('recuperacao-pdf-curada.ndjson'),
       readNdjson('recuperacao-pdf-google.ndjson').catch((error) => error.code === 'ENOENT' ? [] : Promise.reject(error))])
       .then(([standard, large, curated, google]) => [...standard, ...large.filter((row) => row.trechos?.length), ...curated, ...google]),
-    readNdjson('textos-artigos.ndjson').catch((error) => error.code === 'ENOENT' ? [] : Promise.reject(error)),
+    readArticleTexts(catalog),
     readNdjson('fontes-alternativas.ndjson').catch((error) => error.code === 'ENOENT' ? [] : Promise.reject(error)),
     readNdjson('triagem-fontes-alternativas.ndjson').catch((error) => error.code === 'ENOENT' ? [] : Promise.reject(error)),
   ]);

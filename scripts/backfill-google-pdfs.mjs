@@ -1,3 +1,4 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
 // Recupera PDFs descobertos por Google News e guarda prova curta por página.
 // Não conclui eventos, não altera decisões editoriais e não envia mensagens.
 import { mkdtemp, readFile, rmdir, unlink, writeFile } from 'node:fs/promises';
@@ -28,7 +29,7 @@ const records = await loadCatalog(path.join(directory, 'arquivo-coletas.ndjson')
 const reviews = (await readFile(path.join(directory, 'revisoes-eventos.ndjson'), 'utf8'))
   .split(/\r?\n/).filter(Boolean).map(JSON.parse);
 const reviewedIds = new Set(reviews.map((row) => row.documento_id));
-const fullTextIds = new Set((await readFile(path.join(directory,'textos-artigos.ndjson'),'utf8')).split(/\r?\n/).filter(Boolean).map(JSON.parse).map(r=>r.documento_id));
+const fullTextIds = new Set((await readArticleTexts(directory)).map(r=>r.documento_id));
 let previous = [];
 try { previous = (await readFile(output, 'utf8')).split(/\r?\n/).filter(Boolean).map(JSON.parse); }
 catch (error) { if (error.code !== 'ENOENT') throw error; }
@@ -133,7 +134,7 @@ if (apply && results.length) {
   for (const row of results) existing.set(row.documento_id, row);
   await writeFile(output, [...existing.values()].map((row) => JSON.stringify(row)).join('\n') + '\n', 'utf8');
   const state=JSON.parse(await readFile(path.join(root,'state/news-state.json'),'utf8'));
-  const texts=(await readFile(path.join(directory,'textos-artigos.ndjson'),'utf8')).split(/\r?\n/).filter(Boolean).map(JSON.parse);
+  const texts=(await readArticleTexts(directory));
   for(const text of texts)if(selected.some(row=>row.id===text.documento_id))
     records.set(text.documento_id,attachRecoveredText(records.get(text.documento_id),text));
   await saveCatalog(directory, records);

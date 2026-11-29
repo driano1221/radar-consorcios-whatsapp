@@ -1,3 +1,5 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
+import { fileURLToPath as articleDirectory } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -80,7 +82,7 @@ test('os 31 textos do lote têm prova específica, sem usar rejeição genérica
  const nd=async n=>(await readFile('data/catalogo/'+n+'.ndjson','utf8')).split(/\r?\n/).filter(Boolean).map(JSON.parse);
  const batch=JSON.parse(await readFile('data/catalogo/triagem-38-alvos.json','utf8'));
  const rows=new Map((await nd('arquivo-coletas')).map(r=>[r.id,r]));
- const texts=new Map((await nd('textos-artigos')).map(t=>[t.documento_id,t]));
+ const texts=new Map((await readArticleTexts(articleDirectory(new URL('../data/catalogo/', import.meta.url)))).map(t=>[t.documento_id,t]));
  for(const target of batch.targets.filter(t=>!t.needsReading)){
   const row=rows.get(target.id),text=texts.get(target.id);assert.ok(text);
   assert.equal(sha(text.texto),text.texto_sha256);

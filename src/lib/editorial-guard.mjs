@@ -1,3 +1,4 @@
+import { readArticleTexts } from './article-text-files.mjs';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -90,7 +91,7 @@ export async function loadConfirmedEventRegistry(directory) {
     readNdjson(path.join(directory, 'arquivo-coletas.ndjson')),
     readNdjson(path.join(directory, 'revisoes-eventos.ndjson')),
     readNdjson(path.join(directory, 'atos-identificados.ndjson')),
-    readNdjson(path.join(directory, 'textos-artigos.ndjson')),
+    readArticleTexts(directory),
   ]);
   const splitParents = new Set(actDefinitions.map((act) => act.documento_pai_id));
   const byId = new Map([...archive, ...materializeDocumentActs(archive, actDefinitions)]

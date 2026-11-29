@@ -1,3 +1,5 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
+import { fileURLToPath as catalogPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -8,7 +10,7 @@ import { institutionalEventKey } from '../src/lib/event-identity.mjs';
 import { loadConfirmedEventRegistry } from '../src/lib/editorial-guard.mjs';
 import { selectUnseen } from '../src/lib/dedupe.mjs';
 import { applyAiReview, AI_PROMPT_VERSION } from '../src/lib/ai-review.mjs';
-const textRows = readFileSync(new URL('../data/catalogo/textos-artigos.ndjson', import.meta.url), 'utf8').trim().split('\n').map(JSON.parse);
+const textRows = await readArticleTexts(catalogPath(new URL('../data/catalogo/', import.meta.url)));
 const archive = readFileSync(new URL('../data/catalogo/arquivo-coletas.ndjson', import.meta.url), 'utf8').trim().split('\n').map(JSON.parse);
 const classify = (body, title='Atividade regional') => classifyItem({kind:'news',title,rawText:body,summary:body,url:'https://example.org/noticia/1'});
 test('real cases classify without an editorial override', () => {

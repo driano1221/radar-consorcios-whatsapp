@@ -1,3 +1,5 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
+import { fileURLToPath as articleDirectory } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -15,7 +17,7 @@ const directory = new URL('../data/catalogo/', import.meta.url);
 const read = async name => (await readFile(new URL(`${name}.ndjson`, directory), 'utf8'))
   .trim().split('\n').filter(Boolean).map(JSON.parse);
 const archive = await read('arquivo-coletas');
-const texts = await read('textos-artigos');
+const texts = await readArticleTexts(articleDirectory(new URL('../data/catalogo/', import.meta.url)));
 const reviews = await read('revisoes-eventos');
 const cases = [
   ['c24a8dce', 'RATEIO'], ['46665ce6', 'GERAL'], ['7114cd79', 'GERAL'], ['a854767c', 'GERAL'],

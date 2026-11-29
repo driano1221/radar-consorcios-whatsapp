@@ -1,3 +1,5 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
+import { fileURLToPath as catalogPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -17,7 +19,7 @@ test('lote aprovado conserva dez originais, dez textos e somente cinco fatos ún
   const journal = JSON.parse(await readFile(`${directory}/lote-retroativo-10.json`, 'utf8'));
   const archive = await nd('arquivo-coletas.ndjson');
   const reviews = (await nd('revisoes-eventos.ndjson')).filter(r => r.lote_retroativo === batch);
-  const texts = (await nd('textos-artigos.ndjson')).filter(r => r.lote_retroativo === batch);
+  const texts = (await readArticleTexts(catalogPath(new URL('../data/catalogo/', import.meta.url)))).filter(r => r.lote_retroativo === batch);
   assert.equal(journal.registros.length, 10);
   assert.equal(reviews.length, 10);
   assert.equal(texts.length, 10);

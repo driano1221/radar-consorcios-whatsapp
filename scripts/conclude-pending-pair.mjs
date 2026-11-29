@@ -1,3 +1,4 @@
+import { readArticleTexts, writeArticleTexts } from '../src/lib/article-text-files.mjs';
 // Scoped maintenance from GitHub reading artifacts; never collect, call AI or send.
 import assert from 'node:assert/strict';import{readFile,writeFile,readdir}from'node:fs/promises';import{execFileSync}from'node:child_process';import{createHash}from'node:crypto';
 import{loadCatalog,saveCatalog}from'../src/lib/catalog.mjs';import{reviewCatalogRow}from'./reprocess-triage.mjs';
@@ -14,7 +15,7 @@ const studies=await Promise.all(input.map(async file=>{const raw=await readFile(
 assert.ok([...ids].every(id=>studies.some(s=>s.study.archive.some(r=>r.id===id))),'Falta o estudo de um dos dois casos');
 const frozen=[...(await readdir('state')).filter(n=>!n.startsWith('.')).map(n=>'state/'+n),...['revisoes-eventos','triagem-originais','fontes-alternativas','triagem-fontes-alternativas'].map(n=>directory+'/'+n+'.ndjson'),...['revisao-conjunta-39','reprocessamento-310','conclusao-pendencias-26','conclusao-pendencias-51','admissibilidade-pendencias-5','conclusao-pendencias-38'].map(n=>directory+'/'+n+'.json')];
 const frozenHashes=new Map(await Promise.all(frozen.map(async f=>[f,sha(await readFile(f))]))),records=await loadCatalog(directory+'/arquivo-coletas.ndjson'),oldRows=new Map([...records].map(([id,r])=>[id,JSON.stringify(r)]));
-const texts=new Map((await nd('textos-artigos')).map(t=>[t.documento_id,t])),oldTexts=new Map([...texts].map(([id,t])=>[id,JSON.stringify(t)]));
+const texts=new Map((await readArticleTexts(directory)).map(t=>[t.documento_id,t])),oldTexts=new Map([...texts].map(([id,t])=>[id,JSON.stringify(t)]));
 const decisions=new Map((await nd('triagem-reprocessada')).map(d=>[d.documentId,d])),oldDecisions=new Map([...decisions].map(([id,d])=>[id,JSON.stringify(d)]));
 const humans=new Set((await nd('revisoes-eventos')).map(r=>r.documento_id)),state=JSON.parse(await readFile('state/news-state.json','utf8')),outcomes=[];
 for(const id of ids){
@@ -38,7 +39,9 @@ for(const id of ids){
  row.triagem_automatica=decision;row.decisao_base=decision.status;decisions.set(id,decision);records.set(id,row);outcomes.push({decision,reading:text?{sha256:text.texto_sha256,chars:text.texto.length,reader:text.leitor,url:text.url_artigo}:null,attempt:{count:row.article_attempts,at:row.article_attempted_at,reason:row.article_recovery_reason,next:row.article_next_attempt_at},eventAt:row.data_fato||''});
 }
 if(process.argv.includes('--apply')){
- for(const[name,map]of[['textos-artigos',texts],['triagem-reprocessada',decisions]])await writeFile(directory+'/'+name+'.ndjson',[...map.values()].sort((a,b)=>(a.documentId||a.documento_id).localeCompare(b.documentId||b.documento_id)).map(JSON.stringify).join('\n')+'\n');
+ const sorted = (map) => [...map.values()].sort((a,b)=>(a.documentId||a.documento_id).localeCompare(b.documentId||b.documento_id));
+ await writeArticleTexts(directory, sorted(texts));
+ await writeFile(directory+'/'+'triagem-reprocessada.ndjson',sorted(decisions).map(JSON.stringify).join('\n')+'\n');
  await saveCatalog(directory,records);const after=await loadCatalog(directory+'/arquivo-coletas.ndjson');
  for(const[id,value]of oldRows)if(!ids.has(id))assert.equal(JSON.stringify(after.get(id)),value,'Registro externo alterado: '+id);
  let previous;try{previous=JSON.parse(await readFile(directory+'/revisao-pendencias-2026-11-08.json','utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}

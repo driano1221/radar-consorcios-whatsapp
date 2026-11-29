@@ -1,3 +1,4 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir,mkdtemp,cp,readdir} from 'node:fs/promises';
 import path from 'node:path';
@@ -10,7 +11,7 @@ import {protectedSnapshot} from './pilot-retroactive-ten.mjs';
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const rows=async(dir,name)=>(await readFile(path.join(dir,`${name}.ndjson`),'utf8')).split(/\r?\n/).filter(Boolean).map(JSON.parse);
 export async function prepareBatch(dir='data/catalogo'){
-  const archive=await rows(dir,'arquivo-coletas'),texts=await rows(dir,'textos-artigos'),reviews=await rows(dir,'revisoes-eventos');
+  const archive=await rows(dir,'arquivo-coletas'),texts=await readArticleTexts(dir),reviews=await rows(dir,'revisoes-eventos');
   const byUrl=new Map(archive.map(r=>[r.url,r])),byId=new Map(texts.map(r=>[r.documento_id,r]));
   assert.equal(new Set(urls).size,188);
   const decisions=urls.map((url,index)=>{

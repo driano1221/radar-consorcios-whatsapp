@@ -1,3 +1,4 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
 // Offline reconciliation: reuse original texts, never call AI or messaging clients.
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
@@ -30,7 +31,7 @@ export function reviewCatalogRow(row,observation={},text) {
 // Every pending reading reaches the same conclusion path, including panel-only
 // sources and legacy recovered suggestions. Delivery state is never an input gate.
 export async function upgradeLegacyTriage(directory,records,state,reviewedIds=new Set()) {
-  const texts=new Map((await nd(directory,'textos-artigos.ndjson')).filter(t=>sha(t.texto||'')===t.texto_sha256).map(t=>[t.documento_id,t]));
+  const texts=new Map((await readArticleTexts(directory)).filter(t=>sha(t.texto||'')===t.texto_sha256).map(t=>[t.documento_id,t]));
   const alternatives=await loadAlternativeDecisionData(directory);
   let updated=0;
   for(const row of records.values()) {
@@ -52,8 +53,10 @@ export async function upgradeLegacyTriage(directory,records,state,reviewedIds=ne
 }
 
 export async function reprocessTriage(directory,{state={},ids,apply=false}={}) {
-  const [archive,texts,reviews,originals,previous]=await Promise.all(['arquivo-coletas.ndjson','textos-artigos.ndjson',
-    'revisoes-eventos.ndjson','triagem-originais.ndjson','triagem-reprocessada.ndjson'].map(n=>nd(directory,n)));
+  const [archive,texts,reviews,originals,previous]=await Promise.all([
+    nd(directory,'arquivo-coletas.ndjson'), readArticleTexts(directory), nd(directory,'revisoes-eventos.ndjson'),
+    nd(directory,'triagem-originais.ndjson'), nd(directory,'triagem-reprocessada.ndjson'),
+  ]);
   const protectedIds=new Set([...reviews,...originals].map(r=>r.documento_id||r.documentId));
   const records=restoreRecoveryFailures(new Map(archive.map(row=>[row.id,row])),state);
   const byText=new Map(texts.filter(t=>sha(t.texto||'')===t.texto_sha256).map(t=>[t.documento_id,t]));

@@ -1,3 +1,5 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
+import { fileURLToPath as catalogPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdtemp, rm, access } from 'node:fs/promises';
@@ -159,7 +161,7 @@ test('Lei 965/2026 de Boa Vista continua Protocolo em cenário isolado, mesmo ap
   const production = await readFile(new URL('../state/news-state.json', import.meta.url), 'utf8');
   const row = (await read('arquivo-coletas.ndjson')).find(v => v.url === 'https://www.diariomunicipal.com.br/famup/materia/EF411DF6');
   assert.ok(row, 'A lei de referência precisa existir no acervo');
-  const original = (await read('textos-artigos.ndjson')).find(v => v.documento_id === row.id);
+  const original = (await readArticleTexts(catalogPath(new URL('../data/catalogo/', import.meta.url)))).find(v => v.documento_id === row.id);
   assert.ok(original?.texto, 'A lei de referência precisa ter texto preservado');
   assert.equal(hash(original.texto), original.texto_sha256);
   const rule = classifyItem({ kind: 'gazette', title: row.titulo, rawText: original.texto });

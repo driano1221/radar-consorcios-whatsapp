@@ -1,3 +1,5 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
+import { fileURLToPath as catalogPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { classifyItem } from '../src/lib/classifier.mjs';
@@ -34,7 +36,7 @@ test('portaria de fiscal não anuncia nova celebração do rateio', () => {
 });
 
 test('textos recuperados em 14/10 distinguem controle, atuação, rateio e orientação', async () => {
-  const stored = (await readFile(new URL('../data/catalogo/textos-artigos.ndjson', import.meta.url), 'utf8')).trim().split('\n').map(JSON.parse);
+  const stored = await readArticleTexts(catalogPath(new URL('../data/catalogo/', import.meta.url)));
   const archive = (await readFile(new URL('../data/catalogo/arquivo-coletas.ndjson', import.meta.url), 'utf8')).trim().split('\n').map(JSON.parse);
   for (const [prefix, category, stage] of [
     ['1af51512','GERAL', /acompanhamento/],
@@ -66,8 +68,7 @@ test('aprovação de projeto para participar do Conclima é autorização, não 
 });
 
 test('cinco textos recuperados mantêm a categoria e a etapa jurídica corretas', async () => {
-  const stored = (await readFile(new URL('../data/catalogo/textos-artigos.ndjson', import.meta.url), 'utf8'))
-    .split(/\r?\n/).filter(Boolean).map(JSON.parse);
+  const stored = await readArticleTexts(catalogPath(new URL('../data/catalogo/', import.meta.url)));
   const archive = (await readFile(new URL('../data/catalogo/arquivo-coletas.ndjson', import.meta.url), 'utf8'))
     .split(/\r?\n/).filter(Boolean).map(JSON.parse);
   const byId = new Map(archive.map((row) => [row.id, row]));

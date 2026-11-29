@@ -1,3 +1,5 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
+import { fileURLToPath as catalogPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -18,7 +20,7 @@ test('13 históricos têm prova preservada, 5 confirmações, 4 duplicatas e 4 d
   const journal = JSON.parse(await readFile(`${directory}/lote-historicos-13.json`, 'utf8'));
   const archive = await nd('arquivo-coletas.ndjson');
   const reviews = (await nd('revisoes-eventos.ndjson')).filter(r => r.lote_retroativo === batch);
-  const allTexts = await nd('textos-artigos.ndjson');
+  const allTexts = await readArticleTexts(catalogPath(new URL('../data/catalogo/', import.meta.url)));
   const texts = allTexts.filter(r => r.lote_retroativo === batch);
   const alternatives = (await nd('fontes-alternativas.ndjson')).filter(r => r.lote_retroativo === batch);
   assert.equal(journal.registros.length, 13); assert.equal(reviews.length, 13);
@@ -45,7 +47,7 @@ test('13 históricos têm prova preservada, 5 confirmações, 4 duplicatas e 4 d
 test('CNM original continua distinto da reprodução Conclima; Paraná e protocolo, não adesão consumada', async () => {
   const review = (await nd('revisoes-eventos.ndjson')).find(r => r.documento_id.startsWith('74fb6772'));
   const source = (await nd('fontes-alternativas.ndjson')).find(r => r.documento_id === review.documento_id);
-  const original = (await nd('textos-artigos.ndjson')).find(r => r.documento_id === review.documento_id);
+  const original = (await readArticleTexts(catalogPath(new URL('../data/catalogo/', import.meta.url)))).find(r => r.documento_id === review.documento_id);
   assert.equal(original.leitor, 'cnm_inertia_publica');
   assert.match(original.url_artigo, /cnm.org.br/);
   assert.notEqual(original.texto_sha256, source.texto_sha256);

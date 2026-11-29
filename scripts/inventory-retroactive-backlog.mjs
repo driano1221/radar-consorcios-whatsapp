@@ -1,10 +1,11 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
 // Read-only inventory: no downloads, classifications, catalog writes or sending.
 import { readFile } from 'node:fs/promises';
 import { contentQuality } from './build-dashboard.mjs';
 const nd = async name => (await readFile(`data/catalogo/${name}`, 'utf8')).trim().split(/\r?\n/).filter(Boolean).map(JSON.parse);
 const archive = await nd('arquivo-coletas.ndjson');
 const reviews = new Set((await nd('revisoes-eventos.ndjson')).map(x => x.documento_id));
-const texts = new Set((await nd('textos-artigos.ndjson')).filter(x => x.texto).map(x => x.documento_id));
+const texts = new Set((await readArticleTexts('data/catalogo')).filter(x => x.texto).map(x => x.documento_id));
 const decisionFile = JSON.parse(await readFile('state/news-state.json', 'utf8'));
 const decisions = decisionFile.decisions || {};
 const records = [];

@@ -1,3 +1,5 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
+import { fileURLToPath as catalogPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,mkdtemp,rm} from 'node:fs/promises';
@@ -16,7 +18,7 @@ import {fileURLToPath} from 'node:url';
 import {prepareWeeklyState} from '../src/lib/weekly-selection.mjs';
 import {buildWeeklyReport} from '../src/lib/history.mjs';
 const nd=async name=>(await readFile(new URL(`../data/catalogo/${name}`,import.meta.url),'utf8')).trim().split('\n').map(JSON.parse);
-const [archive,texts]=await Promise.all(['arquivo-coletas.ndjson','textos-artigos.ndjson'].map(nd));
+const [archive,texts]=await Promise.all([nd('arquivo-coletas.ndjson'), readArticleTexts(catalogPath(new URL('../data/catalogo/', import.meta.url)))]);
 const sources=['d7a3ab09','727e9495'].map(prefix=>{
   const row=archive.find(r=>r.id.startsWith(prefix)),text=texts.find(t=>t.documento_id===row.id);
   assert.equal(createHash('sha256').update(text.texto).digest('hex'),text.texto_sha256);

@@ -1,3 +1,4 @@
+import { readArticleTexts } from '../src/lib/article-text-files.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
@@ -148,7 +149,7 @@ test('duas recuperações preservam IDs, decisão, prova e envios; fonte alterna
     const after = (await readFile(file, 'utf8')).trim().split('\n').map(JSON.parse);
     for (const key of ['id', 'url', 'decisao_base', 'trecho', 'enviado_em', 'etapa']) assert.equal(after[0][key], record[key]);
     assert.equal(after.length, 2);
-    const stored = (await readFile(path.join(directory, 'textos-artigos.ndjson'), 'utf8')).trim().split('\n').map(JSON.parse);
+    const stored = await readArticleTexts(directory);
     assert.equal(stored.length, 1); assert.equal(stored[0].documento_id, 'pdf');
     assert.deepEqual(after[1], original);
   } finally { await rm(directory, { recursive: true, force: true }); }
