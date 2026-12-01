@@ -34,6 +34,11 @@ export function itemId(item) {
   return sha256(`${canonicalUrl(item.url)}|${normalizeForMatch(item.title)}`);
 }
 
+// O mesmo alerta conserva o identificador no envio automático e no dirigido.
+export function alertMessageId(item) {
+  return '3EB0' + sha256('radar-alert:' + (item.id || itemId(item))).slice(0, 18).toUpperCase();
+}
+
 function significantTokens(item) {
   const text = normalizeForMatch(
     `${item.title || ''} ${(item.summary || item.rawText || '').slice(0, 700)}`,

@@ -7,6 +7,7 @@ import makeWASocket, {
   useMultiFileAuthState,
 } from '@whiskeysockets/baileys';
 import pino from 'pino';
+import { findDifferentWebVersion, readAcceptedWebVersion, rememberWebVersion } from './wa-web-version.mjs';
 
 const logger = pino({ level: process.env.BAILEYS_LOG_LEVEL || 'silent' });
 
@@ -70,9 +71,11 @@ async function connectOnce({ authDir, onQr, timeoutMs, webVersion }) {
     });
   }); } catch (error) {
     socket.end(error);
+    error.webVersion = version;
     throw error;
   }
 
+  await rememberWebVersion(authDir, version);
   return socket;
 }
 
@@ -84,15 +87,18 @@ export async function connectWhatsApp({ authDir, onQr, timeoutMs = 70_000 }) {
     DisconnectReason.timedOut,
     DisconnectReason.unavailableService,
   ]);
-  let webVersion;
+  let webVersion = await readAcceptedWebVersion(authDir);
+  let refreshedAfter405 = false;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
       return await connectOnce({ authDir, onQr, timeoutMs, webVersion });
     } catch (error) {
-      if (attempt < 3 && error.statusCode === 405 && !webVersion) {
-        const result = await fetchLatestWaWebVersion({ timeout: 8000 });
-        if (result.isLatest && result.version?.length === 3 && result.version.every(Number.isInteger)) {
-          webVersion = result.version;
+      if (attempt < 3 && error.statusCode === 405 && !refreshedAfter405) {
+        refreshedAfter405 = true;
+        const alternate = await findDifferentWebVersion(error.webVersion ?? webVersion,
+          () => fetchLatestWaWebVersion({ timeout: 8000 }), () => fetchLatestBaileysVersion({ timeout: 8000 }));
+        if (alternate) {
+          webVersion = alternate;
           console.log('Versão do WhatsApp Web atualizada após recusa da conexão.');
           continue;
         }

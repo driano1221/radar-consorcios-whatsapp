@@ -1,10 +1,9 @@
 // Deliver only explicitly requested, already queued approvals; no collection or AI.
 import assert from 'node:assert/strict';
-import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {loadConfig} from '../src/config.mjs';
-import {loadState,saveState,selectUnseen,markSeen,markPendingFailure,countSentToday} from '../src/lib/dedupe.mjs';
+import {loadState,saveState,selectUnseen,markSeen,markPendingFailure,countSentToday,alertMessageId} from '../src/lib/dedupe.mjs';
 import {loadEditorialGuard,applyEditorialGuard,loadConfirmedEventRegistry} from '../src/lib/editorial-guard.mjs';
 import {reuseArticleTexts} from '../src/lib/article-text-store.mjs';
 import {classifyItem} from '../src/lib/classifier.mjs';
@@ -35,7 +34,7 @@ export async function deliverApprovedPending(state,items,{send,save,config}) {
   if(!items.length)return 0;
   assert.ok(items.length<=config.maxPostsPerRun && items.length<=config.maxPostsPerDay-countSentToday(state),'Limite de envio atingido');
   const messages=items.map(item=>({item,text:formatWhatsAppMessage(item),
-    messageId:'3EB0'+createHash('sha256').update('radar-alert:'+item.id).digest('hex').slice(0,18).toUpperCase()}));
+    messageId:alertMessageId(item)}));
   try {
     const sent=await send({authDir:config.authDir,groupId:config.groupId,messages,delayMs:config.messageDelayMs,
       onSent:async entry=>{markSeen(state,entry.item);await save(state);}});

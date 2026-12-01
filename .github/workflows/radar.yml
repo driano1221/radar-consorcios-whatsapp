@@ -108,7 +108,9 @@ jobs:
 
       - name: Atualizar base histórica de consórcios
         id: catalog
-        if: steps.freshness.outputs.run == 'true' && env.PERSIST_STATE == 'true'
+        if: >-
+          ${{ !cancelled() && env.PERSIST_STATE == 'true' &&
+          (steps.collect.outcome == 'success' || steps.collect.outputs.delivery_failed == 'true') }}
         run: |
           if [ -z "$PENDING_DELIVERY_IDS" ]; then
             npm run catalog:update
@@ -118,7 +120,7 @@ jobs:
 
       - name: Validar base após a coleta
         id: validate_catalog
-        if: steps.catalog.outcome == 'success'
+        if: ${{ !cancelled() && steps.catalog.outcome == 'success' }}
         env:
           SEND_ENABLED: 'false'
           PERSIST_STATE: 'false'

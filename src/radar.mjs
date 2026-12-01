@@ -13,6 +13,7 @@ import {
   saveState,
   selectUnseen,
   countSentToday,
+  alertMessageId,
 } from './lib/dedupe.mjs';
 import { formatRunSummary, formatScraperSummary, formatWhatsAppMessage } from './lib/format.mjs';
 import { fetchGoogleNews } from './lib/sources/google-news.mjs';
@@ -326,7 +327,8 @@ async function main() {
     return;
   }
 
-  const payload = unseen.map((item, index) => ({ item, presented: presentedUnseen[index], text: formatWhatsAppMessage(presentedUnseen[index]) }));
+  const payload = unseen.map((item, index) => ({ item, presented: presentedUnseen[index],
+    text: formatWhatsAppMessage(presentedUnseen[index]), messageId: alertMessageId(item) }));
   await saveState(config.stateFile, state);
   let sent;
   try {
@@ -343,6 +345,9 @@ async function main() {
   } catch (error) {
     markPendingFailure(state, unseen, error);
     await saveState(config.stateFile, state);
+    if (config.persistState && process.env.GITHUB_OUTPUT) {
+      await appendFile(process.env.GITHUB_OUTPUT, 'delivery_failed=true\n', 'utf8');
+    }
     throw error;
   }
   await appendGitHubSummary(
