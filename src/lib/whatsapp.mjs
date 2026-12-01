@@ -2,6 +2,7 @@ import { mkdir } from 'node:fs/promises';
 import makeWASocket, {
   DisconnectReason,
   fetchLatestBaileysVersion,
+  fetchLatestWaWebVersion,
   makeCacheableSignalKeyStore,
   useMultiFileAuthState,
 } from '@whiskeysockets/baileys';
@@ -28,10 +29,10 @@ if (!globalThis[signalLogFilter]) {
   globalThis[signalLogFilter] = true;
 }
 
-async function connectOnce({ authDir, onQr, timeoutMs }) {
+async function connectOnce({ authDir, onQr, timeoutMs, webVersion }) {
   await mkdir(authDir, { recursive: true });
   const { state, saveCreds } = await useMultiFileAuthState(authDir);
-  const { version } = await fetchLatestBaileysVersion();
+  const version = webVersion ?? (await fetchLatestBaileysVersion({ timeout: 8000 })).version;
   const socket = makeWASocket({
     version,
     // Cache recomendado pelo Baileys: reduz leituras repetidas das chaves
@@ -46,7 +47,7 @@ async function connectOnce({ authDir, onQr, timeoutMs }) {
   });
   socket.ev.on('creds.update', saveCreds);
 
-  await new Promise((resolve, reject) => {
+  try { await new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error('Tempo esgotado ao conectar ao WhatsApp.')), timeoutMs);
     socket.ev.on('connection.update', async ({ connection, lastDisconnect, qr }) => {
       if (qr && onQr) await onQr(qr);
@@ -67,7 +68,10 @@ async function connectOnce({ authDir, onQr, timeoutMs }) {
         reject(error);
       }
     });
-  });
+  }); } catch (error) {
+    socket.end(error);
+    throw error;
+  }
 
   return socket;
 }
@@ -80,10 +84,19 @@ export async function connectWhatsApp({ authDir, onQr, timeoutMs = 70_000 }) {
     DisconnectReason.timedOut,
     DisconnectReason.unavailableService,
   ]);
+  let webVersion;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
-      return await connectOnce({ authDir, onQr, timeoutMs });
+      return await connectOnce({ authDir, onQr, timeoutMs, webVersion });
     } catch (error) {
+      if (attempt < 3 && error.statusCode === 405 && !webVersion) {
+        const result = await fetchLatestWaWebVersion({ timeout: 8000 });
+        if (result.isLatest && result.version?.length === 3 && result.version.every(Number.isInteger)) {
+          webVersion = result.version;
+          console.log('Versão do WhatsApp Web atualizada após recusa da conexão.');
+          continue;
+        }
+      }
       if (!transientCodes.has(error.statusCode) || attempt === 3) throw error;
       console.log(`WhatsApp indisponível temporariamente; reconexão ${attempt}/3...`);
       await new Promise((resolve) => setTimeout(resolve, 1000 * attempt));
