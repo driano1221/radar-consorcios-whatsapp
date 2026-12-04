@@ -766670,7 +766670,7 @@
       "query": "consórcio",
       "from": "2026-11-26",
       "to": "2026-12-01",
-      "nextPage": 4,
+      "nextPage": 7,
       "complete": false,
       "pending": [
         {
@@ -766727,8 +766727,8 @@
       "query": "consórcio",
       "from": "2026-12-02",
       "to": "2026-12-03",
-      "nextPage": 2,
-      "complete": false,
+      "nextPage": 3,
+      "complete": true,
       "pending": [],
       "headUrls": [
         "https://www.diariomunicipal.com.br/amupe/materia/4CDC565C",
