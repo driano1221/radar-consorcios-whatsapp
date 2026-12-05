@@ -770047,7 +770047,7 @@
       "query": "consórcio",
       "from": "2026-11-26",
       "to": "2026-12-01",
-      "nextPage": 7,
+      "nextPage": 9,
       "complete": false,
       "pending": [
         {
@@ -770073,6 +770073,10 @@
         }
       ],
       "headUrls": [
+        "https://www.diariomunicipal.com.br/amm-mg/materia/7581EE1D",
+        "https://www.diariomunicipal.com.br/amm-mg/materia/BDC469BB",
+        "https://www.diariomunicipal.com.br/amm-mg/materia/789C74EE",
+        "https://www.diariomunicipal.com.br/amm-mg/materia/BEE33903",
         "https://www.diariomunicipal.com.br/amm-mg/materia/00281DFD",
         "https://www.diariomunicipal.com.br/amm-mg/materia/AD276827",
         "https://www.diariomunicipal.com.br/amm-mg/materia/338E9154",
@@ -770093,19 +770097,15 @@
         "https://www.diariomunicipal.com.br/amm-mg/materia/64E155EA",
         "https://www.diariomunicipal.com.br/amm-mg/materia/8AD90F90",
         "https://www.diariomunicipal.com.br/amm-mg/materia/5C84EC36",
-        "https://www.diariomunicipal.com.br/amm-mg/materia/3A7F01A6",
-        "https://www.diariomunicipal.com.br/amm-mg/materia/EEC4EF8F",
-        "https://www.diariomunicipal.com.br/amm-mg/materia/0D9BE9EB",
-        "https://www.diariomunicipal.com.br/amm-mg/materia/FEDBF02A",
-        "https://www.diariomunicipal.com.br/amm-mg/materia/5B0A0F42"
+        "https://www.diariomunicipal.com.br/amm-mg/materia/3A7F01A6"
       ]
     },
     "https://www.diariomunicipal.com.br/amupe/pesquisar": {
       "query": "consórcio",
-      "from": "2026-12-02",
-      "to": "2026-12-03",
-      "nextPage": 3,
-      "complete": true,
+      "from": "2026-12-03",
+      "to": "2026-12-04",
+      "nextPage": 2,
+      "complete": false,
       "pending": [],
       "headUrls": [
         "https://www.diariomunicipal.com.br/amupe/materia/4CDC565C",
