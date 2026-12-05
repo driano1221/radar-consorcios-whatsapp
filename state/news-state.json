@@ -773201,8 +773201,8 @@
       "query": "consórcio",
       "from": "2026-12-03",
       "to": "2026-12-04",
-      "nextPage": 2,
-      "complete": false,
+      "nextPage": 3,
+      "complete": true,
       "pending": [],
       "headUrls": [
         "https://www.diariomunicipal.com.br/amupe/materia/4CDC565C",
