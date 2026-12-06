@@ -6,9 +6,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { classifyItem } from '../src/lib/classifier.mjs';
 import { saveCatalog } from '../src/lib/catalog.mjs';
+import { canonicalUrl } from '../src/lib/dedupe.mjs';
 
 const root = new URL('../', import.meta.url);
-const state = JSON.parse(await readFile(new URL('state/news-state.json', root), 'utf8'));
+// Entradas históricas do classificador, preservadas antes da expiração do estado operacional.
+const inputs = JSON.parse(await readFile(new URL('./fixtures/pair-review-inputs.json', import.meta.url), 'utf8'));
 const archive = new Map((await readFile(new URL('data/catalogo/arquivo-coletas.ndjson', root), 'utf8'))
   .split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line)).map((row) => [row.id, row]));
 const reviews = (await readFile(new URL('data/catalogo/revisoes-eventos.ndjson', root), 'utf8'))
@@ -27,8 +29,9 @@ for (const [prefix, expectedAutomatic, expectedDecision, expectedEditorial] of c
     const id = [...archive.keys()].find((key) => key.startsWith(prefix));
     assert.ok(id);
     const row = archive.get(id);
-    const item = state.observations[id]?.item;
-    assert.ok(item);
+    const item = inputs[id];
+    assert.ok(item?.summary, `Entrada de regressão ausente para ${id}`);
+    assert.equal(createHash('sha256').update(canonicalUrl(item.url)).digest('hex'), id);
     assert.equal(classifyItem(item).category, expectedAutomatic);
     const review = reviews.find((entry) => entry.documento_id === id);
     assert.equal(review?.decisao, expectedDecision);
