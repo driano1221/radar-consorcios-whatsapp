@@ -1,8 +1,8 @@
 # Panorama da base histórica
 
-- 11468 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
-- 481 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
-- 139 identidades candidatas de consórcios; 275 vínculos documentais, dos quais 87 apoiados em fonte complementar conferida. A identidade e os eventos ainda exigem validação independente.
+- 11617 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
+- 482 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
+- 140 identidades candidatas de consórcios; 276 vínculos documentais, dos quais 87 apoiados em fonte complementar conferida. A identidade e os eventos ainda exigem validação independente.
 - 226 documentos relevantes sem identidade segura, listados em `identidade-pendente.csv`.
 
 ## Registros por tema
@@ -11,15 +11,15 @@
 |---|---:|
 | ATUAÇÃO | 159 |
 | RATEIO | 87 |
-| GOVERNANÇA | 79 |
-| FINANÇAS | 37 |
+| GOVERNANÇA | 80 |
+| FINANÇAS | 38 |
 | CONTROLE | 32 |
 | ADESÃO AUTORIZADA | 29 |
 | PROTOCOLO | 23 |
 | ADESÃO | 10 |
 | CRISE | 6 |
 | RATEIO EM TRAMITAÇÃO | 6 |
-| CRIAÇÃO | 4 |
+| CRIAÇÃO | 3 |
 | SAÍDA | 3 |
 | COOPERAÇÃO AUTORIZADA | 2 |
 | ADESÃO EM TRAMITAÇÃO | 1 |
@@ -31,6 +31,8 @@
 
 | Publicação | Tema e etapa | Situação | Documento |
 |---|---|---|---|
+| 2026-12-07 | GOVERNANÇA — regra de reajuste e vigência publicada; novos contratos e pagamentos não comprovados | confirmado pela triagem — lei regula contratos futuros e limites administrativos; não comprova assinatura nem ingresso | [LEI Nº 476, DE 04 DE DEZEMBRO DE 2026](https://www.diariomunicipal.com.br/aprece/materia/B3D42A44) |
+| 2026-12-05 | FINANÇAS — relato — conferir documento original | descartado pela triagem — Regra e segunda leitura rejeitam o conteúdo examinado. | [Detalhes do Acórdão - 1758/2026 - Primeira Câmara - TCE-PR](https://news.google.com/rss/articles/CBMid0FVX3lxTE5xNjlUSWtGcHFad3B0Q3BFU0hwZmZmUkN5eEtab1BKbUFkVloya01zby1wN3dxNmN5N29CR25lanJYTTEyOU4tRXFYRkJEbV9lYmJreEpRazdCSUwwY3JRSDlydHJxU0VRZVZNVkE0elJ4Q2VQLVlr?oc=5) |
 | 2026-12-04 | RATEIO — aditivo de rateio formalizado; pagamento e novo ingresso não comprovados | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [2 º TERMO ADITIVO AO CONTRATO DE RATEIO Nº 001/2026 Contrato Administrativo nº. 007/2026](https://amm.diariomunicipal.org/publicacao/1955294/) |
 | 2026-12-03 | GOVERNANÇA — relato — conferir documento original | confirmado pela triagem — Texto original lido; regra e segunda leitura concordam, com evidência literal. | [Prefeitos de São Gonçalo do Abaeté e Patos de Minas são eleitos para comandar o CISALP - Regionalzão](https://news.google.com/rss/articles/CBMi5AFBVV95cUxPajAwX0cySnZhZ09uaXFmS1pYMVNleGliRl9JRWNhZ1k0YWwybnJ5UExycEc2dDBwV09IV1ZENVpVbXI4RXRreUxJZXZqdk1Cako4UEUwOWMzQnhwdkRKTFkyZGRSMGl0STFmR0hyZ0otWVA2ZnlBQ2ZTOXFfU24tZUxKS3NTZmNCSXBaMVdLZ3VyX0JDelhwTWVNblhVcFE4eEtOSzFReUltRmM1ZV9VbzhxaHkyMFFtRlhxYUVWaHV6a0lGQ3ZDREpELV9rY2gwY3dHY0EteHI4enA1R2JZMXdxZmc?oc=5) |
 | 2026-12-03 | PROTOCOLO — ratificação legal do protocolo; ingresso homologado, constituição e rateio assinado não comprovados | confirmado pela triagem — dispositivo legal ratifica protocolo; não inferir efeitos posteriores | [LEI ORDINÁRIA Nº 2.399/2026 - RATIFICA O PROTOCOLO DE INTENÇÕES CONSOLIDADO DO CONSÓRCIO INTERMUNICIPAL DE ABRIGO PARA CRIANÇA E ADOLESCENTE – CIACA](https://diariomunicipal.sc.gov.br/atos/9015867) |
@@ -40,11 +42,9 @@
 | 2026-12-02 | FINANÇAS — crédito suplementar do próprio consórcio autorizado; não comprova pagamento ou novo rateio | confirmado pela triagem — ato orçamentário do consórcio, distinto de rubrica genérica em orçamento municipal | [ATO DE CONSÓRCIO Nº 139/2026](https://www.diariomunicipal.com.br/amp/materia/80F11E14) |
 | 2026-12-02 | FINANÇAS — crédito suplementar do próprio consórcio autorizado; não comprova pagamento ou novo rateio | confirmado pela triagem — ato orçamentário do consórcio, distinto de rubrica genérica em orçamento municipal | [ATO DE CONSÓRCIO Nº 141/2026](https://www.diariomunicipal.com.br/amp/materia/F6B31407) |
 | 2026-12-02 | FINANÇAS — crédito suplementar do próprio consórcio autorizado; não comprova pagamento ou novo rateio | confirmado pela triagem — ato orçamentário do consórcio, distinto de rubrica genérica em orçamento municipal | [ATO DE CONSÓRCIO Nº 153/2026](https://www.diariomunicipal.com.br/amp/materia/FC007351) |
-| 2026-12-02 | CRIAÇÃO — constituição documentada | descartado pela triagem — Regra e segunda leitura rejeitam o conteúdo examinado. | [Novo consórcio assume gestão da Arena Niterói nesta quinta-feira - A Tribuna RJ](https://news.google.com/rss/articles/CBMipAFBVV95cUxNSU81djZwNzJSMFNqakxPYy03MG9tajM4MWRGLVNDN29pMVN0T1VHbUhHT0UzU0R2Z2RncGgtdUlCSi1WWk5DcmxhdmhLMVQ2el9ULTZBcUNUM1MwbkY5SzBZYkFUTFFaX3Y2c3oyUTVvamlEMnFhajdsZEU3VUdaM2owNFFKcmI3ZGk1d2xHN1ItdzdiSUpzQzBxbHpKZ1pwY2lDLQ?oc=5) |
 | 2026-12-01 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [EXTRATO DE CONTRATO DE RATEIO N.º 38-A/2026 – CIMOP](https://www.diariomunicipal.com.br/femurn/materia/4AF79EE3) |
 | 2026-12-01 | RATEIO — aditivo de rateio formalizado; pagamento e novo ingresso não comprovados | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [PRIMEIRO TERMO ADITIVO AO CONTRATO DE RATEIO Nº 007/2026](https://www.diariomunicipal.com.br/amp/materia/39341D62) |
 | 2026-12-01 | ADESÃO — relato — conferir documento original | descartado pela triagem — Regra e segunda leitura rejeitam o conteúdo examinado. | [Consórcio Central-MS convoca prefeitos para eleição de nova diretoria em dezembro - Midiamax](https://news.google.com/rss/articles/CBMirwFBVV95cUxOSEtHaUF4RzBVVThSZDcwM0RpUWtiN2J6T0tudWRVQ19vTTNrTDl0TEVYZG5fOUd6aEk5RzhJSlMzQzFaYTBJMVA5cXZTQUdvNnR5YmtrNE1INTY5NG1LMEZQZDY3dEZjbV9oVl9KaVdhTko5eC0td3ZPQmhMcHRiSktGSE1Bb0RJUm1NMEtRb0xsQTJYTkRTRXhXNUh5VWJPaTZGM19nSmR2STVQWTc4?oc=5) |
 | 2026-12-01 | ATUAÇÃO — instrumento município–consórcio publicado; execução, pagamento e novo ingresso não inferidos | confirmado pela triagem — partes públicas e objeto do instrumento identificados; fornecedor privado não é o fato aceito | [Diário Oficial de Cafezal do Sul (PR)](https://data.queridodiario.ok.org.br/4103479/2026-12-01/a8cb4a2ec1ae84585a4d575be8062649f45c50c6.pdf) |
-| 2026-11-30 | ATUAÇÃO — relato — conferir documento original | confirmado pela triagem — Texto original lido; regra e segunda leitura concordam, com evidência literal. | [Grande ABC ganha guia digital inédito que reúne mais de 3... - Consórcio Intermunicipal - Grande ABC](https://news.google.com/rss/articles/CBMi4gFBVV95cUxPNjRMemIxY0hackFlc0Uzd2U4WGIxNmVRdkJhaWdBQWJ6cC1OR2wtdV9Yam11SXZnS0s4TXVFMERMVmNHVC1HN1ZTeVVIVzRfVk9FZ1V3X0w3VkIwb3ZPSlBkZVM4NUF5OTluQVJsMDJUc2ZNU3pKajFZOUR3TzA0bS0wcUtMb0d1aHlrendPNmIyU1otVUFjVmlxa3NISnBjbHNTMHJNdmdPQm9YZFdMa2x5d2hxbVJBWHBxS0h0aThFTlZFd2tSQUZEMjFqRkR2ODBoa2RXb0l2bUVubV9vUmhB?oc=5) |
 
 Veja todos os registros em `eventos.csv`. Classificação automática, publicação pelo radar e autorização legal não comprovam sozinhas a composição de um consórcio.
