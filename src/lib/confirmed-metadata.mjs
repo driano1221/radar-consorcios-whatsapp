@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto';
+
 // Exact documentary names. Short forms require a matching UF and their own
 // occurrence in the act. A shared acronym alone is never an identity key.
 const references = [
@@ -19,6 +21,36 @@ export function recordedContractClause(item,stored){
   const clauses=[...stored.texto.matchAll(/(?:que\s+)?entre\s+si\s+(?:celebram|firmam)\b[^.;]{15,420}/giu)];
   if(clauses.length!==1 || !/cons[oó]rcio/i.test(clauses[0][0]) || !/munic[ií]pio/i.test(clauses[0][0])) return '';
   return clauses[0][0];
+}
+
+export function applyDocumentCheck(item,stored,check,identityHold){
+  const meta=item.metadata;
+  const facts=item.editorialReview?.facts || {};
+  if(!check || identityHold || check.id!==item.id || item.documentParentId || item.splitPublication ||
+    facts.identidade_nao_aplicavel || meta.uf.status==='não aplicável') return;
+  const sameSource=stored?.url_artigo===check.url;
+  const digest=sameSource && createHash('sha256').update(stored.texto).digest('hex');
+  if(!sameSource || digest!==check.sha256 || stored.texto_sha256!==digest){
+    meta.warnings.push('Conferência documental anterior exige revalidação da fonte.');
+    meta.accepted=false;
+    return;
+  }
+  const body=' '+key(stored.texto)+' ';
+  const names=Array.isArray(facts.consorcios)?facts.consorcios:[facts.consorcio || facts.sigla];
+  const cities=Array.isArray(facts.municipios)?facts.municipios:[facts.municipio];
+  if(!body.includes(' '+key(check.name)+' ') || !body.includes(' '+key(check.city+' '+check.uf)+' ') ||
+    names.some(n=>n && key(n)!==key(check.name)) || cities.some(n=>n && key(n)!==key(check.city)) ||
+    (facts.uf && key(facts.uf)!==key(check.uf)) || meta.warnings.length){
+    meta.warnings.push('Conferir divergência entre a ficha documental e a identificação atual.');
+    meta.accepted=false;
+    return;
+  }
+  meta.names=[check.name];
+  meta.consortium=field(check.name,'documentado',check.url);
+  meta.municipality=field(check.city,'documentado',check.url);
+  meta.uf=field(check.uf,'documentado',check.url);
+  meta.partySource=check.url;
+  meta.accepted=true;
 }
 
 export function identityIndex(consortia) {

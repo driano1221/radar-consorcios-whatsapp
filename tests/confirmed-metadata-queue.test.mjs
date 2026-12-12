@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {confirmedMetadata,identityIndex,recordedContractClause} from '../src/lib/confirmed-metadata.mjs';
+import {createHash} from 'node:crypto';
+import {confirmedMetadata,identityIndex,recordedContractClause,applyDocumentCheck} from '../src/lib/confirmed-metadata.mjs';
 import {planRecovery} from '../src/lib/recovery-queue.mjs';
 import {enrichArticles} from '../src/lib/article-enrichment.mjs';
 
@@ -31,6 +32,21 @@ test('aprende nomes do catálogo quando o trecho atribui o ato e delimita o nome
   assert.equal(metadata(nome+' aprovou a medida.').consortium.status,'documentado');
   assert.equal(metadata(nome+' do Oeste aprovou a medida.').consortium.value,'');
   assert.equal(metadata('Consulta sobre '+nome+'.').consortium.value,'');
+});
+test('conferência de documento exige ID, URL, hash e preserva correção humana',()=>{
+  const texto=item.evidence, sha256=createHash('sha256').update(texto).digest('hex');
+  const stored={texto,texto_sha256:sha256,url_artigo:item.url};
+  const check={id:'id',url:item.url,sha256,name:'Consórcio Público Interfederativo de Saúde do Oeste de Santa Catarina',city:'Lacerdópolis',uf:'SC'};
+  const doc={...item,id:'id',metadata:confirmedMetadata(item,{},sc,registry)};
+  applyDocumentCheck(doc,stored,check,false);
+  assert.equal(doc.metadata.municipality.basis,check.url);
+  applyDocumentCheck(doc,{...stored,texto:texto+' alterado'},check,false);
+  assert.equal(doc.metadata.accepted,false);
+  const revised={...item,editorialReview:{facts:{municipio:'Outro'}},id:'id'};
+  revised.metadata=confirmedMetadata(revised,{},sc,registry);
+  applyDocumentCheck(revised,stored,check,false);
+  assert.equal(revised.metadata.municipality.value,'Outro');
+  assert.equal(revised.metadata.accepted,false);
 });
 test('leitura devida mais antiga mantém lugar, cotas e recuo preservados',()=>{
   const rows=Array.from({length:7},(_,i)=>({id:String(i),url:'https://'+(i<4?'a':'b')+'.example/doc',primeira_coleta:'2026-12-0'+(i+1),ultima_coleta:'2026-12-10',titulo:'ato'}));

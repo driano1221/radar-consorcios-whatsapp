@@ -107,7 +107,9 @@ function deckItems() {
   const query = $('#deck-search').value.toLocaleLowerCase('pt-BR').trim();
   const filter = $('#deck-filter').value;
   const category = $('#deck-category').value;
-  return state.data.items.filter((item) => (filter === 'all' || triageBucket(item) === filter || filter==='delivery' && isQueuedForDelivery(item) ||
+  return state.data.items.filter((item) => (filter === 'all' || triageBucket(item) === filter ||
+    (filter==='metadata-open' && item.metadata?.accepted===false) ||
+    (filter==='metadata-validated' && item.metadata?.accepted===true) || filter==='delivery' && isQueuedForDelivery(item) ||
     pendingKinds.some((kind) => kind.key === filter && kind.matches(item))) &&
     (!category || item.categoryFamily === category) &&
     (!query || [item.title, item.source, item.stage, item.category,

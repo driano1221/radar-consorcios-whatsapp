@@ -4,7 +4,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { classifyItem, isStaleLegislativeDocument } from '../src/lib/classifier.mjs';
-import { confirmedMetadata,identityIndex,recordedContractClause } from '../src/lib/confirmed-metadata.mjs';
+import { confirmedMetadata,identityIndex,recordedContractClause,applyDocumentCheck } from '../src/lib/confirmed-metadata.mjs';
+import documentChecks from '../config/confirmed-metadata-evidence.json' with {type:'json'};
 import { resolveGeography } from '../dashboard/src/geography-model.mjs';
 import { compareNewestDiscovery } from '../dashboard/src/triage-model.mjs';
 import {newsCsv} from '../dashboard/src/news-view.mjs';
@@ -541,6 +542,7 @@ export function buildDashboardData({ archive, events, consortia, links, pendingI
   }
   const itemById = new Map(items.map((item) => [item.id, item]));
   const registry=identityIndex(consortia);
+  const checkedDocuments=new Map(documentChecks.map(check=>[check.id,check]));
   const eventRows=new Map((baseTables.find(t=>t.id==='eventos')?.rows || events).map(r=>[r.id,r]));
   for(const item of items.filter(i=>i.baseDecision==='confirmado')){
     const row=eventRows.get(item.id) || {};
@@ -549,7 +551,9 @@ export function buildDashboardData({ archive, events, consortia, links, pendingI
     const stored=articleTextById.get(item.id);
     const clause=recordedContractClause(item,stored);
     const validClause=clause && stored.texto_sha256===createHash('sha256').update(stored.texto).digest('hex')?clause:'';
-    item.metadata=confirmedMetadata(item,row,geography,registry,Boolean(hold && !['nome completo e sigla não confirmados no trecho','sem trecho preservado'].includes(hold)),validClause);
+    const identityHold=Boolean(hold && !['nome completo e sigla não confirmados no trecho','sem trecho preservado'].includes(hold));
+    item.metadata=confirmedMetadata(item,row,geography,registry,identityHold,validClause);
+    applyDocumentCheck(item,stored,checkedDocuments.get(item.id),identityHold);
     if(validClause) item.metadata.partySource=stored.url_artigo;
   }
   const geographicTables = baseTables.map((table) => {
@@ -566,8 +570,9 @@ export function buildDashboardData({ archive, events, consortia, links, pendingI
       const reviewed = geographyReviews[row.id] || {};
       const geography = resolveGeography(row, item, reviewed);
       const meta=item.metadata;
-      return { ...row, ...(meta?{consorcio:meta.consortium.value,municipio:meta.municipality.value}:{}), categoria_grupo: categoryGroup(row.tipo_evento), uf: meta?meta.uf.value:geography.ufs.join('/'), uf_criterio: geography.basis,
-        uf_evidencia: geography.evidence, uf_fonte: reviewed.source || item.url || row.url || '' };
+      return { ...row, ...(meta?{consorcio:meta.consortium.value,municipio:meta.municipality.value}:{}), categoria_grupo: categoryGroup(row.tipo_evento), uf: meta?meta.uf.value:geography.ufs.join('/'), uf_criterio: meta?.uf.status==='documentado'?'partes do instrumento':geography.basis,
+        uf_evidencia: meta?.uf.status==='documentado'?[meta.municipality.value,meta.uf.value].join(' / '):geography.evidence,
+        uf_fonte: meta?.uf.status==='documentado'?(meta.partySource || item.url):reviewed.source || item.url || row.url || '' };
     }) };
   });
   return {

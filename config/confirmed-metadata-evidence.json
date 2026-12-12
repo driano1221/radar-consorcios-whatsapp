@@ -1,0 +1,66 @@
+[
+  {
+    "id": "0d36084e44a715a6ec767fd001e84c9d37d0e26d57bb30155c6d9d5d8fc5161a",
+    "url": "https://amm.diariomunicipal.org/publicacao/1944530/",
+    "sha256": "08d287404f21c5c2e5f360f7db4ac613a9cfb5cd147ced5b4559088d1d8b6651",
+    "name": "Consórcio Intermunicipal de Saúde da Região do Vale do Guaporé",
+    "city": "Campos de Júlio",
+    "uf": "MT"
+  },
+  {
+    "id": "5093b0be153744a5dd9c52448cbb03f693e03d2dfb4f266ebf770e730812e49a",
+    "url": "https://amm.diariomunicipal.org/publicacao/1956932/",
+    "sha256": "dd301d05819950d41cfccee6364b1c4fdefc8e884040246463dadc7e422b2da5",
+    "name": "Consórcio Intermunicipal de Desenvolvimento Econômico, Social e Ambiental da Região Sul",
+    "city": "Alto Garças",
+    "uf": "MT"
+  },
+  {
+    "id": "58d9dd4b369773514bbfd4e483bd1876fd6413131f1388a8f5344d04a030f7b3",
+    "url": "https://amm.diariomunicipal.org/publicacao/1940913/",
+    "sha256": "412d307ed771eadea3fa42451c6e90b54ce113adbd5c98c5ec42287d7846e4c0",
+    "name": "Consórcio Público de Saúde Vale do Teles Pires",
+    "city": "Cláudia",
+    "uf": "MT"
+  },
+  {
+    "id": "67f640796c75ccf36b74c7418d7d24a4b3b9cee744d4239887c6a17e1cd151cb",
+    "url": "https://amm.diariomunicipal.org/publicacao/1944528/",
+    "sha256": "ef751eae1e1dbfd192e226a9b68e931f8b82e6d2da388101fd66540d00c3e578",
+    "name": "Consórcio Intermunicipal de Saúde da Região do Vale do Guaporé",
+    "city": "Campos de Júlio",
+    "uf": "MT"
+  },
+  {
+    "id": "6d05a43b8613b1e071e6fa436d61e66514acb9284c29207022c674609420faec",
+    "url": "https://amm.diariomunicipal.org/publicacao/1950075/",
+    "sha256": "4e9c16b2b23287c7630698e5fc91fa36d6d852df8c665b975aeb3dfa5b905b1e",
+    "name": "Consórcio Intermunicipal de Saúde do Oeste de Mato Grosso",
+    "city": "Cáceres",
+    "uf": "MT"
+  },
+  {
+    "id": "9a2a59d01a1f1121be4799638e1d229af77ce3eafd4522b70fe466aa20458f50",
+    "url": "https://amm.diariomunicipal.org/publicacao/1951055/",
+    "sha256": "8de44f2fef67e450f0e70b5b10edb9eb0188a908a4f599fde84907f3aca6e785",
+    "name": "Consórcio Interfederativo de Compras Públicas do Estado de Mato Grosso",
+    "city": "Várzea Grande",
+    "uf": "MT"
+  },
+  {
+    "id": "d07c491c03a251ac1e5550675b1917322efd353656cbd6e4d81e4c4bd08206bb",
+    "url": "https://amm.diariomunicipal.org/publicacao/1955294/",
+    "sha256": "1069990d9f86df333314e52a9adff73c10669ec34a5d7e3d2895f6192d502b7e",
+    "name": "Consórcio Público de Saúde Vale do Teles Pires",
+    "city": "Nova Maringá",
+    "uf": "MT"
+  },
+  {
+    "id": "d7bafc7eb9622b74d20dc2b995ccf7b8f4c68d6a9fa9d59a42975be5a8418639",
+    "url": "https://amm.diariomunicipal.org/publicacao/1943228/",
+    "sha256": "e1b6ffa42729193ee864fb207e5b53b4135ec895d2c4ccff21b049a9ad4450bd",
+    "name": "Consórcio Intermunicipal de Saúde da Região do Vale do Guaporé",
+    "city": "Vale de São Domingos",
+    "uf": "MT"
+  }
+]
