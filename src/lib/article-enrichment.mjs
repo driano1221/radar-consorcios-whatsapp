@@ -147,8 +147,8 @@ async function fetchPublicHtml(url, fetchImpl) {
 
 export async function enrichArticle(item, { fetchImpl = fetch, decode = (url) => decoder.decode(url),
   readability = readWithReadability, trafilatura = readWithTrafilatura, onFailure = () => {},
-  onResolved = () => {} } = {}) {
-  if (!lacksArticleText(item) || item.kind === 'gazette') return item;
+  onResolved = () => {}, requireOriginal = false } = {}) {
+  if ((!requireOriginal && !lacksArticleText(item)) || item.kind === 'gazette') return item;
   let articleUrl = canonicalArticleUrl(item.url);
   if (!articleUrl) { onFailure(item, 'url_invalida'); return item; }
   if (new URL(articleUrl).hostname === 'news.google.com') {
@@ -255,11 +255,11 @@ export async function enrichArticle(item, { fetchImpl = fetch, decode = (url) =>
 }
 
 export async function enrichArticles(items, { limit = 12, concurrency = 3, includeUnsignaled = false,
-  maxDurationMs = Infinity, ...deps } = {}) {
+  maxDurationMs = Infinity, requireOriginal = false, preserveOrder = false, ...deps } = {}) {
   const selected = items.map((item, index) => ({ item, index }))
-    .filter(({ item }) => item.kind !== 'gazette' && lacksArticleText(item) &&
+    .filter(({ item }) => item.kind !== 'gazette' && (requireOriginal || lacksArticleText(item)) &&
       (includeUnsignaled || SIGNAL.test(item.title || '')))
-    .sort((a, b) => Number(/ades[aã]o|ingresso|ratifica|cria[cç][aã]o|retirada|desligamento/i.test(b.item.title)) -
+    .sort((a, b) => preserveOrder ? a.index-b.index : Number(/ades[aã]o|ingresso|ratifica|cria[cç][aã]o|retirada|desligamento/i.test(b.item.title)) -
       Number(/ades[aã]o|ingresso|ratifica|cria[cç][aã]o|retirada|desligamento/i.test(a.item.title)))
     .slice(0, limit);
   const output = [...items];
@@ -278,7 +278,7 @@ export async function enrichArticles(items, { limit = 12, concurrency = 3, inclu
         deps.onFailure?.(source, reason);
       };
       try {
-        output[index] = await enrichArticle(item, { ...deps, onFailure: recordMissing });
+        output[index] = await enrichArticle(item, { ...deps, requireOriginal, onFailure: recordMissing });
         if (output[index] !== item) enriched += 1;
       } catch (error) { failed += 1; recordMissing(item, `erro: ${error.message}`); console.warn(`[texto] ${item.source}: ${error.message}`); }
     }

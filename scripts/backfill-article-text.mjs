@@ -1,3 +1,4 @@
+import { planRecovery } from '../src/lib/recovery-queue.mjs';
 import { readArticleTexts, writeArticleTexts } from '../src/lib/article-text-files.mjs';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -45,48 +46,43 @@ const reviews = (await readFile(path.join(directory, 'revisoes-eventos.ndjson'),
   .split(/\r?\n/).filter(Boolean).map(JSON.parse);
 const reviewed = new Set(reviews.map((row) => row.documento_id));
 for (const id of (await loadOriginalTriage(directory)).keys()) reviewed.add(id);
-const perSource = new Map();
-const candidates = [...records.values()].filter((row) => !textById.has(row.id) &&
+const eligible = [...records.values()].filter((row) => !textById.has(row.id) &&
   (!pendingTriage || row.triagem_automatica?.status==='processando' || row.decisao_base==='processando') &&
   (!requestedId || row.id.startsWith(requestedId)) &&
   (!requestedIds.length || requestedIds.some((id) => row.id.startsWith(id))) &&
   (includeSent || !row.enviado_em) && row.fonte !== 'Querido Diário' &&
   recoveryDue(row, { force }) &&
-  (row.triagem_automatica?.status==='processando'||lacksArticleText({ title: row.titulo, summary: row.trecho })) &&
+  (pendingTriage || row.triagem_automatica?.status==='processando'||lacksArticleText({ title: row.titulo, summary: row.trecho })) &&
   (!titleOnlyGoogle || (row.tipo_evento === 'GERAL' &&
     /^https:\/\/news\.google\.com\//.test(row.url) && contentQuality(row.titulo, row.trecho) !== 'trecho_disponivel')) &&
   ((requestedId || requestedIds.length) ||
-    titleOnlyGoogle || isRecoveryLead(row)))
-  .sort((a, b) => (a.article_attempted_at || '').localeCompare(b.article_attempted_at || '') ||
-    Number(/ades[aã]o|ingresso|ratifica|cria[cç][aã]o|retirada|desligamento/i.test(b.titulo)) -
-    Number(/ades[aã]o|ingresso|ratifica|cria[cç][aã]o|retirada|desligamento/i.test(a.titulo)) ||
-    b.ultima_coleta.localeCompare(a.ultima_coleta))
-  .filter((row) => {
-    const url = alternateById.get(row.id) || row.article_resolved_url || row.article_url || row.url;
-    const host = new URL(url).hostname;
-    const key = host === 'news.google.com' ? row.fonte : host;
-    const count = perSource.get(key) || 0;
-    if (count >= 3) return false;
-    perSource.set(key, count + 1); return true;
-  }).slice(0, limit)
+    pendingTriage || titleOnlyGoogle || isRecoveryLead(row)));
+const queue = planRecovery(eligible, {limit,alternateById,pendingTriage});
+const candidates = queue.selected
   .map((row) => ({ kind: 'news', title: row.titulo,
     url: alternateById.get(row.id) || row.article_resolved_url || row.article_url || row.url, source: row.fonte,
     summary: row.trecho, publishedAt: row.data_publicacao, catalogId: row.id }));
 
 const failureReasons = new Map();
 const resolvedUrls = new Map();
-const attemptedIds = new Set();
+const attemptedIds = new Map();
 const result = await enrichArticles(candidates, { limit, concurrency: 1, maxDurationMs: 90000,
   // Selection already checks relevance or previous recovery attempts above.
-  includeUnsignaled: true,
-  onAttempt: (item) => attemptedIds.add(item.catalogId),
+  includeUnsignaled: true, requireOriginal: pendingTriage, preserveOrder: pendingTriage,
+  onAttempt: (item) => attemptedIds.set(item.catalogId,new Date().toISOString()),
   onResolved: (item, url) => resolvedUrls.set(item.catalogId, url),
   onFailure: (item, reason) => failureReasons.set(item.catalogId, reason) });
+if(pendingTriage && apply){
+  for(const row of eligible){
+    const reason=attemptedIds.has(row.id)?'tentativa realizada':queue.deferred.get(row.id) || 'limite de tempo da rodada';
+    row.article_queue_observation={at:attemptedAt,reason,runId:process.env.GITHUB_RUN_ID || ''};
+  }
+}
 let changed = 0; let newCandidates = 0;
 for (const item of result.items) {
   if (!attemptedIds.has(item.catalogId)) continue;
   const row = records.get(item.catalogId);
-  records.set(row.id, recoveryAttempt(row, { now: attemptedAt,
+  records.set(row.id, recoveryAttempt(row, { now: attemptedIds.get(item.catalogId),
     reason: failureReasons.get(row.id) || '', resolvedUrl: resolvedUrls.get(row.id) }));
   if(apply&&process.env.PERSIST_STATE==='true'&&checkpointRecoveryFailure(state,records.get(row.id),{runId:process.env.GITHUB_RUN_ID||''}))
     await saveState(path.join(root,'state/news-state.json'),state);

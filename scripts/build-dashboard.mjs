@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { classifyItem, isStaleLegislativeDocument } from '../src/lib/classifier.mjs';
+import { confirmedMetadata,identityIndex,recordedContractClause } from '../src/lib/confirmed-metadata.mjs';
 import { resolveGeography } from '../dashboard/src/geography-model.mjs';
 import { compareNewestDiscovery } from '../dashboard/src/triage-model.mjs';
 import {newsCsv} from '../dashboard/src/news-view.mjs';
@@ -410,6 +411,7 @@ export function buildDashboardData({ archive, events, consortia, links, pendingI
         pdf: Boolean(articleText.pdf_sha256), excerpt: textPreview(articleText.texto) } : null,
       alternativeSources: dashboardAlternatives(row.id, alternativeTexts, appliedReview, auto),
       articleRecoveryReason: row.article_recovery_reason || '',
+      articleQueueObservation: row.article_queue_observation || undefined,
       articleAttempts: Number(row.article_attempts || 0),
       articleNextAttemptAt: row.article_next_attempt_at || '',
       articleDuplicateOf: row.article_duplicate_of || '',
@@ -538,6 +540,18 @@ export function buildDashboardData({ archive, events, consortia, links, pendingI
     participationsByConsortium.get(participation.consorcio_id).push(participation);
   }
   const itemById = new Map(items.map((item) => [item.id, item]));
+  const registry=identityIndex(consortia);
+  const eventRows=new Map((baseTables.find(t=>t.id==='eventos')?.rows || events).map(r=>[r.id,r]));
+  for(const item of items.filter(i=>i.baseDecision==='confirmado')){
+    const row=eventRows.get(item.id) || {};
+    const geography=resolveGeography({...row,uf:row.uf || item.uf},item,geographyReviews[item.id]);
+    const hold=pendingIds.get(item.id);
+    const stored=articleTextById.get(item.id);
+    const clause=recordedContractClause(item,stored);
+    const validClause=clause && stored.texto_sha256===createHash('sha256').update(stored.texto).digest('hex')?clause:'';
+    item.metadata=confirmedMetadata(item,row,geography,registry,Boolean(hold && !['nome completo e sigla não confirmados no trecho','sem trecho preservado'].includes(hold)),validClause);
+    if(validClause) item.metadata.partySource=stored.url_artigo;
+  }
   const geographicTables = baseTables.map((table) => {
     if (table.id === 'arquivo') return { ...table, rows: table.rows.map(row => itemById.get(row.id)?.splitPublication
       ? { ...row, decisao_base: 'descartado', situacao_analise: itemById.get(row.id).reason } : row) };
@@ -551,7 +565,8 @@ export function buildDashboardData({ archive, events, consortia, links, pendingI
       const item = itemById.get(row.id) || {};
       const reviewed = geographyReviews[row.id] || {};
       const geography = resolveGeography(row, item, reviewed);
-      return { ...row, categoria_grupo: categoryGroup(row.tipo_evento), uf: geography.ufs.join('/'), uf_criterio: geography.basis,
+      const meta=item.metadata;
+      return { ...row, ...(meta?{consorcio:meta.consortium.value,municipio:meta.municipality.value}:{}), categoria_grupo: categoryGroup(row.tipo_evento), uf: meta?meta.uf.value:geography.ufs.join('/'), uf_criterio: geography.basis,
         uf_evidencia: geography.evidence, uf_fonte: reviewed.source || item.url || row.url || '' };
     }) };
   });

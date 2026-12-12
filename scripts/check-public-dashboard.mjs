@@ -2,6 +2,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {hydrateSnapshot,hydrateTable} from '../dashboard/src/snapshot-loader.mjs';
+import {newsRecord,newsCsv} from '../dashboard/src/news-view.mjs';
 import {buildResults} from '../dashboard/src/results-model.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -34,6 +35,21 @@ if (version.generatedAt !== data.generatedAt || version.lastCollectionAt !== dat
 if (/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i.test(raw) ||
     /\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/.test(raw) || /\b\d{10,20}@g\.us\b/.test(raw))
   throw new Error('Identificador pessoal detectado no pacote público.');
+const csv=await readFile(path.join(directory,'noticias.csv'),'utf8');
+if(csv!==newsCsv(data.items)) throw new Error('Campos públicos e CSV divergentes');
+const confirmed=data.items.filter(i=>i.baseDecision==='confirmado');
+const eventRows=new Map(data.baseTables.find(t=>t.id==='eventos').rows.map(r=>[r.id,r]));
+for(const item of confirmed){
+  const meta=item.metadata, record=newsRecord(item), event=eventRows.get(item.id);
+  if(!meta || !event || event.decisao_base!=='confirmado' || event.consorcio!==record.consortium ||
+      event.uf!==record.uf || event.municipio!==record.municipality) throw new Error('Validação cadastral divergente: '+item.id);
+  for(const field of [meta.consortium,meta.uf,meta.municipality]){
+    if(!['ausente','a conferir','documentado','revisado','não aplicável'].includes(field.status) ||
+        (['documentado','revisado'].includes(field.status) && (!field.value || !field.basis))) throw new Error('Campo sem comprovação: '+item.id);
+  }
+  const accepted=!meta.warnings.length && [meta.consortium,meta.uf,meta.municipality].every(f=>['documentado','revisado','não aplicável'].includes(f.status));
+  if(accepted!==meta.accepted) throw new Error('Aceite cadastral inconsistente: '+item.id);
+}
 const manifestRaw=await readFile(path.join(directory,'snapshot.json'),'utf8');
 const manifest=JSON.parse(manifestRaw);
 if(Buffer.byteLength(manifestRaw)>1_000_000)throw new Error('Manifesto público excede 1 MB');

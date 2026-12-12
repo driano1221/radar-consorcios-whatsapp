@@ -153,7 +153,10 @@ export function mergeCatalogRecord(existing, incoming) {
         (incoming.pontuacao || 0) > (existing.pontuacao || 0))));
   const best = correctedRateioStage || incomingBetter ? incoming : existing;
   const recovery=[existing,incoming].sort((a,b)=>(b.article_attempted_at||'').localeCompare(a.article_attempted_at||''))[0];
+  const queueObservation=[existing.article_queue_observation,incoming.article_queue_observation]
+    .filter(Boolean).sort((a,b)=>b.at.localeCompare(a.at))[0];
   return { ...best,
+    ...(queueObservation?{article_queue_observation:queueObservation}:{}),
     primeira_coleta: [existing.primeira_coleta, incoming.primeira_coleta].filter(Boolean).sort()[0] || '',
     ultima_coleta: [existing.ultima_coleta, incoming.ultima_coleta].filter(Boolean).sort().at(-1) || '',
     enviado_em: existing.enviado_em || incoming.enviado_em || '',

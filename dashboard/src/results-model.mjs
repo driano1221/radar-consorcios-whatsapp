@@ -116,17 +116,21 @@ export function buildResults(data, { period = 'all', mode = 'discovery' } = {}) 
   const consortiumNames = new Map((data.consortia || []).map((row) => [row.id, row.alias || row.name]));
   const timelineData = timeline(selected, { period, mode, today, range });
   return {
-    today, period, mode, confirmedCount: selected.length, consortiaCount: consortia.length,
+    today, period, mode, validatedMetadata:selected.filter(r=>itemById.get(r.id)?.metadata?.accepted).length, confirmedCount: selected.length, consortiaCount: consortia.length,
     cnpjCount: cnpj.length, municipalityCount, missingOccurrenceDate,
     ...timelineData,
     breakdowns: {
       categories: groupCount(selected, (row) => [row.categoria_grupo || row.tipo_evento]),
       states: groupCount(selected, (row) => {
+        const meta=itemById.get(row.id)?.metadata;
+        if(meta) return meta.uf.status==='não aplicável'?['Nacional']:meta.uf.value?meta.uf.value.split('/'):['Não identificado'];
         const geography = resolveGeography(row, itemById.get(row.id) || {}, data.geographyReviews?.[row.id]);
         return geography.scope === 'nacional' ? ['Nacional'] : geography.ufs.length ? geography.ufs : ['Não identificado'];
       }),
       sources: groupCount(selected, (row) => [row.fonte || itemById.get(row.id)?.source]),
       consortia: groupCount(selected, (row) => {
+        const meta=itemById.get(row.id)?.metadata;
+        if(meta) return meta.consortium.status==='não aplicável'?['Orientação geral (sem entidade)']:meta.names.length?meta.names:['Não identificado'];
         if (row.abrangencia === 'nacional' || itemById.get(row.id)?.editorialReview?.facts?.identidade_nao_aplicavel) return ['Orientação geral (sem entidade)'];
         const linked = (itemById.get(row.id)?.links || []).map((link) => consortiumNames.get(link.consortiumId) || link.name).filter(Boolean);
         return linked.length ? linked : [itemById.get(row.id)?.editorialReview?.facts?.consorcio || row.consorcio || 'Não identificado'];

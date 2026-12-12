@@ -111,7 +111,7 @@ function deckItems() {
     pendingKinds.some((kind) => kind.key === filter && kind.matches(item))) &&
     (!category || item.categoryFamily === category) &&
     (!query || [item.title, item.source, item.stage, item.category,
-      item.links.map((link) => link.name).join(' '),item.uf,item.municipality,
+      item.links.map((link) => link.name).join(' '),item.metadata?.consortium.value,item.metadata?.uf.value,item.metadata?.municipality.value,item.uf,item.municipality,
       Object.values(item.editorialReview?.facts||{}).join(' ')].join(' ').toLocaleLowerCase('pt-BR').includes(query)));
 }
 function openItem(item) {
@@ -435,7 +435,23 @@ function renderDetailedRecord(item, target) {
   technical.append(node('summary', '', 'Ver detalhes da análise'));
   technical.append(label('Motivo registrado'), node('p', 'detail-copy', item.reason));
   if (item.reasonBasis === 'recalculado com as regras atuais') technical.append(node('p', 'detail-copy', 'Este motivo foi reconstruído com as regras atuais; a decisão original daquela rodada não foi guardada individualmente.'));
+  if(item.metadata){
+    const meta=item.metadata;
+    technical.append(label('Validação cadastral'),node('p','detail-copy',meta.accepted?'Campos validados':'Há campos a conferir'));
+    for(const [name,field] of [['Consórcio',meta.consortium],['UF',meta.uf],['Município',meta.municipality]]){
+      technical.append(node('p','detail-copy',[name,field.value,field.status].filter(Boolean).join(' · ')));
+      if(field.basis?.startsWith('https://')) technical.append(link('Documento da identidade',field.basis));
+      else if(field.basis) technical.append(node('small','',field.basis));
+    }
+    if(meta.partySource) technical.append(link('Ver partes no instrumento original',meta.partySource));
+    for(const warning of meta.warnings) technical.append(node('p','detail-copy',warning));
+  }
   if (item.identityPending) technical.append(label('Identificação do consórcio'), node('p', 'detail-copy', item.identityPending));
+  if(item.baseDecision==='processando'){
+    const observation=item.articleQueueObservation;
+    technical.append(label('Seleção para leitura'),node('p','detail-copy',observation?
+      date(observation.at,true)+' · '+observation.reason:item.articleAttempts?'Há tentativa registrada.':'Sem tentativa registrada. A seleção desta rodada não tem histórico detalhado.'));
+  }
   if (item.articleRecoveryReason) technical.append(label('Última falha ao recuperar texto'),
     node('p', 'detail-copy', `${item.articleRecoveryReason} · ${item.articleAttempts || 0} tentativa(s)`));
   if (item.articleNextAttemptAt) technical.append(label('Próxima tentativa de leitura'),
@@ -854,6 +870,7 @@ function renderResults() {
       `${number.format(result.cnpjCount)} com CNPJ associado na base`),
     metric(result.confirmedCount, 'FATOS CONFIRMADOS', `No recorte ${state.resultMode === 'discovery' ? 'da descoberta' : 'da ocorrência'} ${periodText}.`,
       'Decisão “confirmado” na tabela de eventos'),
+    metric(result.validatedMetadata, 'CADASTROS VALIDADOS', 'Consórcio, UF e município com validação documental, revisão ou dispensa explícita.', 'Entre '+result.confirmedCount+' publicações confirmadas no recorte.'),
     metric(result.municipalityCount, 'MUNICÍPIOS COM PARTICIPAÇÃO', `Participação documentada e descoberta ${periodText}.`,
       'Não equivale a um censo de membros atuais'),
   );
