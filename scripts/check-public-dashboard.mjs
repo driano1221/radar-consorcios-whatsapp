@@ -1,4 +1,4 @@
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {hydrateSnapshot,hydrateTable} from '../dashboard/src/snapshot-loader.mjs';
@@ -6,6 +6,16 @@ import {buildResults} from '../dashboard/src/results-model.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const directory = path.join(root, 'dashboard', 'dist');
+// Pages permite até 1 GB por site. Reserve margem e conte todo o artefato,
+// incluindo o JSON de compatibilidade, as partes, o CSV e os recursos estáticos.
+const siteBudget = 750_000_000;
+const entries = await readdir(directory, { recursive: true, withFileTypes: true });
+const fileSizes = await Promise.all(entries.filter(entry => entry.isFile())
+  .map(async entry => (await stat(path.join(entry.parentPath, entry.name))).size));
+const siteBytes = fileSizes.reduce((total, bytes) => total + bytes, 0);
+if (siteBytes > siteBudget) {
+  throw new Error(`Pacote público de ${(siteBytes / 1_000_000).toFixed(2)} MB excede o orçamento de 750 MB`);
+}
 const [raw, versionRaw, size] = await Promise.all([
   readFile(path.join(directory, 'data.json'), 'utf8'),
   readFile(path.join(directory, 'version.json'), 'utf8'),
@@ -27,13 +37,13 @@ if (/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i.test(raw) ||
 const manifestRaw=await readFile(path.join(directory,'snapshot.json'),'utf8');
 const manifest=JSON.parse(manifestRaw);
 if(Buffer.byteLength(manifestRaw)>1_000_000)throw new Error('Manifesto público excede 1 MB');
-let totalBytes=Buffer.byteLength(manifestRaw);const checked=new Set();
+const checked=new Set();
 const localFetch=async url=>{
   const relative=String(url).replace(/^\.\//,'');
   if(!/^parts\/(?:items|table-[a-z-]+)-[a-f0-9]{64}\.json$/.test(relative))throw new Error('Parte fora da pasta pública');
   const bytes=await readFile(path.join(directory,relative));
   if(bytes.length>2_000_000)throw new Error('Parte pública excede 2 MB');
-  if(!checked.has(relative)){totalBytes+=bytes.length;checked.add(relative);}
+  checked.add(relative);
   return new Response(bytes,{headers:{'content-type':'application/json'}});
 };
 const hydrated=await hydrateSnapshot(manifest,localFetch);
@@ -47,8 +57,6 @@ for(const table of hydrated.baseTables||[]){
   if(JSON.stringify(loaded.rows)!==JSON.stringify(original?.rows))throw new Error('Linhas foram perdidas no particionamento');
 }
 if(JSON.stringify(hydrated.items)!==JSON.stringify(data.items)||manifest.generatedAt!==data.generatedAt)throw new Error('Publicações divergiram no particionamento');
-// Keep the complete legacy file for already-open clients; new clients do not download it.
-if(totalBytes>100_000_000||size.size>100_000_000)throw new Error('Acervo público excedeu orçamento de 100 MB; revisar crescimento');
 if (data.items.length !== data.stats.documents + data.stats.acts)
   throw new Error('Quantidade de publicações e atos não corresponde aos registros do painel.');
-console.log(`[painel] Validado sem perda: ${data.stats.documents} publicações e ${data.stats.acts} atos; manifesto ${(Buffer.byteLength(manifestRaw)/1000).toFixed(0)} KB; ${checked.size} partes, até 2 MB cada. Compatibilidade ${(size.size/1_000_000).toFixed(2)} MB.`);
+console.log(`[painel] Validado sem perda: ${data.stats.documents} publicações e ${data.stats.acts} atos; manifesto ${(Buffer.byteLength(manifestRaw)/1000).toFixed(0)} KB; ${checked.size} partes, até 2 MB cada. Compatibilidade ${(size.size/1_000_000).toFixed(2)} MB. Pacote ${(siteBytes/1_000_000).toFixed(2)} MB de 750 MB.`);
