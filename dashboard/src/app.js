@@ -1,9 +1,9 @@
-import { triageBucket, pendingKinds, pendingLabels } from './triage-model.mjs?v=triagem20261023';
-import { buildResults } from './results-model.mjs';
+import { publicationBucket as triageBucket, pendingKinds, pendingLabels } from './triage-model.mjs?v=cadastro20261212';
+import { buildResults } from './results-model.mjs?v=cadastro20261212';
 import { recoveredSourcesView } from './recovery-view.mjs';
 import { primaryEvidenceView } from './primary-evidence-view.mjs';
 import {fetchSnapshot,hydrateTable} from './snapshot-loader.mjs';
-import {newsRecord,isQueuedForDelivery} from './news-view.mjs?v=triagem20261023';
+import {newsRecord,isQueuedForDelivery} from './news-view.mjs?v=cadastro20261212';
 
 const $ = (selector) => document.querySelector(selector);
 const state = { data: null, view: 'overview', selectedItem: '', selectedOverviewItem: '', limit: 40,
@@ -53,6 +53,7 @@ function sourceMessage(row) {
   return row.message || 'A fonte respondeu parcialmente ou não entregou dados nesta coleta.';
 }
 function status(item) {
+  if (triageBucket(item)==='metadata-open') return ['Cadastro a conferir','wait'];
   if (item.baseDecision === 'confirmado') return ['Confirmada', 'event'];
   if (item.baseDecision === 'revisao') return ['Revisar comigo', 'wait'];
   if (item.baseDecision === 'processando') return ['Em processamento automático', 'wait'];
@@ -77,6 +78,12 @@ function status(item) {
   return ['Fora da lista', 'raw'];
 }
 function readableReason(item) {
+  if (triageBucket(item)==='metadata-open') {
+    const meta=item.metadata;
+    const fields=[['consórcio',meta?.consortium],['município',meta?.municipality],['UF',meta?.uf]];
+    const pending=fields.filter(([,f])=>!['documentado','revisado','não aplicável'].includes(f?.status)).map(([name])=>name);
+    return ['Fato aceito pela triagem editorial.',pending.length?'Falta validar '+pending.join(', ')+'.':'',...(meta?.warnings || [])].filter(Boolean).join(' ');
+  }
   if (item.automaticOriginalReview) return item.automaticOriginalReview.reason;
   if (item.automaticAlternativeReview) return item.automaticAlternativeReview.reason;
   if (item.splitPublication) return item.reason;
@@ -108,8 +115,7 @@ function deckItems() {
   const filter = $('#deck-filter').value;
   const category = $('#deck-category').value;
   return state.data.items.filter((item) => (filter === 'all' || triageBucket(item) === filter ||
-    (filter==='metadata-open' && item.metadata?.accepted===false) ||
-    (filter==='metadata-validated' && item.metadata?.accepted===true) || filter==='delivery' && isQueuedForDelivery(item) ||
+    filter==='delivery' && isQueuedForDelivery(item) ||
     pendingKinds.some((kind) => kind.key === filter && kind.matches(item))) &&
     (!category || item.categoryFamily === category) &&
     (!query || [item.title, item.source, item.stage, item.category,
@@ -125,15 +131,16 @@ function openItem(item) {
 }
 function renderDeck() {
   const items = deckItems();
-  const counts = { accepted: 0, rejected: 0, pending: 0, processing: 0 };
+  const counts = { 'metadata-open': 0, accepted: 0, rejected: 0, pending: 0, processing: 0 };
   for (const row of state.data.items) counts[triageBucket(row)] += 1;
   $('#triage-summary').replaceChildren(...[
     [state.data.items.length, 'registros analisados'],
-    [counts.accepted, 'fatos confirmados'],
+    [counts.accepted, 'Confirmadas'],
+    [counts['metadata-open'], 'Cadastro a conferir'],
     [counts.rejected, 'registros rejeitados'],
     [counts.pending, 'Revisar comigo'],
     ...(counts.processing ? [[counts.processing, 'Em processamento automático']] : []),
-    [state.data.items.filter(isQueuedForDelivery).length, 'Confirmadas na fila de envio'],
+    [state.data.items.filter(isQueuedForDelivery).length, 'Na fila de envio'],
   ].map(([value, title]) => {
     const box = node('div', 'summary-number');
     box.append(node('strong', '', number.format(value)), node('span', '', title)); return box;
@@ -546,6 +553,7 @@ function filteredFeed() {
   const filter = $('#status-filter').value;
   return state.data.items.filter((item) => {
     if (filter === 'event' && triageBucket(item) !== 'pending') return false;
+    if (filter === 'metadata-open' && triageBucket(item) !== 'metadata-open') return false;
     if (filter === 'confirmed' && triageBucket(item) !== 'accepted') return false;
     if (filter === 'editorially-discarded' && triageBucket(item) !== 'rejected') return false;
     if (filter === 'auto-rejected' && !item.rejectedEvent) return false;
@@ -871,8 +879,7 @@ function renderResults() {
     metric(result.consortiaCount, 'CONSÓRCIOS IDENTIFICADOS', `Primeira menção no acervo ${periodText}.`,
       `${number.format(result.cnpjCount)} com CNPJ associado na base`),
     metric(result.confirmedCount, 'FATOS CONFIRMADOS', `No recorte ${state.resultMode === 'discovery' ? 'da descoberta' : 'da ocorrência'} ${periodText}.`,
-      'Decisão “confirmado” na tabela de eventos'),
-    metric(result.validatedMetadata, 'CADASTROS VALIDADOS', 'Consórcio, UF e município com validação documental, revisão ou dispensa explícita.', 'Entre '+result.confirmedCount+' publicações confirmadas no recorte.'),
+      'Fato aceito e cadastro validado no mesmo registro.'),
     metric(result.municipalityCount, 'MUNICÍPIOS COM PARTICIPAÇÃO', `Participação documentada e descoberta ${periodText}.`,
       'Não equivale a um censo de membros atuais'),
   );

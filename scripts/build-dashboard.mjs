@@ -4,11 +4,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { classifyItem, isStaleLegislativeDocument } from '../src/lib/classifier.mjs';
+import {refineMetadata} from '../src/lib/metadata-evidence.mjs';
 import { confirmedMetadata,identityIndex,recordedContractClause,applyDocumentCheck } from '../src/lib/confirmed-metadata.mjs';
 import documentChecks from '../config/confirmed-metadata-evidence.json' with {type:'json'};
 import { resolveGeography } from '../dashboard/src/geography-model.mjs';
-import { compareNewestDiscovery } from '../dashboard/src/triage-model.mjs';
-import {newsCsv} from '../dashboard/src/news-view.mjs';
+import { compareNewestDiscovery, publicationBucket } from '../dashboard/src/triage-model.mjs';
+import {newsCsv,newsRecord} from '../dashboard/src/news-view.mjs';
 import { writeFlowDiagrams } from './build-flow-diagram.mjs';
 import { dashboardAlternatives, textPreview } from './dashboard-recovery.mjs';
 import { validAlternativeDecision } from '../src/lib/alternative-triage.mjs';
@@ -554,6 +555,7 @@ export function buildDashboardData({ archive, events, consortia, links, pendingI
     const identityHold=Boolean(hold && !['nome completo e sigla não confirmados no trecho','sem trecho preservado'].includes(hold));
     item.metadata=confirmedMetadata(item,row,geography,registry,identityHold,validClause);
     applyDocumentCheck(item,stored,checkedDocuments.get(item.id),identityHold);
+    refineMetadata(item,stored,{identityHold});
     if(validClause) item.metadata.partySource=stored.url_artigo;
   }
   const geographicTables = baseTables.map((table) => {
@@ -561,6 +563,7 @@ export function buildDashboardData({ archive, events, consortia, links, pendingI
       ? { ...row, decisao_base: 'descartado', situacao_analise: itemById.get(row.id).reason } : row) };
     if (table.id !== 'eventos') return table;
     const addedColumns = [
+      { key:'decisao_publica',label:'Decisão pública',description:'Confirmada exige fato e cadastro validados.' },
       { key: 'uf_criterio', label: 'Como a UF foi identificada', description: 'Origem da localização: catálogo, revisão editorial, título, domínio oficial, trecho ou revisão documental.' },
       { key: 'uf_evidencia', label: 'Evidência da UF', description: 'Texto que permitiu associar a publicação a uma ou mais unidades da Federação.' },
       { key: 'uf_fonte', label: 'Fonte da UF', description: 'Documento ou página consultada para determinar a localização.' },
@@ -570,7 +573,7 @@ export function buildDashboardData({ archive, events, consortia, links, pendingI
       const reviewed = geographyReviews[row.id] || {};
       const geography = resolveGeography(row, item, reviewed);
       const meta=item.metadata;
-      return { ...row, ...(meta?{consorcio:meta.consortium.value,municipio:meta.municipality.value}:{}), categoria_grupo: categoryGroup(row.tipo_evento), uf: meta?meta.uf.value:geography.ufs.join('/'), uf_criterio: meta?.uf.status==='documentado'?'partes do instrumento':geography.basis,
+      return { ...row, decisao_publica:newsRecord(item).decision, ...(meta?{consorcio:meta.consortium.value,municipio:meta.municipality.value}:{}), categoria_grupo: categoryGroup(row.tipo_evento), uf: meta?meta.uf.value:geography.ufs.join('/'), uf_criterio: meta?.uf.status==='documentado'?'partes do instrumento':geography.basis,
         uf_evidencia: meta?.uf.status==='documentado'?[meta.municipality.value,meta.uf.value].join(' / '):geography.evidence,
         uf_fonte: meta?.uf.status==='documentado'?(meta.partySource || item.url):reviewed.source || item.url || row.url || '' };
     }) };
@@ -601,7 +604,9 @@ export function buildDashboardData({ archive, events, consortia, links, pendingI
         !row.fullText && row.contentQuality !== 'trecho_disponivel').length,
       recoveredSuggestions: items.filter((row) => row.recoverySuggestion).length,
       missingSourceCandidates: items.filter((row) => row.activeCandidate && !row.source).length,
-      confirmed: items.filter((row) => row.baseDecision === 'confirmado').length,
+      confirmed: items.filter(row => publicationBucket(row)==='accepted').length,
+      metadataPending: items.filter(row => publicationBucket(row)==='metadata-open').length,
+      editoriallyAccepted: items.filter(row => row.baseDecision==='confirmado').length,
       editoriallyDiscarded: items.filter((row) => row.editorialReview?.decision === 'nao_evento').length,
       duplicates: items.filter((row) => row.editorialReview?.decision === 'duplicata').length,
       categories, sources,

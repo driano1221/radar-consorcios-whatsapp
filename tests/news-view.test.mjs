@@ -10,7 +10,7 @@ test('base principal distingue data original, descoberta e envio e preserva a et
   assert.equal(r.publication,'2026-10-19T12:00:00Z');assert.equal(r.discovered,'2026-10-21T12:00:00Z');
   assert.equal(r.stage,'parecer; não assinado');assert.equal(r.whatsapp,'Sem reenvio');assert.equal(r.consortium,'CIEDEPAR');
   const csv=newsCsv([item]);assert.match(csv,/'?data_publicacao/);assert.match(csv,/parecer; não assinado/);
-  assert.match(csv,/Confirmada/);assert.match(csv,/Sem reenvio/);
+  assert.equal(r.decision,'Cadastro a conferir');assert.match(csv,/Cadastro a conferir/);assert.match(csv,/Sem reenvio/);
 });
 test('a decisão da triagem governa a base; entrega anterior não torna rejeição em confirmação',()=>{
   const item={id:'2',title:'Nomeação de fiscal',baseDecision:'descartado',category:'GERAL',sentAt:'2026-10-20T12:00:00Z'};

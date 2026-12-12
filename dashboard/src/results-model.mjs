@@ -93,7 +93,8 @@ export function buildResults(data, { period = 'all', mode = 'discovery' } = {}) 
   const today = localDay(data.lastCollectionAt || data.generatedAt);
   const range = dateRange(today, period === '7d' ? 7 : period === '30d' ? 30 : Infinity);
   const events = data.baseTables?.find((table) => table.id === 'eventos')?.rows || [];
-  const confirmed = events.filter((row) => row.decisao_base === 'confirmado');
+  const itemById = new Map((data.items || []).map((item) => [item.id, item]));
+  const confirmed = events.filter((row) => row.decisao_base === 'confirmado' && itemById.get(row.id)?.metadata?.accepted === true);
   const selected = confirmed.filter((row) => {
     if (period === 'all') return true;
     if (mode === 'discovery') return inRange(localDay(row.primeira_coleta), range);
@@ -109,7 +110,6 @@ export function buildResults(data, { period = 'all', mode = 'discovery' } = {}) 
   const consortia = (data.consortia || []).filter((row) => period === 'all' || inRange(firstSeen.get(row.id), range));
   const cnpj = consortia.filter((row) => /^\d{14}$/.test(String(row.cnpj || '').replace(/\D/g, '')));
   const participationRows = data.baseTables?.find((table) => table.id === 'participacoes')?.rows || [];
-  const itemById = new Map((data.items || []).map((item) => [item.id, item]));
   const participations = participationRows.filter((row) => period === 'all'
     || inRange(localDay(itemById.get(row.documento_id)?.firstSeenAt), range));
   const municipalityCount = new Set(participations.map((row) => row.municipio).filter(Boolean)).size;

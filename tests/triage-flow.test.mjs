@@ -166,7 +166,8 @@ test('inferência autorizada classifica os dois atos sem inventar formalização
    assert.match(item.triage.stage,/classificação por inferência/);
   }
   const data=buildDashboardData({archive:[row],events:[],consortia:[],links:[],pendingIdentity:[],editorialReviews:[review],originalDecisions:decisions});
-  assert.equal(newsRecord(data.items[0]).decision,'Confirmada');assert.deepEqual(data.items[0].reviewChecks,[]);
+  assert.equal(data.items[0].baseDecision,'confirmado');
+  assert.equal(newsRecord(data.items[0]).decision,'Cadastro a conferir');assert.deepEqual(data.items[0].reviewChecks,[]);
   assert.match(data.items[0].stage,/classificação por inferência/);
   assert.doesNotMatch(newsCsv(data.items),/Revisar comigo/);
  }

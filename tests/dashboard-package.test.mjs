@@ -50,7 +50,7 @@ test('snapshot antigo continua funcionando e fallback só acontece no 404',async
 });
 test('Resultados mostra eventos e municípios antes de abrir qualquer tabela, em todos os recortes',async()=>{
   const f=fixture();const data={...f.data,lastCollectionAt:'2026-10-20T13:00:00Z',
-    items:f.data.items.map(i=>({...i,firstSeenAt:'2026-10-19T13:00:00Z'})),
+    items:f.data.items.map(i=>({...i,metadata:{accepted:i.id==='1',names:['Consórcio de Encanto'],consortium:{status:'documentado'},uf:{value:'RN'}},firstSeenAt:'2026-10-19T13:00:00Z'})),
     baseTables:[...f.data.baseTables,{id:'eventos',rows:[{id:'1',decisao_base:'confirmado',
       primeira_coleta:'2026-10-19T13:00:00Z',data_fato:'2026-10-19',tipo_evento:'RATEIO',uf:'RN'}]},
       {id:'participacoes',rows:[{documento_id:'1',municipio:'Encanto'}]}]};

@@ -89,7 +89,12 @@ test('casos 14–27 fecham com procedência, limites de OCR e relações sem apa
  const ids=new Set(manual.map(r=>r.documento_id));
  const data=buildDashboardData({archive:archive.filter(r=>ids.has(r.id)),events:[],consortia:[],links:[],pendingIdentity:[],editorialReviews:reviews,originalDecisions});
  for(const item of data.items){
-  assert.equal(newsRecord(item).decision,lastById.get(item.id).decisao==='confirmar_evento'?'Confirmada':'Rejeitada');
+  const factAccepted=lastById.get(item.id).decisao==='confirmar_evento';
+  assert.equal(item.baseDecision,factAccepted?'confirmado':'descartado');
+  const meta=item.metadata;
+  const complete=meta && !meta.warnings.length &&
+    [meta.consortium,meta.municipality,meta.uf].every(field=>['documentado','revisado','não aplicável'].includes(field.status));
+  assert.equal(newsRecord(item).decision,factAccepted?(complete?'Confirmada':'Cadastro a conferir'):'Rejeitada');
   assert.deepEqual(item.reviewChecks,[]);
  }
  assert.doesNotMatch(newsCsv(data.items),/Revisar comigo|Em processamento automático/);

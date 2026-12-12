@@ -300,7 +300,9 @@ test('painel mostra aceitação editorial, fatos e consórcio já identificado s
   const result = buildDashboardData({ archive: [row], events: [row], consortia: [], links: [],
     pendingIdentity: [{ documento_id: row.id, motivo: 'identidade ainda não extraída automaticamente' }],
     editorialReviews: [review] });
-  assert.equal(result.stats.confirmed, 1);
+  assert.equal(result.stats.editoriallyAccepted, 1);
+  assert.equal(result.stats.metadataPending, 1);
+  assert.equal(result.stats.confirmed, 0);
   assert.equal(result.stats.pendingReview, 0);
   assert.equal(result.stats.pendingIdentity, 0);
   assert.equal(result.items[0].editorialReview.facts.valor, 'R$ 200.010,82');
@@ -339,7 +341,9 @@ test('painel mostra atos da mesma edição com decisões e páginas próprias', 
     ] }] });
   assert.equal(result.stats.documents, 1);
   assert.equal(result.stats.acts, 2);
-  assert.equal(result.stats.confirmed, 1);
+  assert.equal(result.stats.editoriallyAccepted, 1);
+  assert.equal(result.stats.metadataPending, 1);
+  assert.equal(result.stats.confirmed, 0);
   assert.equal(result.items.find((item) => item.id === parent.id).baseDecision, 'descartado');
   assert.equal(result.items.find((item) => item.id === parent.id).splitPublication, true);
   assert.match(result.items.find((item) => item.id === parent.id).reason, /evitar duplicação/);

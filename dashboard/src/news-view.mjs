@@ -1,4 +1,4 @@
-import {triageBucket} from './triage-model.mjs?v=triagem20261023';
+import {triageBucket,publicationBucket} from './triage-model.mjs?v=cadastro20261212';
 
 export function isQueuedForDelivery(item) {
   return Boolean(item.deliveryQueued && !item.sentAt && triageBucket(item)==='accepted' &&
@@ -8,7 +8,7 @@ export function isQueuedForDelivery(item) {
 // The table and the downloadable main base use the same decision and fields.
 export function newsRecord(item) {
   const facts=item.editorialReview?.facts||{};
-  const decision={accepted:'Confirmada',rejected:'Rejeitada',pending:'Revisar comigo',processing:'Em processamento automático'}[triageBucket(item)];
+  const decision={accepted:'Confirmada',rejected:'Rejeitada',pending:'Revisar comigo',processing:'Em processamento automático','metadata-open':'Cadastro a conferir'}[publicationBucket(item)];
   const whatsapp=item.sentAt?(decision==='Rejeitada'?'Enviada antes da revisão':'Enviada'):item.category==='CONTROLE'?'Só no painel':decision==='Rejeitada'?'Não enviar':
     item.alertDecision==='historico'?'Sem reenvio':isQueuedForDelivery(item)?'Na fila de envio':
     ['Revisar comigo','Em processamento automático'].includes(decision)?'Aguarda triagem':
@@ -17,7 +17,7 @@ export function newsRecord(item) {
   return {metadataStatus:meta?(meta.accepted?'Validado':'A conferir'):'',
     metadataNotes:meta?.warnings.join(' | ') || '', identitySource:meta?.consortium.basis || '',
     consortiumStatus:meta?.consortium.status || '', municipalityStatus:meta?.municipality.status || '', ufStatus:meta?.uf.status || '',
-    id:item.id,publication:item.publishedAt||String(item.publishedYear||''),discovered:item.firstSeenAt||'',
+    editorialDecision:item.baseDecision || '', id:item.id,publication:item.publishedAt||String(item.publishedYear||''),discovered:item.firstSeenAt||'',
     eventDate:item.eventAt||item.eventMonth||'',title:item.title,source:item.source||'',
     consortium:meta?meta.consortium.value:facts.sigla||facts.consorcio||item.consortiumAcronym||item.consortium||item.links?.map(l=>l.name).join('; ')||'',
     municipality:meta?meta.municipality.value:facts.municipio??item.municipality??'',uf:meta?meta.uf.value:facts.uf??item.uf??'',
@@ -27,8 +27,8 @@ export function newsRecord(item) {
 export function newsCsv(items) {
   const fields={publication:'data_publicacao',discovered:'primeira_coleta',eventDate:'data_fato',title:'noticia',
     consortium:'consorcio',municipality:'municipio',uf:'uf',category:'classificacao',stage:'etapa',decision:'decisao',
-    whatsapp:'whatsapp',sentAt:'enviado_em',source:'fonte',url:'link',reason:'motivo',id:'id',metadataStatus:'validacao_cadastral',consortiumStatus:'validacao_consorcio',municipalityStatus:'validacao_municipio',ufStatus:'validacao_uf',identitySource:'base_identidade',metadataNotes:'divergencias_cadastrais'};
+    whatsapp:'whatsapp',sentAt:'enviado_em',source:'fonte',url:'link',reason:'motivo',id:'id',editorialDecision:'decisao_editorial',metadataStatus:'validacao_cadastral',consortiumStatus:'validacao_consorcio',municipalityStatus:'validacao_municipio',ufStatus:'validacao_uf',identitySource:'base_identidade',metadataNotes:'divergencias_cadastrais'};
   const cell=value=>'"'+String(value??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"';
-  return '\uFEFF'+[Object.values(fields),...items.map(item=>Object.keys(fields).map(key=>newsRecord(item)[key]))]
+  return '\uFEFF'+[Object.values(fields),...items.map(item=>{const record=newsRecord(item);return Object.keys(fields).map(key=>record[key]);})]
     .map(row=>row.map(cell).join(',')).join('\r\n')+'\r\n';
 }

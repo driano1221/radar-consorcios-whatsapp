@@ -50,6 +50,12 @@ for(const item of confirmed){
   const accepted=!meta.warnings.length && [meta.consortium,meta.uf,meta.municipality].every(f=>['documentado','revisado','não aplicável'].includes(f.status));
   if(accepted!==meta.accepted) throw new Error('Aceite cadastral inconsistente: '+item.id);
 }
+const fullyValidated=confirmed.filter(item=>item.metadata.accepted);
+if (fullyValidated.length!==data.stats.confirmed || data.stats.editoriallyAccepted!==confirmed.length ||
+    confirmed.length-fullyValidated.length!==data.stats.metadataPending || buildResults(data).confirmedCount!==fullyValidated.length ||
+    data.items.some(i=>(newsRecord(i).decision==='Confirmada')!==(i.baseDecision==='confirmado' && i.metadata?.accepted===true)) ||
+    confirmed.some(i=>eventRows.get(i.id).decisao_publica!==newsRecord(i).decision))
+  throw new Error('Decisão pública, cadastro, CSV e indicadores divergentes.');
 const manifestRaw=await readFile(path.join(directory,'snapshot.json'),'utf8');
 const manifest=JSON.parse(manifestRaw);
 if(Buffer.byteLength(manifestRaw)>1_000_000)throw new Error('Manifesto público excede 1 MB');

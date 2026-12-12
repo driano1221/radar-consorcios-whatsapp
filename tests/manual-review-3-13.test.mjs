@@ -55,7 +55,12 @@ test('casos manuais 3–13 preservam prova e escopo, não viram PDF integral nem
   const row=archive.find(a=>a.id===r.documento_id),item=data.items.find(i=>i.id===r.documento_id);
   assert.equal(hash(row.trecho||''),r.trecho_sha256);assert.equal(hash(r.leitura_usuario.relato),r.leitura_usuario.relato_sha256);
   assert.equal(r.publicar,false);assert.equal(r.incluir_resumo,false);assert.deepEqual(item.reviewChecks,[]);
-  assert.equal(newsRecord(item).decision,r.decisao==='confirmar_evento'?'Confirmada':'Rejeitada');
+  const factAccepted=r.decisao==='confirmar_evento';
+  assert.equal(item.baseDecision,factAccepted?'confirmado':'descartado');
+  const meta=item.metadata;
+  const complete=meta && !meta.warnings.length &&
+    [meta.consortium,meta.municipality,meta.uf].every(field=>['documentado','revisado','não aplicável'].includes(field.status));
+  assert.equal(newsRecord(item).decision,factAccepted?(complete?'Confirmada':'Cadastro a conferir'):'Rejeitada');
   for(const url of r.urls_documento)assert.equal(isNotifiable(applyEditorialGuard({url,classification:{category:'ATUAÇÃO',score:99}},guard)),false);
   if(r.decisao==='confirmar_evento'){
    const full=texts.find(t=>t.documento_id===r.documento_id);

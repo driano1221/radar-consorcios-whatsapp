@@ -9,9 +9,9 @@ const data = {
     { id: 'c2', name: 'Consórcio Dois', cnpj: '' },
   ],
   items: [
-    { id: 'f1', firstSeenAt: '2026-10-13T10:00:00Z', links: [{ consortiumId: 'c1' }], editorialReview: { facts: { municipio: 'Cidade/PR' } } },
-    { id: 'f2', firstSeenAt: '2026-09-02T10:00:00Z', links: [{ consortiumId: 'c2' }], editorialReview: { facts: {} } },
-    { id: 'f3', firstSeenAt: '2026-10-12T10:00:00Z', links: [], editorialReview: { facts: { municipio: 'Outra/SP', consorcio: 'Consórcio avulso' } } },
+    { id: 'f1', metadata:{accepted:true,names:['CU'],uf:{value:'PR'},consortium:{status:'documentado'}}, firstSeenAt: '2026-10-13T10:00:00Z', links: [{ consortiumId: 'c1' }], editorialReview: { facts: { municipio: 'Cidade/PR' } } },
+    { id: 'f2', metadata:{accepted:true,names:['Consórcio Dois'],uf:{value:'MG'},consortium:{status:'documentado'}}, firstSeenAt: '2026-09-02T10:00:00Z', links: [{ consortiumId: 'c2' }], editorialReview: { facts: {} } },
+    { id: 'f3', metadata:{accepted:true,names:['Consórcio avulso'],uf:{value:'SP'},consortium:{status:'documentado'}}, firstSeenAt: '2026-10-12T10:00:00Z', links: [], editorialReview: { facts: { municipio: 'Outra/SP', consorcio: 'Consórcio avulso' } } },
   ],
   baseTables: [
     { id: 'eventos', rows: [
@@ -54,6 +54,14 @@ test('discovery and occurrence are different timelines; month-only facts stay ho
   const allOccurrence = buildResults(data, { mode: 'occurrence' });
   assert.equal(allOccurrence.buckets.find((bucket) => bucket.key === '2026-05').count, 1);
   assert.equal(allOccurrence.undated, 0);
+});
+
+test('cadastro ausente ou pendente mantém o fato fora dos resultados públicos', () => {
+  const mixed=structuredClone(data);
+  delete mixed.items[0].metadata;
+  mixed.items[1].metadata.accepted=false;
+  assert.equal(buildResults(mixed).confirmedCount,1);
+  assert.equal(mixed.baseTables[0].rows[0].decisao_base,'confirmado');
 });
 
 test('candidate facts and dates without proof never become occurrence statistics', () => {

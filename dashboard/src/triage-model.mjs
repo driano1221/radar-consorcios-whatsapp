@@ -21,6 +21,11 @@ export function triageBucket(item) {
   return 'pending';
 }
 
+export function publicationBucket(item) {
+  const decision = triageBucket(item);
+  return decision === 'accepted' && item.metadata?.accepted !== true ? 'metadata-open' : decision;
+}
+
 function hasSettledReview(item) {
   return ['confirmar_evento', 'corrigir_categoria', 'nao_evento', 'duplicata']
     .includes(item.editorialReview?.decision);
