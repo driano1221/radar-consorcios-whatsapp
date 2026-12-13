@@ -856179,8 +856179,8 @@
     },
     "https://www.diariomunicipal.com.br/amupe/pesquisar": {
       "query": "consórcio",
-      "from": "2026-12-10",
-      "to": "2026-12-12",
+      "from": "2026-12-12",
+      "to": "2026-12-13",
       "nextPage": 2,
       "complete": true,
       "pending": [],
