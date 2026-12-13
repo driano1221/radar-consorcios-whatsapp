@@ -1,0 +1,7382 @@
+{
+  "source": "https://consorcios.cnm.org.br/",
+  "snapshots": [
+    "2026-05-14",
+    "2026-08-27"
+  ],
+  "pncpChecked": "2026-12-13",
+  "orgs": {
+    "00079634000181": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde dos Municípios da Microrregião do Alto Rio Grande",
+          "CISMARG",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO INT DE SAUDE DOS MUN DA MICR DO ALTO R GRANDE"
+    },
+    "00126737000155": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Norte do Paraná",
+          "CISNOP",
+          "PR"
+        ]
+      ]
+    },
+    "00136858000188": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde",
+          "CONIMS",
+          "PR"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE"
+    },
+    "00333678000196": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Associação Regional de Saúde do Sudoeste",
+          "ARSS",
+          "PR"
+        ]
+      ]
+    },
+    "00358098000153": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região Amcespar",
+          "CIS AMCESPAR",
+          "PR"
+        ]
+      ]
+    },
+    "00445188000181": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Médio Paranapanema",
+          "CISMEPAR",
+          "PR"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DO MEDIO PARANAPANEMA"
+    },
+    "00476612000155": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Saúde do Norte Pioneiro",
+          "CISNORPI",
+          "PR"
+        ]
+      ]
+    },
+    "00622039000140": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Microrregião de Caxambu",
+          "CISCAXAMBU",
+          "MG"
+        ]
+      ]
+    },
+    "00639952000150": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região do Vale do Itapecerica",
+          "CISVI",
+          "MG"
+        ]
+      ]
+    },
+    "00678603000147": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal para Conservação do Remanescente do Rio Paraná e Área de Influência",
+          "CORIPA",
+          "PR"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERM P/CONS REMAN RIO PR E AREAS INFLUENC."
+    },
+    "00699767000150": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Alto Jequitinhonha",
+          "CISAJE",
+          "MG"
+        ]
+      ]
+    },
+    "00738236000120": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Mata Leste",
+          "CISLESTE",
+          "MG"
+        ]
+      ]
+    },
+    "00745932000163": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Microrregião do Médio Jequitinhonha",
+          "CISMEJE",
+          "MG"
+        ]
+      ]
+    },
+    "00773222000147": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Centro Nordeste",
+          "CIS/CEN",
+          "MG"
+        ]
+      ]
+    },
+    "00784548000170": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Microrregião Norte do Rio Doce",
+          "CONSONORTE",
+          "MG"
+        ]
+      ]
+    },
+    "00794962000160": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Microrregião do Vale do Suaçuí",
+          "CISVAS",
+          "MG"
+        ]
+      ]
+    },
+    "00853908000148": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Microrregião do Vale do Aço",
+          "CONSAÚDE",
+          "MG"
+        ]
+      ]
+    },
+    "00877406000157": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde União da Mata",
+          "CISUM",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE UNIAO DA MATA"
+    },
+    "00879976000186": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde Iguaçu",
+          "CISI",
+          "PR"
+        ]
+      ]
+    },
+    "00905312000144": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Norte de Minas",
+          "CISNORTE",
+          "MG"
+        ]
+      ]
+    },
+    "00931990000181": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Microrregião do Centro Oeste Mineiro",
+          "CISCOM",
+          "MG"
+        ]
+      ]
+    },
+    "00944673000108": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Oeste do Paraná",
+          "CISOP",
+          "PR"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DO OESTE DO PARANA"
+    },
+    "00956801000125": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Vale do Iguaçu",
+          "CISVALI",
+          "PR"
+        ]
+      ]
+    },
+    "00973293000193": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Saúde da Região dos Grandes Lagos",
+          "CONSAGRA",
+          "SP"
+        ]
+      ]
+    },
+    "00980259000146": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consorcio Intermunicipal de Saúde da Microrregião de Caratinga",
+          "CIS-MIRECAR",
+          "MG"
+        ]
+      ]
+    },
+    "00995538000183": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Médio Rio das Velhas",
+          "CISMEV",
+          "MG"
+        ]
+      ]
+    },
+    "01010042000176": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Vale do Ivai e Região",
+          "CISVIR",
+          "PR"
+        ]
+      ]
+    },
+    "01014332000198": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde entre Os Vales do Mucuri e Jequitinhonha",
+          "CIS-EVMJ",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE ENTRE OS VALES DO MUCURI E JEQUITINHONHA"
+    },
+    "01058207000180": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde Grão Mogol",
+          "CIS GRÃO MOGOL",
+          "MG"
+        ]
+      ]
+    },
+    "01080759000194": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde dos Municípios da Microrregião Médio Sapucaí",
+          "CIS AMESP",
+          "MG"
+        ]
+      ]
+    },
+    "01089454000143": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento das Regiões Sul e Sudoeste do Estado de São Paulo",
+          "CONDERSUL",
+          "SP"
+        ]
+      ]
+    },
+    "01095667000188": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Microrregião de Ponte Nova",
+          "CISAMAPI",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DA MICROREGIAO DO VALE DO PIRANGA"
+    },
+    "01098929000168": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde das Vertentes",
+          "CISVER",
+          "MG"
+        ]
+      ]
+    },
+    "01111142000199": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde dos Municípios da Microrregião do Alto Sapucaí",
+          "CISMAS",
+          "MG"
+        ]
+      ]
+    },
+    "01124788000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Médio Rio Doce",
+          "CONSARDOCE",
+          "MG"
+        ]
+      ]
+    },
+    "01172959000177": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Alto Rio Pardo",
+          "CISARP",
+          "MG"
+        ]
+      ]
+    },
+    "01178931000147": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Saúde do Centro Noroeste da Região do Paraná",
+          "CISCENOP",
+          "PR"
+        ]
+      ]
+    },
+    "01197487000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Microrregião de Piumhi",
+          "CINSC",
+          "MG"
+        ]
+      ]
+    },
+    "01201427000110": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Amerios",
+          "CISAMERIOS",
+          "SC"
+        ]
+      ]
+    },
+    "01202226000138": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Microrregião de Sete Lagoas",
+          "CISMISEL",
+          "MG"
+        ]
+      ]
+    },
+    "01203485000183": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Agência de Cooperação Intermunicipal em Saúde Pé da Serra",
+          "ACISPES",
+          "MG"
+        ]
+      ]
+    },
+    "01208564000187": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Microrregião de Passos",
+          "CISMIP",
+          "MG"
+        ]
+      ]
+    },
+    "01243423000103": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde dos Municípios da Região dos Lagos do Sul de Minas",
+          "CISLAGOS",
+          "MG"
+        ]
+      ]
+    },
+    "01256507000173": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde dos Municípios do Lago de Peixoto",
+          "CISLAP",
+          "MG"
+        ]
+      ]
+    },
+    "01257142000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Sudoeste Mineiro",
+          "CISSM",
+          "MG"
+        ]
+      ]
+    },
+    "01260691000125": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Alto Rio Pará",
+          "CISPARA",
+          "MG"
+        ]
+      ]
+    },
+    "01272081000141": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde e de Políticas de Desenvolvimento da Região do Calcário",
+          "CISREC",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE E DE POLITICAS DE DESENVOLVIMENTO DA REGIAO DO CALCARIO - CISREC"
+    },
+    "01275576000124": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal multifinalitário do Médio São Francisco",
+          "CIMMESF",
+          "MG"
+        ]
+      ]
+    },
+    "01289973000155": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Alto Médio São Francisco",
+          "CISAMSF",
+          "MG"
+        ]
+      ]
+    },
+    "01311508000173": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Vale do Rio Doce",
+          "CISDOCE",
+          "MG"
+        ]
+      ]
+    },
+    "01336261000140": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Oeste de Santa Catarina",
+          "CISAMOSC",
+          "SC"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DO OESTE DE SC"
+    },
+    "01356308000137": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Associação dos Municípios do Extremo Sul de Santa Catarina",
+          "CISAMESC",
+          "SC"
+        ]
+      ]
+    },
+    "01385880000124": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para Tratamento e Disposição Final do Lixo",
+          "COTRALIX",
+          "SP"
+        ]
+      ]
+    },
+    "01488169000103": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "União dos Municípios da Média Sorocabana",
+          "UMMES",
+          "SP"
+        ]
+      ]
+    },
+    "01509149000163": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Sustentável da Quarta Colônia",
+          "CONDESUS QUARTA COLÔNIA",
+          "RS"
+        ]
+      ]
+    },
+    "01603255000101": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Sustentável Caminhos das Origens",
+          "CONDESUS",
+          "RS"
+        ]
+      ]
+    },
+    "01870663000120": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Oeste de Mato Grosso",
+          "CISOMT",
+          "MT"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DO OESTE DE MATO GROSSO"
+    },
+    "01906088000178": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Microrregião do Alto Rio Verde Grande",
+          "CISARVG",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DA MICRORREGIAO DO ALTO RIO VERDE GRANDE"
+    },
+    "01921228000187": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Centro Leste",
+          "CISCEL",
+          "MG"
+        ]
+      ]
+    },
+    "01958301000195": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Saúde do Curimataú e Seridó Paraibano",
+          "CIMSC",
+          "PB"
+        ]
+      ]
+    },
+    "01972503000191": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Gestão Multifuncional",
+          "CITEGEM",
+          "RS"
+        ]
+      ]
+    },
+    "01987787000190": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde",
+          "CONISA",
+          "RS"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE"
+    },
+    "01990521000104": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde dos Municípios da Microrregião do Alto Rio Pardo",
+          "CISMARPA",
+          "MG"
+        ]
+      ]
+    },
+    "01994407000144": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "CISPORTAL Consórcio Intermunicipal Multifinalitário Portal do Norte",
+          "CISPORTAL",
+          "MG"
+        ]
+      ]
+    },
+    "01999898000116": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multissetorial Entorno do Caparaó",
+          "CIS-CAPARAÓ",
+          "MG"
+        ]
+      ]
+    },
+    "02034350000102": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde Verde",
+          "CISVERDE",
+          "MG"
+        ]
+      ]
+    },
+    "02049227000157": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal da Região Centro Leste do Estado de Rondônia",
+          "CIMCERO",
+          "RO"
+        ]
+      ]
+    },
+    "02056667000131": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região Norte Matogrossense",
+          "CISRNM",
+          "MT"
+        ]
+      ]
+    },
+    "02104328000183": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para o Desenvolvimento Sustentável da Bacia do Rio Taquari",
+          "COINTA",
+          "MS"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL PARA O DESENVOLVIMENTO SUSTENTA- VEL DA BACIA DO RIO TAQUARI - COINTA"
+    },
+    "02227565000131": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consorcio Intermunicipal Da Bacia Capivara Do Norte Do Parana - Costa Norte",
+          "C I B A C A P",
+          "PR"
+        ]
+      ]
+    },
+    "02228364000159": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região do Alto Tapajós",
+          "CISRAT",
+          "MT"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DA REGIAO ALTO TAPAJOS"
+    },
+    "02231696000192": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Noroeste do Estado do Rio Grande do Sul",
+          "CISA-IJUI",
+          "RS"
+        ]
+      ]
+    },
+    "02236721000120": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público da Região Noroeste",
+          "CIM NOROESTE",
+          "ES"
+        ]
+      ]
+    },
+    "02245277000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal dos Municípios de Barra Funda, Chapada, Nova Boa Vista e Novo Barreiro",
+          "CIBFCNBVNB",
+          "RS"
+        ]
+      ]
+    },
+    "02264781000157": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde das Missões",
+          "CISMISSÕES",
+          "RS"
+        ]
+      ]
+    },
+    "02270946000101": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Rio Guandu",
+          "CONSÓRCIO GUANDU",
+          "ES"
+        ]
+      ]
+    },
+    "02311972000122": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Ameosc",
+          "CIS AMEOSC",
+          "SC"
+        ]
+      ]
+    },
+    "02319394000170": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Saúde do Alto Paranaíba",
+          "CISALP",
+          "MG"
+        ]
+      ]
+    },
+    "02322413000118": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Associação Intermunicipal de Saúde do Centro Oeste do Parana-Assiscop",
+          "ASSISCOP",
+          "PR"
+        ]
+      ]
+    },
+    "02326365000136": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Microrregião de Viçosa",
+          "CISMIV",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DA MICRO-REGIAO DE VICOSA"
+    },
+    "02334933000140": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Alto das Vertentes",
+          "CISALV",
+          "MG"
+        ]
+      ]
+    },
+    "02375463000163": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Quiriri",
+          "CIQ",
+          "SC"
+        ]
+      ]
+    },
+    "02401218000183": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Saúde do Alto Paraopeba e Vale do Piranga",
+          "CISAP VP",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO PUBLICO INTERMUNICIPAL DE SAUDE DO ALTO PARAOPEBA E VALE DO PIRANGA - CISAP-VP"
+    },
+    "02412033000174": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Cooperação e Gestão Pública",
+          "CONIGEPU",
+          "RS"
+        ]
+      ]
+    },
+    "02427361000144": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Médio Araguaia",
+          "CISMA",
+          "MT"
+        ]
+      ]
+    },
+    "02451265000131": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região do Médio Norte Matogrossense",
+          "CISMNORTE",
+          "MT"
+        ]
+      ]
+    },
+    "02471378000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Saúde do Cariri Ocidental",
+          "CISCO-OCIDENTAL",
+          "PB"
+        ]
+      ]
+    },
+    "02493318000187": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Médio Alto Uruguai",
+          "CIMAU",
+          "RS"
+        ]
+      ]
+    },
+    "02571718000163": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região Centro Sul Fluminense",
+          "CIS-CS/RJ",
+          "RJ"
+        ]
+      ]
+    },
+    "02575700000130": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região do Garças/Araguaia",
+          "CISRGA",
+          "MT"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DA REGIAO DO GARCAS/ARAGUAIA"
+    },
+    "02586019000197": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Vigésima Segunda Regional de Ivaiporã",
+          "CIS IVAIPORA",
+          "PR"
+        ]
+      ]
+    },
+    "02601738000130": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Araguaia Xingu",
+          "CISAX",
+          "MT"
+        ]
+      ]
+    },
+    "02615925000172": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região Médio Paraíba",
+          "CISMEPA",
+          "RJ"
+        ]
+      ]
+    },
+    "02618132000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público da Região Polinorte",
+          "CIM POLINORTE",
+          "ES"
+        ]
+      ]
+    },
+    "02655907000114": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Serviços da Nova Alta Paulista",
+          "CISNAP",
+          "SP"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DA NOVA ALTA PAULISTA"
+    },
+    "02675363000152": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Alta Paulista",
+          "CISAP",
+          "SP"
+        ]
+      ]
+    },
+    "02715410000144": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal para o Desenvolvimento Integrado das Bacias dos Rios Miranda e Apa",
+          "CIDEMA",
+          "MS"
+        ]
+      ]
+    },
+    "02715882000105": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Interfederativo de Saúde da Amurel",
+          "CISAMUREL",
+          "SC"
+        ]
+      ]
+    },
+    "02722566000152": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público da Região Polo Sul",
+          "CIM POLO SUL",
+          "ES"
+        ]
+      ]
+    },
+    "02760004000101": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público da Região Sudoeste Serrana",
+          "CIM PEDRA AZUL",
+          "ES"
+        ]
+      ]
+    },
+    "02763350000135": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Integrado dos Municípios da Região da Serra da Mesa",
+          "CIDISEM",
+          "GO"
+        ]
+      ]
+    },
+    "02995993000104": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Saúde do Araguaia e Tocantins",
+          "CISAT",
+          "PA"
+        ]
+      ]
+    },
+    "02997711000108": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região do Vale do Peixoto",
+          "CISVP",
+          "MT"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DA REGIAO DO VALE DO PEIXOTO"
+    },
+    "03008926000111": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público da Região Norte do Espirito Santo",
+          "CIM NORTE/ES",
+          "ES"
+        ]
+      ]
+    },
+    "03040187000145": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal da Apa Federal do Noroeste do Paraná",
+          "COMAFEN",
+          "PR"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DA APA FEDERAL DO NOROESTE DO PARANA"
+    },
+    "03043185000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público da Associação dos Municípios do Litoral Norte",
+          "CP AMLINORTE",
+          "RS"
+        ]
+      ]
+    },
+    "03111139000109": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Médio Vale do Itajaí",
+          "CIMVI",
+          "SC"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DO MEDIO VALE DO ITAJAI"
+    },
+    "03112951000140": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Integrado dos Municípios Paraenses",
+          "COIMP",
+          "PA"
+        ]
+      ]
+    },
+    "03222337000131": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Interfederativo de Saúde do Nordeste de Santa Catarina",
+          "CISNORDESTE",
+          "SC"
+        ]
+      ]
+    },
+    "03269695000108": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Médio Vale do Itajaí",
+          "CISAMVI",
+          "SC"
+        ]
+      ]
+    },
+    "03273207000128": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intergestores Paraná Saúde",
+          "CIPS",
+          "PR"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERGESTORES PARANA SAUDE"
+    },
+    "03353387000158": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Desenvolvimento Sustentável do Território do Caparao Capixaba",
+          "CONSÓRCIO CAPARAÓ",
+          "ES"
+        ]
+      ]
+    },
+    "03455536000190": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Econômico Social e Meio Ambiente",
+          "CIDEMA",
+          "SC"
+        ]
+      ],
+      "pncp": "CONS. INTERM. DE DESENV. ECON. SOCIAL E MEIO AMB."
+    },
+    "03601519000113": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região do Centro Oeste do Paraná",
+          "CIS CENTRO OESTE",
+          "PR"
+        ]
+      ]
+    },
+    "03612270000141": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para Gestão Ambiental das Bácias da Região dos Lagos do Rio São João e Zona Costeira",
+          "CILSJ",
+          "RJ"
+        ]
+      ]
+    },
+    "03628611000177": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Resíduos Sólidos Urbanos",
+          "CRESU",
+          "RS"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE RESIDUOS SOLIDOS URBANOS"
+    },
+    "03656200000195": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Intermunicipal dos Municípios do Alto Jacuí e Alto da Serra do Botucaraí",
+          "COMAJA",
+          "RS"
+        ]
+      ]
+    },
+    "03657784000113": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público da Região Expandida Sul",
+          "CIM EXPANDIDA SUL",
+          "ES"
+        ]
+      ]
+    },
+    "03681070000140": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Inetmunicipal de Saúde da Baixada Fluminense",
+          "CISBAF",
+          "RJ"
+        ]
+      ]
+    },
+    "03699351000120": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para Aterro Sanitário de Pontal do Paraná/Matinhos",
+          "CIAS",
+          "PR"
+        ]
+      ]
+    },
+    "03714880000156": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde",
+          "CIMSA",
+          "SP"
+        ]
+      ],
+      "pncp": "CONSORCIO PUBLICO INTERMUNICIPAL DE SAUDE - CIMSA"
+    },
+    "03735788000172": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Microrregião Lavras",
+          "CISLAV",
+          "MG"
+        ]
+      ]
+    },
+    "03753263000160": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Alto Vale do Paranapanema",
+          "AMVAPA",
+          "SP"
+        ]
+      ]
+    },
+    "03827511000170": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Rota do Yucumã",
+          "ROTA DO YUCUMÃ",
+          "RS"
+        ]
+      ]
+    },
+    "03869109000158": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Micro Região de Manga - Mg",
+          "CISMMA",
+          "MG"
+        ]
+      ]
+    },
+    "03878900000124": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde dos Campos Gerais",
+          "CIMSAÚDE",
+          "PR"
+        ]
+      ]
+    },
+    "03887256000150": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região do Contestado",
+          "CISAMURC",
+          "SC"
+        ]
+      ]
+    },
+    "04270169000112": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio dos Municípios Paraenses Alagados Pelo Rio Tocantins",
+          "COMPART",
+          "PA"
+        ]
+      ]
+    },
+    "04432989000163": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal - SABAS",
+          "SABASQ",
+          "SP"
+        ]
+      ]
+    },
+    "04504120000187": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Sócio Econômico Intermunicipal",
+          "CODESEI",
+          "AC"
+        ]
+      ]
+    },
+    "04536794000163": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário do Alto Uruguai Catarinense",
+          "CONSORCIO LAMBARI",
+          "SC"
+        ]
+      ]
+    },
+    "04555113000104": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal para Conservacao da Biodiversidade da Bacia dos Rios Xambre e Piquiri",
+          "CIBAX",
+          "PR"
+        ]
+      ]
+    },
+    "04572787000117": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Resíduos Sólidos Urbanos da Região Sul",
+          "CIRSURES",
+          "SC"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE RESIDUOS SOLIDOS URBANOS DA REGIAO SUL - CIRSURES"
+    },
+    "04611637000175": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Três Rios",
+          "COINTRI",
+          "SP"
+        ]
+      ]
+    },
+    "04676444000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Esmeralda Pinhal da Serra",
+          "CI ESMERALDA/PINHAL DA SERRA",
+          "RS"
+        ]
+      ]
+    },
+    "04676948000112": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Estudos, Recuperacao e Desenvolvimento Sustentável da Bacia Hidrografica do Rio Pardo",
+          "CEDEPAR",
+          "SP"
+        ]
+      ]
+    },
+    "04684152000101": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Entre-Rios",
+          "-",
+          "SC"
+        ]
+      ]
+    },
+    "04685261000143": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Apoio Criança e Adolescente de Jaguaruna, Sangao e Treze de Maio",
+          "CIACA",
+          "SC"
+        ]
+      ]
+    },
+    "04685273000178": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Saúde da Região de Jales",
+          "CONSIRJ",
+          "SP"
+        ]
+      ]
+    },
+    "04695617000120": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Contestado",
+          "COINCO",
+          "SC"
+        ]
+      ]
+    },
+    "04712762000171": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Sustentável da Região dos Campos de Cima da Serra",
+          "CONDESUS",
+          "RS"
+        ]
+      ]
+    },
+    "04715408000109": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Pólo Regional de Desenvolvimento Turístico-Pólo Cuesta",
+          "POLO CUESTA",
+          "SP"
+        ]
+      ]
+    },
+    "04762909000138": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para Gestão de Resíduos Sólidos Urbanos",
+          "CONRESOL",
+          "PR"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL PARA GESTAO DE RESIDUOS SOLIDOS URBANOS"
+    },
+    "04805882000113": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Araguaia",
+          "CISA",
+          "MT"
+        ]
+      ]
+    },
+    "04823494000165": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saneamento do Paraná",
+          "CISPAR",
+          "PR"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SANEAMENTO DO PARANA - CISPAR"
+    },
+    "04828326000162": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Grande Sarandi",
+          "CISGS",
+          "RS"
+        ]
+      ]
+    },
+    "04894776000153": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Serra da Mantiqueira",
+          "CISMA",
+          "SP"
+        ]
+      ]
+    },
+    "04903422000128": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Vale do Paranapanema: Saúde",
+          "CIVAP SAÚDE",
+          "SP"
+        ]
+      ]
+    },
+    "04931808000143": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Vale do Juruena",
+          "CISVJ",
+          "MT"
+        ]
+      ]
+    },
+    "04939481000156": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Fundação dos Municípios das Missões",
+          "-",
+          "RS"
+        ]
+      ]
+    },
+    "04956153000168": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Saúde do Setentrião Paranaense",
+          "CISAMUSEP",
+          "PR"
+        ]
+      ]
+    },
+    "05009239000146": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio do Vale do Ribeira",
+          "-",
+          "SP"
+        ]
+      ]
+    },
+    "05012725000113": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal CEMMIL para o Desenvolvimento Sustentável",
+          "CEMMIL",
+          "SP"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL CEMMIL - SANEAMENTO AMBIENTAL"
+    },
+    "05031043000158": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal da Região Sudoeste da Grande São Paulo",
+          "CONISUD",
+          "SP"
+        ]
+      ]
+    },
+    "05121695000183": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Mantiqueira",
+          "-",
+          "SP"
+        ]
+      ]
+    },
+    "05238413000122": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Regional de Saúde Sul de Mato Grosso",
+          "CORESS-MT",
+          "MT"
+        ]
+      ]
+    },
+    "05480852000147": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Serra São Miguel",
+          "CSSM",
+          "SC"
+        ]
+      ]
+    },
+    "05493726000127": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal para Aterro Sanitario - Cias",
+          "CIAS",
+          "PR"
+        ]
+      ]
+    },
+    "05519165000198": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio dos Municípios do Médio Pardo",
+          "COMPARDO",
+          "SP"
+        ]
+      ]
+    },
+    "05552502000149": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Máquinas e Obras",
+          "-",
+          "GO"
+        ]
+      ]
+    },
+    "05655308000199": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região de Fernandópolis",
+          "CISARF",
+          "SP"
+        ]
+      ]
+    },
+    "05871732000170": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Gerenciamento Ambiental",
+          "IBERE",
+          "SC"
+        ]
+      ]
+    },
+    "06011766000158": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Central Intermunicipal - Ccim",
+          "CCIM",
+          "RS"
+        ]
+      ]
+    },
+    "06062610000104": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para Aterro Sanitário",
+          "CIAS",
+          "PR"
+        ]
+      ]
+    },
+    "06070075000125": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Saúde e Desenvolvimento dos Vales do Noroeste de Minas",
+          "CONVALES",
+          "MG"
+        ]
+      ]
+    },
+    "06081945000161": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Abrigo Para Crianças e Adolescentes",
+          "CIACA",
+          "SC"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE ABRIGO PARA CRIANCA E ADOLECENTE - CIACA"
+    },
+    "06138766000113": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Circuito das Águas",
+          "CONISCA",
+          "SP"
+        ]
+      ]
+    },
+    "06153406000190": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Vale do Arinos",
+          "CISVA",
+          "MT"
+        ]
+      ]
+    },
+    "06189978000120": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento da Região Sul de Mato Grosso do Sul",
+          "CONISUL",
+          "MS"
+        ]
+      ]
+    },
+    "06205888000185": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Vale do Jacuí",
+          "CI/JACUI",
+          "RS"
+        ]
+      ]
+    },
+    "06223087000142": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Salto Pilão ",
+          "-",
+          "RS"
+        ]
+      ]
+    },
+    "06271830000130": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal para o Desenvolvimento do Polo Turistico do Circuito das Frutas",
+          "CIRCUITO DAS FRUTAS",
+          "SP"
+        ]
+      ]
+    },
+    "06346208000143": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público para Desenvolvimento da Microrregião do Alto Paraopeba e Vertentes",
+          "CONDAPAV",
+          "MG"
+        ]
+      ]
+    },
+    "07015626000110": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região Serrana",
+          "CIS-SERRA",
+          "RJ"
+        ]
+      ]
+    },
+    "07051788000104": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Regional",
+          "CONDER",
+          "PR"
+        ]
+      ]
+    },
+    "07078236000190": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Ribeirão Piraí",
+          "CONIRPI",
+          "SP"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DO RIBEIRAO PIRAI"
+    },
+    "07145704000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Gestão Ampliada da Região Carbonífera",
+          "CIGA CARBONÍFERA",
+          "RS"
+        ]
+      ]
+    },
+    "07242772000189": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Serviços do Vale do Taquari",
+          "CONSISA",
+          "RS"
+        ]
+      ]
+    },
+    "07242972000131": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Segurança Alimentar, Atenção À Sanidade Agropecuária e Desenvolvimento Local",
+          "CONSAD",
+          "SC"
+        ]
+      ]
+    },
+    "07306549000158": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário do Baixo Jequitinhonha",
+          "CIMBAJE",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO MULTIFINALITARIO DO BAIXO JEQUITINHONHA"
+    },
+    "07309266000160": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Extremo Noroeste de São Paulo",
+          "CIENSP",
+          "SP"
+        ]
+      ]
+    },
+    "07316963000148": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Polo de Desenvolvimento Turístico do Circuito das Águas Paulista",
+          "CICAP",
+          "SP"
+        ]
+      ]
+    },
+    "07333598000180": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Entorno de Salinas",
+          "CISNES",
+          "MG"
+        ]
+      ]
+    },
+    "07339397000190": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para Gestão Compartilhada da Bacia Hidrográfica do Médio Tocantins",
+          "CI-LAGO",
+          "TO"
+        ]
+      ]
+    },
+    "07346147000187": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal da Saúde da Microrregião do Paranaíba",
+          "CIS PARANAÍBA",
+          "MG"
+        ]
+      ]
+    },
+    "07347962000160": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Vale do Rio Pardo",
+          "-",
+          "BA"
+        ]
+      ]
+    },
+    "07356999000155": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Especialidades",
+          "CIESP",
+          "MG"
+        ]
+      ]
+    },
+    "07363412000135": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Gestão de Resíduos Sólidos",
+          "CIGRES",
+          "RS"
+        ]
+      ]
+    },
+    "07376398000104": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento da Região do Litoral Norte de Alagoas",
+          "CONORTE-AL",
+          "AL"
+        ]
+      ]
+    },
+    "07383800000188": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Microrregião da Amures",
+          "CIS-AMURES",
+          "SC"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERFEDERATIVO DE SAUDE DA REGIAO DA AMURES - CISAMURES"
+    },
+    "07387311000102": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal das Mesorregiões Norte e Leste Maranhense",
+          "CONLESTE MARANHENSE",
+          "MA"
+        ]
+      ]
+    },
+    "07448064000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Centro do Tocantins",
+          "CI-CENTRO",
+          "TO"
+        ]
+      ]
+    },
+    "07510376000195": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região da Foz do Rio Itajai",
+          "CIS-AMFRI",
+          "SC"
+        ]
+      ]
+    },
+    "07540117000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde Guarapuava Pinhão e Turvo",
+          "CISGAP",
+          "PR"
+        ]
+      ]
+    },
+    "07548717000111": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para Proteção e Recuperação Ambiental das Bacias dos Rios Baixo Carangola, Baixo Muriae, B",
+          "CIRAB",
+          "MG"
+        ]
+      ]
+    },
+    "07553554000165": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Regional dos Lagos Maranhenses",
+          "CONLAGOS",
+          "MA"
+        ]
+      ]
+    },
+    "07588711000178": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região Centro-Norte de Mato Grosso",
+          "CISCN",
+          "MT"
+        ]
+      ]
+    },
+    "07640681000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal na Area de Saúde - ConSaúde",
+          "Consaúde",
+          "SP"
+        ]
+      ]
+    },
+    "07654807000197": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Alto Uruguai Catarinense",
+          "CISAMAUC",
+          "SC"
+        ]
+      ]
+    },
+    "07662324000134": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Vale do Rio Caí",
+          "CISCAÍ",
+          "RS"
+        ]
+      ]
+    },
+    "07664821000171": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicpal de Serviços do Vale do Rio Pardo",
+          "CISVALE",
+          "RS"
+        ]
+      ]
+    },
+    "07701841000175": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal dos Direitos da Criança e do Adolescente do Noroeste Paulista",
+          "CORECA",
+          "SP"
+        ]
+      ]
+    },
+    "07712645000104": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Gestão de Resíduos Sólidos",
+          "CPGRS",
+          "MG"
+        ]
+      ]
+    },
+    "07753868000101": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Municípios do Agreste e Mata Sul do Estado de Pernambuco",
+          "COMAGSUL",
+          "PE"
+        ]
+      ]
+    },
+    "07770343000184": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região do Vale do Guaporé",
+          "CISVAG",
+          "MT"
+        ]
+      ]
+    },
+    "07783783000176": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Bombeiros do Médio Tietê",
+          "CIBMT",
+          "SP"
+        ]
+      ]
+    },
+    "07833463000183": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Regional Intermunicipal de Saúde",
+          "CRIS",
+          "SP"
+        ]
+      ]
+    },
+    "07898631000119": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Econômico, Social, Ambiental e Turístico do Alto do Rio Paraguai",
+          "CIDES- ALTO DO RIO PARAGUAI",
+          "MT"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE DESENVOLVIMENTO ECONOMICO, SOCIAL, AMBIENTAL E TURISTICO DO ALTO DO RIO PARAGUAI"
+    },
+    "07926117000140": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Ci Centro-Sul",
+          "CI CENTRO-SUL",
+          "RS"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL - CI - CENTRO SUL"
+    },
+    "07950742000127": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Econômico e Social do Vale do Rio Cuiabá",
+          "CIDES - VRC",
+          "MT"
+        ]
+      ]
+    },
+    "07975391000109": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Ecotres - Consórcio Público Intermunicipal de Tratamento de Resíduos Sólidos",
+          "ECOTRES",
+          "MG"
+        ]
+      ]
+    },
+    "07977073000187": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Intermunicipal do Vale do Ribeira e Litoral Sul",
+          "CODIVAR",
+          "SP"
+        ]
+      ]
+    },
+    "07996239000102": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Econômico e Social do Vale do Teles Pires",
+          "CIDVAT",
+          "MT"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE DESENVOLVIMENTO ECONOMICO E SOCIAL DO VALE DO TELES PIRES"
+    },
+    "08007591000130": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Saúde Intermunicipal e desenvolvimento Regional",
+          "CONSIM",
+          "RS"
+        ]
+      ]
+    },
+    "08022294000164": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal e Multissetorial para Recuperação Ambiental das Bacias Hidrográficas dos Rios Suaçuí, Doce e seus afluentes no Estado de Minas Gerais e Espírito Santo",
+          "CONSÓRCIO ÁGUAS LIMPAS",
+          "MG"
+        ]
+      ]
+    },
+    "08051612000115": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Econômico, Social e Ambiental da Região Sul",
+          "CIDESASUL",
+          "MT"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE DESENVOLVIMENTO ECONOMICO, SOCIAL E AMBIENTAL DA REGIAO SUL"
+    },
+    "08061295000118": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Metropolitano de Saúde do Paraná",
+          "COMESP",
+          "PR"
+        ]
+      ],
+      "pncp": "CONSORCIO METROPOLITANO DE SAUDE DO PARANA - COMESP"
+    },
+    "08080287000119": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Sertão de Alagoas",
+          "CONISA",
+          "AL"
+        ]
+      ]
+    },
+    "08146697000115": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Desenvolvimento do Território Nordeste do Paraná",
+          "CODENOP",
+          "PR"
+        ]
+      ]
+    },
+    "08313923000105": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saneamento da Serra de Santana",
+          "CONISA",
+          "RN"
+        ]
+      ]
+    },
+    "08484353000116": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saneamento Ambiental Meio Oeste",
+          "CISAM MEIO-OESTE",
+          "SC"
+        ]
+      ]
+    },
+    "08486180000175": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saneamento Ambiental",
+          "CISAM-SUL",
+          "SC"
+        ]
+      ]
+    },
+    "08583434000173": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal dos Abrigos a Criança e Adolescente",
+          "CIACA",
+          "MG"
+        ]
+      ]
+    },
+    "08609617000110": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Saúde do Cariri Oriental",
+          "CISCOR",
+          "PB"
+        ]
+      ]
+    },
+    "08753385000170": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Para Desenvolvimento do Alto Paraopeba",
+          "CODAP",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO PUBLICO PARA DESENVOLVIMENTO DO ALTO PARAOPEBA"
+    },
+    "08774612000143": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal para o Desenvolvimento Sustentável da Região do Bico do Papagaio",
+          "COINBIPA",
+          "TO"
+        ]
+      ]
+    },
+    "08873411000101": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento do Sertão Central Sul",
+          "CODESSUL",
+          "CE"
+        ]
+      ]
+    },
+    "08890062000128": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal para Aterro Sanitário",
+          "CIAS",
+          "PR"
+        ]
+      ]
+    },
+    "08915880000138": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Integração do Municípios do Pajeú",
+          "CIMPAJEÚ",
+          "PE"
+        ]
+      ],
+      "pncp": "CONSORCIO DE INTEGRACAO DOS MUNICIPIOS DO PAJEU - CIMPAJEU"
+    },
+    "08917588000154": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Para Gestão da Energia Elétrica e Serviços Públicos",
+          "CIGIP",
+          "AL"
+        ]
+      ]
+    },
+    "08920483000154": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Sustentável Portal da Amazônia",
+          "CONSÓRCIO PORTAL DA AMAZONIA",
+          "MT"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE DESENVOLVIMENTO SUSTENTAVEL PORTAL DA AMAZONIA"
+    },
+    "08932750000103": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento da Região Leste Fluminense",
+          "CONLESTE",
+          "RJ"
+        ]
+      ]
+    },
+    "08952135000169": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Econômico, Social e Ambiental do Alto do Teles Pires",
+          "CIDESA - ALTO TELES PIRES",
+          "MT"
+        ]
+      ]
+    },
+    "08962660000165": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Econômico, Social e Ambiental do Vale do Juruena",
+          "CIDESA VJ",
+          "MT"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE DESENVOLVIMENTO ECONOMICO, SOCIAL E AMBIENTAL VALE DO JURUENA"
+    },
+    "08964532000150": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Econômico, Social e Ambiental Vale do Guaporé",
+          "CIDESA",
+          "MT"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE DESENVOLVIMENTO ECONOMICO, SOCIAL E AMBIENTAL VALE DO GUAPORE"
+    },
+    "08976528000102": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para o Desenvolvimento do Território do Vale do Rio Cinzas",
+          "CIVARC",
+          "PR"
+        ]
+      ]
+    },
+    "08979143000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Econômico, Social, Ambiental e Turístico do Complexo Nascentes do Pantanal",
+          "CONSORCIO DE DESENVOLV. COMPLEXO NASCENTES DO PANTANAL",
+          "MT"
+        ]
+      ]
+    },
+    "08992184000125": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para Gestão dos Resíduos Sólidos",
+          "CIGRES",
+          "AL"
+        ]
+      ]
+    },
+    "08996378000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde 8 de Abril",
+          "CON8",
+          "SP"
+        ]
+      ]
+    },
+    "09062786000146": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal dos Municípios da Microrregião do Alto Sapucaí",
+          "CIMASAS",
+          "MG"
+        ]
+      ]
+    },
+    "09069217000122": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde e Multifinalitário dos Municípios da Amavi",
+          "CIS-AMAVI",
+          "SC"
+        ]
+      ]
+    },
+    "09097006000101": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Segurança Pública",
+          "CISEP",
+          "MG"
+        ]
+      ]
+    },
+    "09108857000102": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Municípios do Alto São Francisco",
+          "COMASF",
+          "MG"
+        ]
+      ]
+    },
+    "09150005000175": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saneamento Básico da Bacia Hidrográfica do Rio dos Sinos",
+          "PRÓ-SINOS",
+          "RS"
+        ]
+      ]
+    },
+    "09230005000185": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal para Gestão de Resíduos Sólidos Urbanos",
+          "-",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL PARA GESTAO DE RESIDUOS SOLIDOS URBANOS"
+    },
+    "09235065000190": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Econômico, Social e Ambiental - Portal do Araguaia",
+          "CIDESAPA",
+          "MT"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE DESENVOLVIMENTO ECONOMICO, SOCIAL E AMBIENTAL - PORTAL DO ARAGUAIA"
+    },
+    "09237626000190": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Econômico, Social e Ambiental do Médio Araguaia",
+          "CODEMA",
+          "MT"
+        ],
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Economico, Social e Ambiental do Médio Araguaia",
+          "CODEMA",
+          "MT"
+        ],
+        [
+          "2026-08-27",
+          "Consórcio Intermunicipal de Desenvolvimento Econômico, Social e Ambiental do Médio Araguaia",
+          "CODEMA",
+          "MT"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE DESENVOLVIMENTO ECONOMICO SOCIAL E AMBIENTAL DO MEDIO ARAGUAIA - CODEMA"
+    },
+    "09242465000123": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio dos Municípios da Mata Norte e Agreste Setentrional de Pernambuco",
+          "COMANAS",
+          "PE"
+        ]
+      ]
+    },
+    "09267291000153": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Turismo Costa Verde e Mar",
+          "CITMAR",
+          "SC"
+        ]
+      ]
+    },
+    "09310999000140": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Rede de Urgência e Emergência da Macrorregião do Triângulo Sul",
+          "CISVALEGRAN",
+          "MG"
+        ]
+      ]
+    },
+    "09410164000161": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Econômico, Social e Ambiental Norte Araguaia",
+          "CIDESA",
+          "MT"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE DESENVOLVIMENTO ECONOMICO SOCIAL AMBIENTAL 'NORTE ARAGUAIA'"
+    },
+    "09427503000112": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Inovação na Gestão Pública",
+          "CIGA",
+          "SC"
+        ]
+      ],
+      "pncp": "CONSORCIO DE INOVACAO NA GESTAO PUBLICA"
+    },
+    "09477210000140": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Infraestrutura Urbana e Rural",
+          "CONSÓRCIO INTEGRAR",
+          "SC"
+        ]
+      ]
+    },
+    "09528346000131": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Saúde Pública do Noroeste",
+          "CONSPNOR",
+          "RJ"
+        ]
+      ]
+    },
+    "09573855000186": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Associação Pública dos Municípios do Macico do Baturite para Saneamento Ambiental-Amsa",
+          "AMSA",
+          "CE"
+        ]
+      ]
+    },
+    "09595691000198": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal Para o Fortalecimento da Produção e Comercialização de Produtos Hortigranjeiros",
+          "COINTER",
+          "ES"
+        ]
+      ]
+    },
+    "09654487000109": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Trem Republicano",
+          "CITREM",
+          "SP"
+        ]
+      ]
+    },
+    "10283138000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Sertão do Araripe Pernambucano",
+          "CISAPE",
+          "PE"
+        ]
+      ]
+    },
+    "10309806000110": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Transporte da Região Metropolitana do Recife LTDA",
+          "CTM",
+          "PE"
+        ]
+      ]
+    },
+    "10331797000163": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saneamento Básico da Zona da Mata de Minas Gerais",
+          "CISAB ZONA DA MATA",
+          "MG"
+        ]
+      ]
+    },
+    "10355504000188": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Mosaico das Apas do Baixo Sul",
+          "CIAPRA BAIXO SUL",
+          "BA"
+        ]
+      ]
+    },
+    "10393006000120": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Regional de Promoção da Cidadania Mulheres das Gerais",
+          "CONSÓRCIO MULHERES DAS GERAIS",
+          "MG"
+        ]
+      ]
+    },
+    "10638878000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Gestão Pública do Vale do Itapocu - Cigamvali",
+          "CIGAMVALI",
+          "SC"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE GESTAO PUBLICA DO VALE DO ITAPOCU - CIGAMVALI"
+    },
+    "10749518000186": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Municipal Para Aterro de Resíduos Sólidos - Unidade Limoeiro do Norte",
+          "COMARES-UL",
+          "CE"
+        ]
+      ]
+    },
+    "10778856000146": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento do Território dos Cocais",
+          "CITCOCAIS",
+          "PI"
+        ]
+      ]
+    },
+    "10798430000154": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Municipal para Aterro de Resíduos Sólidos - Unidade Crato",
+          "COMARES-UC",
+          "CE"
+        ]
+      ]
+    },
+    "10807713000115": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio da Floresta dos Guaras",
+          "CONGUARAS",
+          "MA"
+        ]
+      ]
+    },
+    "10820775000167": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Prodnorte",
+          "PRODNORTE",
+          "ES"
+        ]
+      ]
+    },
+    "10865793000165": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal da Fronteira",
+          "CIF",
+          "PR"
+        ]
+      ]
+    },
+    "10876240000108": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Ame Saúde - Consórcio Intermunicipal de Saúde dos Municípios do Alto Sertão Paraibano",
+          "AMESAUDE",
+          "PB"
+        ]
+      ]
+    },
+    "10882069000140": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Sustentável do Médio Piranhas",
+          "CODEMP",
+          "PB"
+        ]
+      ]
+    },
+    "10914290000132": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saneamento Básico da Região Central de Rondônia",
+          "CISAN CENTRAL - RO",
+          "RO"
+        ]
+      ]
+    },
+    "10984874000184": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público dos Municípios de Procaxias",
+          "PROCAXIAS",
+          "PR"
+        ]
+      ]
+    },
+    "11023771000110": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Interfederativo de Saúde do Alto Vale do Rio do Peixe",
+          "CISAMARP",
+          "SC"
+        ]
+      ],
+      "pncp": "CONSORCIO PUBLICO INTERFEDERATIVO DE SAUDE DO ALTO VALE DO RIO DO PEIXE - CISAMARP"
+    },
+    "11058472000111": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal Para o Desenvolvimento Sustentável da Região Sudoeste Pinhais do Estado do Paraná",
+          "CI PINHAIS",
+          "PR"
+        ]
+      ]
+    },
+    "11074898000169": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal da Região do Alto Uruguai",
+          "CIRAU",
+          "RS"
+        ]
+      ]
+    },
+    "11110361000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Dom Mariano",
+          "CONDOMAR",
+          "PE"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DOM MARIANO"
+    },
+    "11117243000120": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento de Infraestrutura Rodoviário",
+          "CIDIR",
+          "SC"
+        ]
+      ]
+    },
+    "11134393000142": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal Para o Desenvolvimento Sustentável, Rural e Urbano da Região Central do Paraná",
+          "CENTROPAR",
+          "PR"
+        ]
+      ]
+    },
+    "11166922000190": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal para o Desenvolvimento Sustentável",
+          "CONDESUL",
+          "SP"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL PARA O DESENVOLVIMENTO SUSTENTAVEL - CONDESU"
+    },
+    "11173405000148": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Serra Catarinense",
+          "CISAMA",
+          "SC"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL SERRA CATARINENSE"
+    },
+    "11177407000105": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Sócio-Assistencial de Alta Complexidade Casa Lar Pequeno Príncipe",
+          "CASA LAR",
+          "SC"
+        ]
+      ]
+    },
+    "11201252000103": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para Assistência da Criança e do Adolescente",
+          "CIACA",
+          "MG"
+        ]
+      ]
+    },
+    "11210107000180": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saúde da Ibiapaba",
+          "CPSI",
+          "CE"
+        ]
+      ]
+    },
+    "11248927000161": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal Para o Desenvolvimento Sustentável da Região Fronteira do Sudoeste do Estado do Paraná",
+          "CIFRA",
+          "PR"
+        ]
+      ]
+    },
+    "11258700000105": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Obras e Administracao Rio dos Bois - Cimos - Região Norte",
+          "CIMOS ",
+          "GO"
+        ]
+      ]
+    },
+    "11269697000117": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para o Desenvolvimento Rural Sustentável da Região Oeste do Paraná",
+          "CIDERSOP",
+          "PR"
+        ]
+      ]
+    },
+    "11274563000194": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Para o Desenvolvimento da Região Agreste Meridional de Pernambuco",
+          "CODEAM",
+          "PE"
+        ]
+      ]
+    },
+    "11274930000150": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Segurança Pública e Cidadania de Londrina e Região",
+          "CISMEL",
+          "PR"
+        ]
+      ]
+    },
+    "11287724000184": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Gestão Integrada de Resíduos Sólidos da Região Metropolitana de Sobral",
+          "COMDERES/CGIRSRMS",
+          "CE"
+        ]
+      ]
+    },
+    "11308356000103": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Sustentável do Território do Sertão do São Francisco",
+          "CONSTESF",
+          "BA"
+        ]
+      ]
+    },
+    "11312086000104": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio  Público do Extremo Sul",
+          "COPES",
+          "RS"
+        ]
+      ]
+    },
+    "11316986000120": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal para Gestão dos Resíduos Sólidos Urbanos",
+          "CONCASS",
+          "MG"
+        ]
+      ]
+    },
+    "11344494000148": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal Para o Desenvolvimento Rural e Urbano Sustentável da Região do Vale do Ivaí do Estado do Paraná",
+          "CONSOVALE",
+          "PR"
+        ]
+      ]
+    },
+    "11400360000105": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Agência Reguladora Intermunicipal de Saneamento",
+          "ARIS",
+          "SC"
+        ]
+      ],
+      "pncp": "AGENCIA REGULADORA INTERMUNICIPAL DE SANEAMENTO - ARIS"
+    },
+    "11417936000139": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento da Colônia",
+          "CIDECO",
+          "MS"
+        ]
+      ]
+    },
+    "11422312000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "CONDOESTE - CONSORCIO PÚBLICO PARA TRATAMENTO E DESTINAÇÃO FINAL ADEQUADA DE RESÍDUOS SÓLIDOS DA REGIÃO DOCE OESTE DO ESTADO DO ESPÍRITO SANTO",
+          "CONDOESTE",
+          "ES"
+        ]
+      ]
+    },
+    "11436747000103": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saúde da Microrregião de Juazeiro do Norte",
+          "CPSMJN",
+          "CE"
+        ]
+      ]
+    },
+    "11480200000105": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Manejo de Resíduos Sólidos da Região Metropolitana de Campinas",
+          "CONSIMARES",
+          "SP"
+        ]
+      ]
+    },
+    "11487835000134": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público da Saúde da Microrregião de Russas",
+          "CPSMR",
+          "CE"
+        ]
+      ]
+    },
+    "11490043000119": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saúde do Maciço de Baturite",
+          "CPSMB",
+          "CE"
+        ]
+      ]
+    },
+    "11552755000115": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consócio Público de Saúde da Microrregião do Crato",
+          "CPSMC",
+          "CE"
+        ]
+      ]
+    },
+    "11592737000167": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde de Uba e Região",
+          "SIMSAÚDE",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DE UBA E REGIAO - SIMSAUDE"
+    },
+    "11636961000103": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Rede de Urgência do Norte de Minas",
+          "CISRUN",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DA REDE DE URGENCIA DO NORTE DE MINAS"
+    },
+    "11712547000136": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Gestão Pública Integrada nos Municípios do Baixo Paraiba - Cogiva",
+          "COGIVA",
+          "PB"
+        ]
+      ]
+    },
+    "11726046000109": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Sudoeste da Bahia",
+          "CISSUDOESTE",
+          "BA"
+        ]
+      ]
+    },
+    "11759979000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal Casa Lar",
+          "CASA LAR",
+          "PR"
+        ]
+      ],
+      "pncp": "CONSORCIO PUBLICO INTERMUNICIPAL CASA LAR"
+    },
+    "11762843000141": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Agência Intermunicipal de Regulacao Controle e Fiscalizacao de Servicos Públicos Municipais do Medio Vale do Itajai",
+          "AGIR",
+          "SC"
+        ]
+      ]
+    },
+    "11782525000142": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Associação Consórcio Intermunicipal do Abrigo Institucional Aninha Gomes da Comarca de Turmalina",
+          "-",
+          "MG"
+        ]
+      ]
+    },
+    "11786798000165": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Desenvolvimento Sustentável do Território Portal do Sertão",
+          "PORTAL DO SERTÃO",
+          "BA"
+        ]
+      ]
+    },
+    "11792605000189": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Gerenciamento Regional de Resíduos Sólidos Urbanos da Região da Campanha",
+          "CONSÓRCIO DA CAMPANHA",
+          "RS"
+        ]
+      ]
+    },
+    "11795563000130": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saúde da Microrregião de Acaraú",
+          "CPSMA",
+          "CE"
+        ]
+      ]
+    },
+    "11845834000114": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Sócio-Econômico e Sócio-Ambiental dos Municípios da Micro Região de  São Lourenço",
+          "CIDESEA",
+          "MG"
+        ]
+      ]
+    },
+    "11876449000134": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Gerenciamento de Resíduos Solidos",
+          "CONSÓRCIO TIMBIRAS",
+          "MA"
+        ]
+      ]
+    },
+    "11881350000120": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Atenção A Sanidade Agropecuária, Desenvolvimento Rural e Urbano Sustentável da Região Central do Estado do Paraná",
+          "CID CENTRO",
+          "PR"
+        ]
+      ]
+    },
+    "11884641000172": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal Para Assuntos Estratégicos do G8",
+          "CIPAE G8",
+          "RS"
+        ]
+      ]
+    },
+    "11896703000166": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público dos Municípios da Mata Sul Pernambucana",
+          "COMSUL",
+          "PE"
+        ]
+      ],
+      "pncp": "CONSORCIO PUBLICO DOS MUNICIPIOS DA MATA SUL PERNAMBUCANA"
+    },
+    "11938399000172": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Rede de Urgência Centro Sul",
+          "CISRU",
+          "MG"
+        ]
+      ]
+    },
+    "11987098000139": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saneamento Básico",
+          "CISAB",
+          "GO"
+        ]
+      ]
+    },
+    "12011520000189": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Culturando",
+          "CIC",
+          "SP"
+        ]
+      ]
+    },
+    "12028813000179": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Desenvolvimento Econômico, Social e Ambiental da Bacia do Rio Jaguarão",
+          "CIDEJA",
+          "RS"
+        ]
+      ]
+    },
+    "12075748000132": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Interfederativo Santa Catarina",
+          "CINCATARINA",
+          "SC"
+        ],
+        [
+          "2026-08-27",
+          "Consórcio Público Interfederativo Nacional",
+          "CINCATARINA",
+          "SC"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERFEDERATIVO SANTA CATARINA - CINCATARINA",
+      "change": {
+        "published": "2026-07-06",
+        "before": "Consórcio Interfederativo Santa Catarina",
+        "beforeAcronym": "CINCATARINA",
+        "after": "Consórcio Público Interfederativo Nacional",
+        "afterAcronym": "CINCATARINA",
+        "source": "https://diariomunicipal.sc.gov.br/?data=2026-07-06&id=363&r=pesquisa%2Fentidade"
+      }
+    },
+    "12116566000162": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saúde da Microrregião de Tauá",
+          "CPSMT",
+          "CE"
+        ]
+      ]
+    },
+    "12120272000104": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal do Rio Grande do Norte",
+          "COPIRN",
+          "RN"
+        ]
+      ],
+      "pncp": "CONSORCIO PUBLICO INTERMUNICIPAL DO RIO GRANDE DO NORTE"
+    },
+    "12208466000166": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saúde Microrregião de Sobral",
+          "CPSMS",
+          "CE"
+        ]
+      ]
+    },
+    "12265004000180": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Sustentável do Território de Irece -- Cds de Irece",
+          "CDS DE IRECÊ",
+          "BA"
+        ]
+      ]
+    },
+    "12333051000114": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Multifinalitário Intermunicipal de Desenvolvimento Sustentável da Microrregião da Serra Geral de Minas",
+          "UNIÃO DA SERRA GERAL",
+          "MG"
+        ]
+      ]
+    },
+    "12341411000120": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Abrigo Casa Lar",
+          "CIALAR",
+          "SC"
+        ]
+      ]
+    },
+    "12397803000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde dos Municípios da Microrregião do Serido Oriental",
+          "CIS/AMSO",
+          "RN"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DOS MUNICIPIOS DA MICRO REGIAO DO SERIDO ORIENTAL - CIS/AMSO"
+    },
+    "12438954000160": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Desenvolvimento Sustentável do Território do Sisal",
+          "CONSISAL",
+          "BA"
+        ]
+      ]
+    },
+    "12609221000140": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saúde da Microrregião de Camocim",
+          "CPSMCAM",
+          "CE"
+        ]
+      ],
+      "pncp": "CONSORCIO PUBLICO DE SAUDE DA MICRORREGIAO DE CAMOCIM - CPSMCAM"
+    },
+    "12731728000172": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para o Desenvolvimento do Território Regional da Bacia do Paranapanema",
+          "G5",
+          "PR"
+        ]
+      ]
+    },
+    "12768835000175": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saúde Interfederativo do Vale do Curu",
+          "CISVALE",
+          "CE"
+        ]
+      ]
+    },
+    "12850235000151": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saúde da Microrregião de Cascavel",
+          "CPSMCAS",
+          "CE"
+        ]
+      ]
+    },
+    "12925454000152": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para Desenvolvimento da Saúde Pública",
+          "CODESP",
+          "RJ"
+        ]
+      ]
+    },
+    "12939977000158": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saúde da Microrregião de Itapipoca",
+          "CPSMIT",
+          "CE"
+        ]
+      ]
+    },
+    "12940254000179": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saúde da Região de Maracanaú - Cpsrm",
+          "CPSRM",
+          "CE"
+        ]
+      ]
+    },
+    "12963113000171": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Economico e Social dos Municipios do Leste de Minas",
+          "CIDES-LESTE",
+          "MG"
+        ]
+      ]
+    },
+    "12986520000102": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saúde da Microrregião de Aracati - Cpsmar",
+          "CPSMAR",
+          "CE"
+        ]
+      ]
+    },
+    "12987708000167": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Saúde da Microrregião de Brejo Santo",
+          "CPSMBS",
+          "CE"
+        ]
+      ]
+    },
+    "13037377000167": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Regional",
+          "COINDER",
+          "SP"
+        ]
+      ]
+    },
+    "13044206000165": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saúde da Microrregião de Icó",
+          "CPSMIC",
+          "CE"
+        ]
+      ],
+      "pncp": "CONSORCIO PUBLICO DE SAUDE DA MICRORREGIAO DE ICO - CPSMIC"
+    },
+    "13133982000131": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Condescom - Consórcio Intermunicipal Para o Desenvolvimento dos Municipios da Região de Campo Mourao",
+          "CONSORCIO CONDESCOM",
+          "PR"
+        ]
+      ]
+    },
+    "13179412000182": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saúde da Microrregião de Canindé",
+          "CPSMCA",
+          "CE"
+        ]
+      ]
+    },
+    "13220150000152": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Rede de Urgência e Emergência Macro Nordeste Jequitinhonha",
+          "CISNORJE",
+          "MG"
+        ]
+      ]
+    },
+    "13226452000138": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Municipal para Aterro de Resíduos Sólidos - Comares - Uic",
+          "COMARES - UIC",
+          "CE"
+        ]
+      ]
+    },
+    "13256794000109": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio  Intermunicipal de Gestão Integrada de Resíduos Sólidos",
+          "COMARES - UCV",
+          "CE"
+        ]
+      ]
+    },
+    "13297753000152": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consorcio Municipal para Aterro de Residuos Solidos - Unidade Caninde",
+          "COMARES- UCN",
+          "CE"
+        ]
+      ]
+    },
+    "13328683000152": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saúde da Microrregião de Limoeiro do Norte",
+          "CPSMLN",
+          "CE"
+        ]
+      ]
+    },
+    "13332525000176": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Sustentável do Território Piemonte Norte do Itapicuru",
+          "CDS TIPNI",
+          "BA"
+        ]
+      ]
+    },
+    "13398747000191": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Regional de Saúde de Serviço de Atendimento Móvel de Urgência",
+          "CRESAMU",
+          "SP"
+        ]
+      ]
+    },
+    "13401522000147": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Piquiri",
+          "-",
+          "PR"
+        ]
+      ]
+    },
+    "13427383000120": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saúde da Microrregião de Crateús",
+          "CPSMCR",
+          "CE"
+        ]
+      ]
+    },
+    "13461204000171": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público para o Desenvolvimento Sustentável da Região Sul do Estado E. Santo - Condesul/Es",
+          "CONDESUL",
+          "ES"
+        ]
+      ]
+    },
+    "13569532000196": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento dos Municípios do Alto Tietê",
+          "CONDEMAT",
+          "SP"
+        ]
+      ]
+    },
+    "13681884000139": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Litoral do Paraná",
+          "CISLIPA",
+          "PR"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DO LITORAL DO PARANA - CISLIPA"
+    },
+    "13693153000103": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público da Associação dos Municípios da Região Metropolitana de Porto Alegre",
+          "CM GRANPAL",
+          "RS"
+        ]
+      ]
+    },
+    "13750681000157": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Agência Reguladora dos Serviços de Saneamento das Bacias dos Rios Piracicaba, Capivari e Jundiaí",
+          "ARES - PCJ",
+          "SP"
+        ]
+      ]
+    },
+    "13791885000136": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região da Amrec",
+          "CISAMREC",
+          "SC"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DA AMREC - CISAMREC"
+    },
+    "13985869000184": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Macrorregião do Sul de Minas",
+          "CISSUL",
+          "MG"
+        ]
+      ]
+    },
+    "14009006000134": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saneamento Básico da Região do Circuito das Águas",
+          "CISBRA",
+          "SP"
+        ]
+      ]
+    },
+    "14173522000108": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Desenvolvimento do Vale do Ivinhema",
+          "CODEVALE",
+          "MS"
+        ]
+      ]
+    },
+    "14262872000132": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento de Gestao Associada de Serviços Públicos",
+          "AMAS",
+          "GO"
+        ]
+      ]
+    },
+    "14276310000148": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Sustentável do Territorio do Sertao Baiano",
+          "CDS do Sertão Baiano",
+          "BA"
+        ]
+      ]
+    },
+    "14424753000139": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Atenção a Criança e Ao Adolescente Em Situacao de Risco Familiar e Social",
+          "CONCRIADE",
+          "MG"
+        ]
+      ]
+    },
+    "14435482000117": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Atenção à Criança e ao Adolescente em Situação de Risco Familiar e Social da Comarca de Tarumirim/MG",
+          "CONCRIAD",
+          "MG"
+        ]
+      ]
+    },
+    "14497410000102": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal para o Desenvolvimento Sustentável da Região Lindeira ao Parque Nacional do Iguaçu",
+          "CIDELPARNA",
+          "PR"
+        ]
+      ]
+    },
+    "14530768000181": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saúde da Microrregião de Quixadá",
+          "CPSMQ",
+          "CE"
+        ]
+      ]
+    },
+    "14593429000144": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Desenvolvimento Sustentável e Inovação do Estado da Paraíba",
+          "CONDESPB",
+          "PB"
+        ]
+      ]
+    },
+    "14662467000101": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Sustentável da Serra Gaúcha",
+          "CISGA",
+          "RS"
+        ]
+      ]
+    },
+    "14688861000119": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Velho Coronel",
+          "CVC",
+          "SC"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL VELHO CORONEL - CVC"
+    },
+    "14770466000180": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saúde da Microrregião Iguatu",
+          "CPSMIG",
+          "CE"
+        ]
+      ]
+    },
+    "14810317000106": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde Paraná Centro",
+          "CIS PARANÁ CENTRO",
+          "PR"
+        ]
+      ]
+    },
+    "14896759000109": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal da Rede de Urgência e Emergência do Noroeste do Paraná",
+          "CIRUSPAR",
+          "PR"
+        ]
+      ]
+    },
+    "14934498000174": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saneamento Básico do Espírito Santo",
+          "CISABES",
+          "ES"
+        ]
+      ]
+    },
+    "15091751000138": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal do Agreste Pernambucano e Fronteiras",
+          "CONIAPE",
+          "PE"
+        ]
+      ],
+      "pncp": "CONSORCIO PUBLICO INTERMUNICIPAL DO AGRESTE PERNAMBUCANO E FRONTEIRAS (CONIAPE)"
+    },
+    "15122475000128": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Bacia do Rio Corrente",
+          "CIBARC",
+          "BA"
+        ]
+      ]
+    },
+    "15185079000140": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Regional de Saneamento Básico do Alto Oeste Potiguar",
+          "CONSOP",
+          "RN"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL MULTIFINALITARIO DOS MUNICIPIOS DO OESTE POTIGUAR",
+      "change": {
+        "published": "2022-11-14",
+        "before": "Consórcio Público Regional de Saneamento Básico do Alto Oeste Potiguar",
+        "beforeAcronym": "CONSOP",
+        "after": "Consórcio Intermunicipal Multifinalitário dos Municípios do Oeste Potiguar",
+        "afterAcronym": "CIMOP",
+        "source": "https://www.cimop.com.br/public/admin/globalarq/cria/documento-auxiliar/324103f4b34094af54e6a177bf3e8869.pdf#page=2"
+      }
+    },
+    "15255346000108": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Caiuá Ambiental",
+          "CICA",
+          "PR"
+        ]
+      ]
+    },
+    "15283089000118": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Atenção À Sanidade Agropecuária da Região Carbonífera de Santa Catarina",
+          "CIASAMREC",
+          "SC"
+        ]
+      ]
+    },
+    "15314802000143": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público do Agreste Central Sergipano",
+          "CPAC",
+          "SE"
+        ]
+      ]
+    },
+    "15325165000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Alto e Médio Carangola para Gestão e Manejo dos Resíduos Solidos",
+          "CIRS CARANGOLA",
+          "MG"
+        ]
+      ]
+    },
+    "15344304000143": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal da Região NorDeste do Rio Grande do Sul",
+          "CIRENOR",
+          "RS"
+        ]
+      ]
+    },
+    "15449632000104": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal para Gestão de Resíduos Sólidos e Gestão Ambiental Integrada",
+          "-",
+          "TO"
+        ]
+      ]
+    },
+    "15508976000147": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Regional de Saneamento Básico Central de Minas",
+          "CORESAB",
+          "MG"
+        ]
+      ]
+    },
+    "15530168000186": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Resíduos Sólidos e Saneamento Básico do Sul e Centro Sul Sergipano",
+          "CONSCENSUL",
+          "SE"
+        ]
+      ]
+    },
+    "15558388000118": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Sustentável do Território da Diamantina",
+          "CDSPD",
+          "BA"
+        ]
+      ]
+    },
+    "15605955000140": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário da Região do Seridó do Rio Grande do Norte",
+          "CIM Seridó",
+          "RN"
+        ]
+      ],
+      "pncp": "CONSORCIO PUBLICO REGIONAL DE RESIDUOS SOLIDOS DO SERIDO"
+    },
+    "15628708000169": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Saneamento Básico do Baixo São Francisco Sergipano",
+          "CONBASF",
+          "SE"
+        ]
+      ]
+    },
+    "15718459000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal da Rede de Urgência e Emergência do Noroeste do Paraná",
+          "CIUENP",
+          "PR"
+        ]
+      ]
+    },
+    "16749050000106": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Públiodo de Desenvolvimento Sustentável do Teritório da Bacia do Jacuípe",
+          "CONSÓRCIO PÚBLICO JACUÍPE",
+          "BA"
+        ]
+      ]
+    },
+    "16834978000199": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para o Desenvolvimento Regional do Território Divisa Norte do Paraná",
+          "CODREN",
+          "PR"
+        ]
+      ]
+    },
+    "16869135000128": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal para o Desenvolvimento Ambiental Sustentável",
+          "INTER-AMBIENTAL",
+          "MG"
+        ]
+      ]
+    },
+    "16991840000101": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "CONSÓRCIO PÚBLICO VALE DO ITAUNINHAS ES",
+          "CIM ITAUNINHAS ES",
+          "ES"
+        ]
+      ]
+    },
+    "17058641000108": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Regional Caminhos do Tibagi",
+          "CAMINHOS DO TIBAGI",
+          "PR"
+        ]
+      ]
+    },
+    "17359057000184": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Regional Três Rios",
+          "CM3R",
+          "GO"
+        ]
+      ]
+    },
+    "17420047000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Samu Oeste",
+          "CONSAMU",
+          "PR"
+        ]
+      ],
+      "pncp": "CONSORCIO DE SAUDE DOS MUNICIPIOS DO OESTE DO PARANA - CONSAMU"
+    },
+    "17433155000114": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Gestão de Resíduos Sólidos do Vale do Café",
+          "CONVALE",
+          "RJ"
+        ]
+      ]
+    },
+    "17781651000169": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Aquífero Guarani, Vale das Cachoeiras e Horizonte Verde",
+          "CIS-AVH",
+          "SP"
+        ]
+      ]
+    },
+    "17813026000151": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde Para Gerenciamento da Rede de Urgência e Emergência da Macro Sudeste",
+          "CISDESTE",
+          "MG"
+        ]
+      ]
+    },
+    "17851062000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Vale do Rio Jordao (Crj)",
+          "CRJ",
+          "PR"
+        ]
+      ]
+    },
+    "17904158000199": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Iniciativa Pública Estratégica e Regional",
+          "IPER",
+          "MG"
+        ]
+      ]
+    },
+    "17989386000109": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Gestão da Amusep",
+          "PROAMUSEP",
+          "PR"
+        ]
+      ]
+    },
+    "17995012000104": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Proteção a Criança e Ao Adolescente da Comarca de Sao Joao do Ivai",
+          "-",
+          "PR"
+        ]
+      ]
+    },
+    "18011183000106": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Integrado de Gestão Pública do Entre Rios",
+          "CIGAMERIOS",
+          "SC"
+        ]
+      ]
+    },
+    "18096312000106": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Paraná Sul",
+          "CIDEPSUL",
+          "PR"
+        ]
+      ]
+    },
+    "18151467000106": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Saúde do Triângulo Mineiro",
+          "CISTM",
+          "MG"
+        ]
+      ]
+    },
+    "18155720000191": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Público Para Gestão Integrada de Resíduos Sólidos",
+          "CIGRES",
+          "MG"
+        ]
+      ]
+    },
+    "18163789000167": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Sustentável do Vale do Jiquiriçá",
+          "CONVALE/CDSVJ",
+          "BA"
+        ]
+      ]
+    },
+    "18236606000196": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal da Serra da Canastra, Alto São Francisco e Médio Rio Grande",
+          "CICANASTRA",
+          "MG"
+        ]
+      ]
+    },
+    "18253417000121": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Resíduos Sólidos Uranos da Microrregiao de Teófilo Otoni - Cirsu - Vale do Mucuri",
+          "CIRSU",
+          "MG"
+        ]
+      ]
+    },
+    "18273727000108": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Inovação e Desenvolvimento do Estado do Paraná",
+          "CINDEPAR",
+          "PR"
+        ]
+      ]
+    },
+    "18287212000167": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Infraestrutra e Desenvolvimento Urbano da Região de Ivaipora -",
+          "CINDIVA",
+          "PR"
+        ]
+      ]
+    },
+    "18303697000135": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Norte Mineiro de Desenvolvimento Regional dos Vales do Carinhanha,  Cocha,  Peruaçu, Japoré e São Francisco",
+          "CIMVALES",
+          "MG"
+        ]
+      ]
+    },
+    "18362730000106": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saneamento Básico e Ambiental Nordeste Goiano",
+          "CISBANGO",
+          "GO"
+        ]
+      ]
+    },
+    "18388019000112": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal para o Desenvolvimento Ambiental Sustentável",
+          "CIDAS",
+          "MG"
+        ]
+      ]
+    },
+    "18443577000133": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Brasil Central ",
+          "Amanpa",
+          "GO"
+        ]
+      ]
+    },
+    "18463003000127": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Sustentável do Sertão Central",
+          "CINDESC",
+          "PE"
+        ]
+      ]
+    },
+    "18511710000141": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Pontal do Paranapanema",
+          "CIPP",
+          "SP"
+        ]
+      ]
+    },
+    "18538208000124": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Sul do Estado de Alagoas",
+          "CONISUL",
+          "AL"
+        ]
+      ]
+    },
+    "18538240000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Portal da Mata Sul",
+          "PORTAL SUL CONSORCIO",
+          "PE"
+        ]
+      ]
+    },
+    "18556220000161": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Sudeste Goiano",
+          "CIMOSU",
+          "GO"
+        ]
+      ]
+    },
+    "18562245000178": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multimodal",
+          "CIM",
+          "MA"
+        ]
+      ]
+    },
+    "18608274000123": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Sustentável do Território Litoral Sul",
+          "CDSLS",
+          "BA"
+        ]
+      ]
+    },
+    "18635394000110": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Sustentável da Costa do Descobrimento - Cds da Costa do Descobrimento",
+          "CONDESC",
+          "BA"
+        ]
+      ]
+    },
+    "18635734000102": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Desenvolvimento Sustentável do Alto Sertão",
+          "CDS ALTO SERTÃO",
+          "BA"
+        ]
+      ]
+    },
+    "18661189000129": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Médio Rio das Contas",
+          "CIMURC",
+          "BA"
+        ]
+      ]
+    },
+    "18693174000142": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento da Região São Patrício",
+          "CIDERSP",
+          "GO"
+        ]
+      ]
+    },
+    "18694089000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Vale do Rio Gavião",
+          "CIVALERG",
+          "BA"
+        ]
+      ]
+    },
+    "18720497000188": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal Para o Desenvolvimento Sustentável da Região do Vale do Médio Ivaí do Estado do Paraná",
+          "CIMEIV",
+          "PR"
+        ]
+      ]
+    },
+    "18773785000109": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal e Gestão Desenvolvimento Ambiental Sustentável das Vertentes",
+          "CIGEDAS",
+          "MG"
+        ]
+      ]
+    },
+    "18810874000170": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento do Circuito do Diamante da Chapada Diamantina",
+          "CIDCD",
+          "BA"
+        ]
+      ]
+    },
+    "18827060000148": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Intermunicipal dos Municípios do Tapajos",
+          "CMT",
+          "PA"
+        ]
+      ]
+    },
+    "18833841000145": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal da Mata Atlântica",
+          "CIMA",
+          "BA"
+        ]
+      ]
+    },
+    "18899445000110": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Manejo dos Resíduos Sólidos e das Águas Pluviais da Região Integrada do Distrito Federal e Goiás",
+          "CORSAP",
+          "DF"
+        ]
+      ]
+    },
+    "18954809000118": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Oeste da Bahia",
+          "CONSID",
+          "BA"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DO OESTE DA BAHIA"
+    },
+    "18960233000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Oeste Paulista",
+          "CIOP",
+          "SP"
+        ]
+      ]
+    },
+    "19019448000185": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio dos Municípios do Sertão de Itaparica e Moxotó",
+          "COMSIM",
+          "PE"
+        ]
+      ]
+    },
+    "19019626000178": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Regional de Resíduos Sólidos do Sertão Alagoano",
+          "CRERSSAL",
+          "AL"
+        ]
+      ]
+    },
+    "19028287000196": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio  Regional Metropolitano de Resíduos Sólidos de Alagoas",
+          "-",
+          "AL"
+        ]
+      ]
+    },
+    "19031366000156": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Para Gestão Integrada",
+          "CPGI",
+          "MG"
+        ]
+      ]
+    },
+    "19098262000169": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Semiárido Nordeste II",
+          "CISAN",
+          "BA"
+        ]
+      ]
+    },
+    "19140014000139": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal da Zona da Mata Alagoana e Serviços Públicos",
+          "COZAM",
+          "AL"
+        ]
+      ]
+    },
+    "19193527000108": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Ambiental Sustentável do Norte de Minas",
+          "CODANORTE",
+          "MG"
+        ]
+      ]
+    },
+    "19202416000110": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Sustentável do Território da Bacia do Paramirim",
+          "CDS DO TERRITÓRIO BACIA DO PARAMIRIM",
+          "BA"
+        ]
+      ]
+    },
+    "19207127000104": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Desenvolvimento Regional de Pernambuco",
+          "CONIDER",
+          "PE"
+        ]
+      ]
+    },
+    "19297980000164": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Serviço Socioassistencial Casa Lar",
+          "CISLAR",
+          "PR"
+        ]
+      ]
+    },
+    "19299110000124": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Desenvolvimento Sustentável do Território de Identidade do Médio Sudoeste da Bahia",
+          "CDS DO COTEMESB",
+          "BA"
+        ]
+      ]
+    },
+    "19322223000101": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário Potiguar",
+          "CIM POTIGUAR",
+          "RN"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL PARA GESTAO INTEGRADA DOS RESIDUOS SOLIDOS"
+    },
+    "19326430000126": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Regional Bacia do Cafezal",
+          "CIDREBAC",
+          "PR"
+        ]
+      ]
+    },
+    "19455857000124": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região Oeste II",
+          "CISOII",
+          "GO"
+        ]
+      ]
+    },
+    "19455924000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Saúde da Rede de Urgência e Emergência da Macrorregião do Triângulo Norte",
+          "CISTRI",
+          "MG"
+        ]
+      ]
+    },
+    "19471503000173": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal Lar de Acolhimento São Francisco",
+          "CILASFRA",
+          "RS"
+        ]
+      ]
+    },
+    "19493732000199": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário do Planalto de Araxa",
+          "CIMPLA",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERFEDERATIVO MINAS GERAIS - CIMINAS"
+    },
+    "19526155000194": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Desenvolvimento Sustentável do Triângulo Mineiro e Alto Paranaíba",
+          "CIDES",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO PUBLICO INTERMUNICIPAL DE DESENVOLVIMENTO SUSTENTAVEL DO TRIANGULO MINEIRO E ALTO PARANAIBA"
+    },
+    "19534719000130": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Licenciamento Monitoramento e Fiscalização Ambiental e Serviços Públicos Denominado Vale do Minerio Goiás",
+          "CONVAM",
+          "GO"
+        ]
+      ]
+    },
+    "19568375000180": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saneamento Básico ",
+          "CISAB",
+          "MA"
+        ]
+      ]
+    },
+    "19701130000180": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Alto Vale do Paraíba",
+          "CONSAVAP",
+          "SP"
+        ]
+      ]
+    },
+    "19738706000183": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multissetorial do Vale do Piranga",
+          "CIMVALPI",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL MULTISSETORIAL DO VALE DO PIRANGA"
+    },
+    "19746706000125": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Região Integrada de Desenvolvimento Sustentável",
+          "RIDES",
+          "MG"
+        ]
+      ]
+    },
+    "19807228000116": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saneamento Básico do Sul de Minas Gerais",
+          "CISABSUL",
+          "MG"
+        ]
+      ]
+    },
+    "19856351000127": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal Multifinalitário do Alto Rio Pardo",
+          "COMAR",
+          "MG"
+        ]
+      ]
+    },
+    "19864323000151": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Regional",
+          "CONVALE",
+          "MG"
+        ]
+      ]
+    },
+    "19904298000192": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Agreste Alagoano",
+          "CONAGRESTE",
+          "AL"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DO AGRESTE ALAGOANO - CONAGRESTE"
+    },
+    "19947645000164": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região Metropolitana de Campinas",
+          "CISMETRO",
+          "SP"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE NA REGIAO METROPOLITANA DE CAMPINAS - NORTE - CISMETRO"
+    },
+    "19952077000190": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para Gestão de Resíduos Sólidos e Gestão Ambiental",
+          "ADP",
+          "TO"
+        ]
+      ]
+    },
+    "19964230000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio do Território do Reconcavo",
+          "CTR",
+          "BA"
+        ]
+      ]
+    },
+    "20059618000134": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região Ampliada Oeste Para Gerenciamento dos Serviços de Urgência e Emergência Cis-Urg Oeste",
+          "CIS URG OESTE",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DA REGIAO AMPLIADA OESTE PARA GERENCIAMENTO DOS SERVICOS DE URGENCIA E EMERGENCIA - CIS-URG OESTE"
+    },
+    "20101246000167": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Rede de Urgência e Emergência do Leste de Minas",
+          "CONSURGE",
+          "MG"
+        ]
+      ]
+    },
+    "20198897000117": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Resíduos Sólidos",
+          "CIRES",
+          "PR"
+        ]
+      ],
+      "pncp": "CONSORCIO DE DESENVOLVIMENTO E INOVACAO DO NORTE DO PARANA - CODINORP"
+    },
+    "20199198000191": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Econômico do Planalto Norte",
+          "CODEPLAN",
+          "SC"
+        ]
+      ]
+    },
+    "20301484000116": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal da Região Oeste Metropolitana de São Paulo",
+          "CIOESTE",
+          "SP"
+        ]
+      ]
+    },
+    "20321585000159": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Rural Sustentável",
+          "CIDRUS",
+          "MG"
+        ]
+      ]
+    },
+    "20344658000128": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Desenvolvimento Regional do Centro Norte",
+          "-",
+          "TO"
+        ]
+      ]
+    },
+    "20357048000169": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para o Desenvolvimento Sustentável do Médio Jequitinhonha",
+          "CIDSMEJE",
+          "MG"
+        ]
+      ]
+    },
+    "20362307000140": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Associação dos Municípios da Microrregião do Médio Sapucaí",
+          "AMESP",
+          "MG"
+        ]
+      ]
+    },
+    "20433216000158": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Rede de Urgência e Emergência da Região Ampliada do Noroeste",
+          "CISREUNO",
+          "MG"
+        ]
+      ]
+    },
+    "20485741000117": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio dos Municípios do Médio Parnaiba-PI",
+          "COMEPA",
+          "PI"
+        ]
+      ]
+    },
+    "20596196000136": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Submedio São Francisco",
+          "COMRIO",
+          "PE"
+        ]
+      ]
+    },
+    "20620108000194": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Multifinalitário do Centro Oeste Mineiro - Cias-Centro Oeste",
+          "CIAS-CENTRO OESTE",
+          "MG"
+        ]
+      ]
+    },
+    "20682667000129": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consorcio de Desenvolvimento Sustentável do Território do Litoral Norte e Agreste Baiano",
+          "CDS DO TERRITORIO DO LITORAL NORTE E AGRESTE BAIANO",
+          "BA"
+        ]
+      ]
+    },
+    "20684291000191": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saneamento Básico da Grande Aracaju",
+          "CONSBAJU",
+          "SE"
+        ]
+      ]
+    },
+    "20782813000198": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Sustentável do Alto Paranaíba",
+          "CISPAR",
+          "MG"
+        ]
+      ]
+    },
+    "20808466000125": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Gestão Integrada de Resíduos Sólidos",
+          "CIGIRS",
+          "GO"
+        ]
+      ]
+    },
+    "20834317000130": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Noroeste Paulista",
+          "CINORP",
+          "SP"
+        ]
+      ]
+    },
+    "20885172000105": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento da Área dos Municípios da Microrregião da Mantiqueira",
+          "CODAMMA",
+          "MG"
+        ]
+      ]
+    },
+    "20928303000186": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Agência Reguladora Intermunicipal de Saneamento Básico de Minas Gerais",
+          "ARISB-MG",
+          "MG"
+        ]
+      ]
+    },
+    "20957637000188": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Administração do Serviço de Iluminação Pública",
+          "CASIP",
+          "MG"
+        ]
+      ]
+    },
+    "21045071000180": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Sudoeste Goiano",
+          "CISSGO",
+          "GO"
+        ]
+      ]
+    },
+    "21213865000106": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para o Desenvolvimento da Região de São Sebastião do Paraíso",
+          "CIDASSP",
+          "MG"
+        ]
+      ]
+    },
+    "21314353000136": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitario do Médio Rio das Velhas",
+          "CIMEV",
+          "MG"
+        ]
+      ]
+    },
+    "21325226000132": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multissetorial do Médio Rio Piracicaba",
+          "CONSMEPI",
+          "MG"
+        ]
+      ]
+    },
+    "21345989000145": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário do Médio Espinhaço - Cimme",
+          "CIMME",
+          "MG"
+        ]
+      ]
+    },
+    "21397379000195": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Socioambiental e Infraestrutura",
+          "CIDESI",
+          "MG"
+        ]
+      ]
+    },
+    "21403103000172": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para o Desenvolvimento Sustentável do Médio Rio Doce",
+          "CIMDOCE",
+          "MG"
+        ]
+      ]
+    },
+    "21406451000101": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitario da Amag",
+          "CIMAG",
+          "MG"
+        ]
+      ]
+    },
+    "21425374000129": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário da Região Central de Minas Gerais",
+          "-",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL MULTIFINALITARIO DA REGIAO CENTRAL DE MINAS GERAIS"
+    },
+    "21466597000134": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para o Desenvolvimento Regional Sustentável",
+          "CIDERSU",
+          "MG"
+        ]
+      ]
+    },
+    "21466841000169": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário do Vale do Aço",
+          "CIMVA",
+          "MG"
+        ]
+      ]
+    },
+    "21505692000108": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário da Área Mineira da Sudene",
+          "CIMAMS",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL MULTIFINALITARIO DA AREA MINEIRA DA SUDENE"
+    },
+    "21512443000131": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário da Microrregiao do Alto Sapucai",
+          "CIMASP",
+          "MG"
+        ]
+      ]
+    },
+    "21534350000108": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Mata Leste",
+          "CISLESTE",
+          "MG"
+        ]
+      ]
+    },
+    "21564247000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário do Médio Sapucaí",
+          "CIMMES",
+          "MG"
+        ]
+      ]
+    },
+    "21565740000145": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário do Vale de Paraibuna",
+          "CIMPAR",
+          "MG"
+        ]
+      ]
+    },
+    "21568943000195": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Atenção Psicossocial",
+          "CIAPS",
+          "SC"
+        ]
+      ]
+    },
+    "21657178000180": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal Vale do Crixás de Gerenciamento Integrado de Serviços Públicos de Goiás",
+          "CONVALC - GO",
+          "GO"
+        ]
+      ]
+    },
+    "21938445000197": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Assistencia Social e Saúde",
+          "CIASS",
+          "SC"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE ASSISTENCIA SOCIAL E SAUDE"
+    },
+    "21990202000106": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal para Cuidados de Criancas e Adolescentes Em Risco Familiar",
+          "CICARF",
+          "MG"
+        ]
+      ]
+    },
+    "22067253000115": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para o Desenvolvimento da Costa Leste",
+          "CIDECOL",
+          "MS"
+        ]
+      ]
+    },
+    "22153457000179": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal Serra Dourada de Licenciamento, Fiscalização e Monitoramento Ambiental de Goiás",
+          "CONSED",
+          "GO"
+        ]
+      ]
+    },
+    "22403111000181": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal dos Municípios do Centro Oeste",
+          "CMCO",
+          "TO"
+        ]
+      ]
+    },
+    "22613114000140": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Transparência na Gestão Pública Municipal",
+          "CTM",
+          "BA"
+        ]
+      ]
+    },
+    "22654174000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento da Região Norte de Goias - CIDERNORTE",
+          "CIDERNORTE",
+          "GO"
+        ]
+      ]
+    },
+    "22816713000160": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Sustentável Sao Sarue Cds",
+          "CDS - SAO SARUE",
+          "PB"
+        ]
+      ]
+    },
+    "22824173000167": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio dos Municípios Pernambucanos",
+          "COMUPE",
+          "PE"
+        ]
+      ]
+    },
+    "22835076000170": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Integrado Multifinalitário do Vale do Jequitinhonha",
+          "CIM JEQUITINHONHA",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE INFRAESTRUTURA DOS MUNICIPIOS DA AMAJE (CII-AMAJE)"
+    },
+    "22868274000130": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio da Região da Estrada de Ferro - Eixo Go 020",
+          "CREF EIXO GO 020",
+          "GO"
+        ]
+      ]
+    },
+    "23019551000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Saúde Vale do Teles Pires",
+          "CONSÓRCIO VALE DO TELES PIRES",
+          "MT"
+        ]
+      ],
+      "pncp": "CONSORCIO PUBLICO DE SAUDE VALE DO TELES PIRES"
+    },
+    "23095152000110": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Serviço Socioassistencial de Alta Complexidade - Modalidade Abrigo Institucional",
+          "CISS",
+          "SC"
+        ]
+      ]
+    },
+    "23269789000186": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Saúde Rio Vermelho Araguaia",
+          "CISRIVA",
+          "GO"
+        ]
+      ]
+    },
+    "23279570000168": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio da Região do Rio Sargento de Integração Municipal",
+          "CRESIM",
+          "SC"
+        ]
+      ]
+    },
+    "23296962000135": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região do Vale do São Patrício",
+          "CISVALE",
+          "GO"
+        ]
+      ]
+    },
+    "23304346000189": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Atenção a Criança e Ao Adolescente Em Situação de Risco Familiar e Social da Comarca de Resplendor",
+          "CIACA",
+          "MG"
+        ]
+      ]
+    },
+    "23388132000138": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público para o Desenvolvimento do Café",
+          "CONCAFE",
+          "MG"
+        ]
+      ]
+    },
+    "23639923000193": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento do Pampa Gaúcho",
+          "CODEPAMPA",
+          "RS"
+        ]
+      ]
+    },
+    "23773012000154": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Regional",
+          "CONDER",
+          "SC"
+        ]
+      ]
+    },
+    "23816422000135": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento do Vale do Rio Grande",
+          "CODEVAR",
+          "SP"
+        ]
+      ]
+    },
+    "23866705000191": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde dos Vales",
+          "CISVALES",
+          "MG"
+        ]
+      ]
+    },
+    "23876138000154": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Cultura e Turismo da Estrada de Ferro",
+          "CICTEF: CULTURA E TURISMO DA ESTRADA DE FERRO",
+          "GO"
+        ]
+      ]
+    },
+    "23978923000118": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Mobilidade Urbana - Cimu",
+          "CIMU",
+          "MA"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE MOBILIDADE URBANA - CIMU"
+    },
+    "23984518000102": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Serviço de Atendimento Movel de Urgencia do Vale do Paraiba e Região Serrana",
+          "CISAMU",
+          "SP"
+        ]
+      ]
+    },
+    "24383483000119": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Acolhimento Institucional da Comarca de Estrela D'Oeste",
+          "CIALAR",
+          "SP"
+        ]
+      ]
+    },
+    "24845230000110": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Somar",
+          "-",
+          "BA"
+        ]
+      ]
+    },
+    "24990099000184": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Regional de Saneamento Básico",
+          "CONSANE",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO REGIONAL DE SANEAMENTO BASICO - CONSANE"
+    },
+    "25103884000130": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Saúde da Região de Catanduva",
+          "CONSIRC",
+          "SP"
+        ]
+      ],
+      "pncp": "CONSIRC - CONSORCIO PUBLICO INTERMUNICIPAL DE SAUDE DA REGIAO DE CATANDUVA"
+    },
+    "26037369000162": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Interfederativo de Saúde da Região de Jequié",
+          "CISRJ",
+          "BA"
+        ]
+      ]
+    },
+    "26042718000134": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Interfederativo de Saúde do Extremo Sul da Bahia",
+          "CONSAUDE",
+          "BA"
+        ]
+      ]
+    },
+    "26210117000193": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento do Alto Uruguai Catarinense",
+          "CIDAUC",
+          "SC"
+        ]
+      ]
+    },
+    "26469179000114": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal dos Regimes Próprios dos Municípios Mato-grossense",
+          "CONSPREV",
+          "MT"
+        ]
+      ]
+    },
+    "26571435000180": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Interfederativo de Saúde da Região de Irece",
+          "CONSRI",
+          "BA"
+        ]
+      ]
+    },
+    "26641492000198": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Saneamento Básico da Região do Mato Grande",
+          "CISMAG",
+          "RN"
+        ]
+      ]
+    },
+    "26646188000133": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público da Associação dos Municípios do Vale do Rio dos Sinos",
+          "CPSINOS",
+          "RS"
+        ]
+      ]
+    },
+    "26951961000175": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Defesa do Consumidor",
+          "-",
+          "MG"
+        ]
+      ]
+    },
+    "27024544000140": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Interfederativo da Saúde da Região do Alto Sertão",
+          "CIS ALTO SERTÃO",
+          "BA"
+        ]
+      ]
+    },
+    "27697707000155": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Interfederativo de Saúde do Litoral Norte e Agreste Baiano",
+          "CLINAB",
+          "BA"
+        ]
+      ]
+    },
+    "27724407000118": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Caminhos dos Canions do Sul",
+          "-",
+          "SC"
+        ]
+      ]
+    },
+    "27868562000108": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Municípios da Mogiana",
+          "CMM",
+          "SP"
+        ]
+      ]
+    },
+    "27927406000170": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Saúde do Norte e Noroeste Fluminense",
+          "CISNOVO",
+          "RJ"
+        ]
+      ]
+    },
+    "27968359000103": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Vale Serra Dourada",
+          "VALECON",
+          "TO"
+        ]
+      ]
+    },
+    "28078941000167": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Infraestrutura e Desenvolvimento de Minas Gerais",
+          "INFRAMINAS",
+          "MG"
+        ]
+      ]
+    },
+    "28131047000103": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Saúde do Sudeste do Estado do Tocantins",
+          "-",
+          "TO"
+        ]
+      ]
+    },
+    "28168515000114": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Região de Almenara",
+          "CISRAL",
+          "MG"
+        ]
+      ]
+    },
+    "28327283000108": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Interfederativo de Saúde da Região de Brumado",
+          "CISB",
+          "BA"
+        ]
+      ]
+    },
+    "28589145000199": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Interfederativo de Saúde Nordeste II",
+          "COISAN",
+          "BA"
+        ]
+      ]
+    },
+    "28692509000161": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitario dos Municipios da Amurel",
+          "CIM-AMUREL",
+          "SC"
+        ]
+      ]
+    },
+    "28715986000103": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Vale do São Francisco",
+          "CONIVALES",
+          "SE"
+        ]
+      ]
+    },
+    "28720927000115": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal para Cuidados de Crianças e Adolescentes Em Risco Familiar da Comarca de Santa Maria do Suaçuí",
+          "CIALAR",
+          "MG"
+        ]
+      ]
+    },
+    "28976123000181": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal da Região do Planalto Médio",
+          "CIPLAM",
+          "RS"
+        ]
+      ]
+    },
+    "29185021000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Inovacao e Desenvolvimento do Estado de Sao Paulo - CinDesp",
+          "CINDESP",
+          "SP"
+        ]
+      ]
+    },
+    "29218444000180": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio dos Municípios Unidos do Araguaia",
+          "COMUARA",
+          "PA"
+        ]
+      ]
+    },
+    "29367897000178": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Serviço Socioassistencial de Alta Complexidade Vale do Cariranha - CISSAVAC",
+          "CASA LAR VALE DO CARINHANHA",
+          "MG"
+        ]
+      ]
+    },
+    "29385682000180": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal para o Desenvolvimento Sustentável",
+          "CIDES VALE DO IVAÍ",
+          "PR"
+        ]
+      ]
+    },
+    "29549541000155": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público para a Gestão Integrada de Casa de Acolhimento Institucional",
+          "-",
+          "MG"
+        ]
+      ]
+    },
+    "29551521000119": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Interfederativo de Saúde Reconvale",
+          "RECONVALE",
+          "BA"
+        ]
+      ],
+      "pncp": "CONSORCIO PUBLICO INTERFEDERATIVO DE SAUDE RECONVALE"
+    },
+    "29664289000125": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Interfederativo de Saúde Região da Região de Feira de Santana",
+          "PORTAL DO SERTÃO",
+          "BA"
+        ]
+      ]
+    },
+    "29707393000150": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Interfederativo de Saúde da Região do Baixo Sul",
+          "BAIXO SUL",
+          "BA"
+        ]
+      ]
+    },
+    "29759549000146": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Goiano de Infraestrutura Municipal",
+          "COGIM",
+          "GO"
+        ]
+      ]
+    },
+    "29782546000123": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Sustentável do Vale do Rio Palmas",
+          "CIDS VALE DO RIO PALMAS",
+          "TO"
+        ]
+      ]
+    },
+    "30069044000139": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Sustentável do Velho Chico",
+          "CDS VELHO CHICO",
+          "BA"
+        ]
+      ]
+    },
+    "30142522000199": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Alto Vale Saúde",
+          "ALTO VALE SAUDE",
+          "SP"
+        ]
+      ]
+    },
+    "30210197000154": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Resíduos Sólidos do Oeste Paulista",
+          "CIRSOP",
+          "SP"
+        ]
+      ]
+    },
+    "30249525000126": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Atenção a Criança e ao Adolescente em Situação de Risco Familiar e Social da Comarca de Conselheiro Pena",
+          "CONCPENA",
+          "MG"
+        ]
+      ]
+    },
+    "30286663000185": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Gestão dos Resíduos Sólidos - Cigirs dos Municípios de Resplendor e Itueta",
+          "CIGIRS",
+          "MG"
+        ]
+      ]
+    },
+    "30353345000190": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Serviço Socioassistencial de Alta Complexidade - Cisaca",
+          "CISACA",
+          "RS"
+        ]
+      ]
+    },
+    "30390856000181": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Interfederativo de Saúde da Região do Metrô Recôncavo Norte - Mrn",
+          "MRN",
+          "BA"
+        ]
+      ]
+    },
+    "30450116000193": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Gestão e Manejo de Resíduos Sólidos do Centro-Oeste Paulista",
+          "CICOP",
+          "SP"
+        ]
+      ]
+    },
+    "30462323000168": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Samu Campos Gerais - Cimsamu",
+          "CIMSAMU",
+          "PR"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL SAMU CAMPOS GERAIS - CIMSAMU"
+    },
+    "30513411000141": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Saneamento Nossa Água - Consana",
+          "CONSANA",
+          "SP"
+        ]
+      ]
+    },
+    "30656690000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Consusmt",
+          "CONSUSMT",
+          "MT"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL CONSUSMT"
+    },
+    "30681474000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Desenvolvimento Sustentável do Territorio dos Municípios do Semiarido - Bahia - Cds do Semiarido",
+          "CDS DO SEMIARIDO BAHIA",
+          "BA"
+        ]
+      ]
+    },
+    "30740749000136": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Famurs",
+          "FAMURS",
+          "RS"
+        ]
+      ]
+    },
+    "30926649000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Infraestrutura Rodoviaria Urbana e Rural - Cidirur",
+          "CIDIRUR",
+          "RS"
+        ]
+      ]
+    },
+    "31164621000134": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Manejo de Resíduos Sólidos da Região Metropolitana B",
+          "-",
+          "CE"
+        ]
+      ]
+    },
+    "31277622000195": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Manejo dos Resíduos Sólidos da Região Sertao de Crateus",
+          "-",
+          "CE"
+        ]
+      ]
+    },
+    "31469764000154": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Interfederativo de Saúde da Região de Paulo Afonso",
+          "CISRP",
+          "BA"
+        ]
+      ]
+    },
+    "31550540000172": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Interfederativo de Saúde da Região de Vitoria da Conquista/Itapetinga",
+          "CISVITA",
+          "BA"
+        ]
+      ]
+    },
+    "31856345000175": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Segurança Pública e Defesa Social de Pernambuco",
+          "CONSEG/PE",
+          "PE"
+        ]
+      ]
+    },
+    "31974558000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Médio Espinhaço",
+          "CISAME",
+          "MG"
+        ]
+      ]
+    },
+    "32061936000119": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde e Assistencia Social",
+          "CISAS",
+          "SC"
+        ]
+      ]
+    },
+    "32077528000155": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Interfederativo de Saúde de Senhor do Bonfim",
+          "CISSB",
+          "BA"
+        ]
+      ]
+    },
+    "32090677000154": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Interfederativo de Saúde da Região de Juazeiro",
+          "CPISRJ",
+          "BA"
+        ]
+      ]
+    },
+    "32104619000132": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Interfederativo de Saúde Piemonte da Chapada Norte",
+          "CONSAN",
+          "BA"
+        ]
+      ]
+    },
+    "32113845000180": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Infraestrutura Rodoviaria da Amesc - Cinfra",
+          "-",
+          "SC"
+        ]
+      ]
+    },
+    "32137466000120": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal para Cuidados de Criança e Adolescentes Em Risco Familiar e Social",
+          "-",
+          "MG"
+        ]
+      ]
+    },
+    "32192760000134": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Manejo dos Resíduos Sólidos da Região Sertao Centro Sul",
+          "CONSCENSUL",
+          "CE"
+        ]
+      ],
+      "pncp": "CONSORCIO PUBLICO DE MANEJO DOS RESIDUOS SOLIDOS DA REGIAO SERTAO CENTRO SUL"
+    },
+    "32233059000116": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Desenvolvimento do Norte e Noroeste Fluminense",
+          "CIDENNF",
+          "RJ"
+        ]
+      ]
+    },
+    "32237122000192": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Interfederativo de Saúde da Região de Itabuna E Ilhéus",
+          "CISCAU",
+          "BA"
+        ]
+      ]
+    },
+    "32308233000142": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal da Baixa Mogiana",
+          "CIMOG",
+          "MG"
+        ]
+      ],
+      "pncp": "CIMOG - CONSORCIO INTERMUNICIPAL DA BAIXA MOGIANA"
+    },
+    "32456383000101": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Manejo dos Resíduos Sólidos da Região do Litoral Norte",
+          "CPMRS-RLN",
+          "CE"
+        ]
+      ]
+    },
+    "32466876000114": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Agência Reguladora Intermunicipal de Saneamento",
+          "AGESAN-RS",
+          "RS"
+        ]
+      ],
+      "pncp": "AGESAN-RS AGENCIA REGULADORA INTERMUNICIPAL DE SANEAMENTO"
+    },
+    "32479496000114": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Circuito Litoral Norte de São Paulo",
+          "CIRCUITO LITORAL NORTE DE SÃO PAULO",
+          "SP"
+        ]
+      ]
+    },
+    "32504571000150": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Mobilidade Urbana",
+          "CIMU",
+          "SC"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE MOBILIDADE URBANA - CIMU"
+    },
+    "32980376000104": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário da Região da Amfri - Cim-Amfri",
+          "CIM-AMFRI",
+          "SC"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL MULTIFINALITARIO DA REGIAO DA AMFRI - CIM-AMFRI"
+    },
+    "33177475000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Interfederativo de Saúde Região Barreiras e Ibotirama",
+          "CONSOB",
+          "BA"
+        ]
+      ]
+    },
+    "33225613000186": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Alto do Rio Grande",
+          "CIMARGE",
+          "MG"
+        ]
+      ]
+    },
+    "33632625000125": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Buritis",
+          "CONSÓRCIO INTERMUNICIPAL BURITIS",
+          "PI"
+        ]
+      ]
+    },
+    "34018484000118": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Politicas Publicas para o Desenvolvimento Regional Sustentável dos Municípios da Região Metropolitana de Fortaleza",
+          "-",
+          "CE"
+        ]
+      ]
+    },
+    "34057640000150": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento Sustentável do Piemonte do Paraguacu",
+          "-",
+          "BA"
+        ]
+      ]
+    },
+    "34119165000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Sustentável Vale do Rio Manuel Alves",
+          "CIDSMA",
+          "TO"
+        ]
+      ]
+    },
+    "34309190000145": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal para o Desenvilvimento Urbano",
+          "CIMDURB",
+          "PB"
+        ]
+      ]
+    },
+    "34363129000186": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário de Gestão Pública da Amesc",
+          "CIMGEPA",
+          "SC"
+        ]
+      ]
+    },
+    "34629547000172": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitario da Amrec",
+          "CIM-AMREC",
+          "SC"
+        ]
+      ]
+    },
+    "34909476000161": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal da Região de Saúde de Itapeva",
+          "CIRSIT",
+          "SP"
+        ]
+      ]
+    },
+    "34967671000148": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Manejo dos Resíduos Sólidos da Região Cariri Oriental",
+          "CORES - CARIRI ORIENTAL",
+          "CE"
+        ]
+      ],
+      "pncp": "CONSORCIO PUBLICO DE MANEJO DOS RESIDUOS SOLIDOS DA REGIAO CARIRI ORIENTAL"
+    },
+    "35246981000136": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Manejo dos Resíduos Sólidos da Região do Sertão Central",
+          "CONSERCE",
+          "CE"
+        ]
+      ]
+    },
+    "35248431000156": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento e Fomento das Bacias do Rio Jequitinhonha, Rio Pardo, Rio Mucuri e Adjacencias/Cid-Rios",
+          "CID-RIOS",
+          "MG"
+        ]
+      ]
+    },
+    "35264181000148": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Manejo de Resíduos Sólidos da Região Cariri Oeste",
+          "Conceste",
+          "CE"
+        ]
+      ]
+    },
+    "35366853000126": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Interfederativo de Saúde da Região de Itaberaba e Seabra",
+          "CSIS",
+          "BA"
+        ]
+      ]
+    },
+    "35382109000115": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Seguranca Pública da Baixada Fluminense",
+          "CISPBAF",
+          "RJ"
+        ]
+      ]
+    },
+    "35413198000110": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal para Gestão Integrada de Resíduos Sólidos - Concisss",
+          "CONCISSS",
+          "PA"
+        ]
+      ]
+    },
+    "35468416000113": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Agência Regional de Regulacao dos Servicos Públicos de Saneamento do Complexo Nascentes do Pantanal - Agerr/Pantanal",
+          "AGERR/PANTANAL",
+          "MT"
+        ]
+      ]
+    },
+    "35548093000178": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento do Estado do Maranhão",
+          "CIDEM",
+          "MA"
+        ]
+      ]
+    },
+    "35590891000168": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Regional de Resíduos do Alto Jaguaribe",
+          "CORRAJ",
+          "CE"
+        ]
+      ]
+    },
+    "35617360000111": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Associação Pública dos Municípios da Microrregião do Médio Rio Grande - Consórcio AMEG",
+          "CONSÓRCIO AMEG",
+          "MG"
+        ]
+      ]
+    },
+    "35722683000175": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Serviço Socioassistencial de Alta Complexidade - Modalidade Abrigo Institucional",
+          "-",
+          "SC"
+        ]
+      ]
+    },
+    "35725178000184": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Manejo dos Resíduos Sólidos do Vale do Jaguaribe - Unidade II",
+          "CONVALE",
+          "CE"
+        ]
+      ]
+    },
+    "35746665000123": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Serviço Socio Assistencial de Alta Complexidade",
+          "MODALIDADE ACOLHIMENTO INSTITUCIONAL",
+          "PB"
+        ]
+      ]
+    },
+    "35749648000140": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Interfederativo de Saúde Costa do Descobrimento",
+          "CISCD",
+          "BA"
+        ]
+      ]
+    },
+    "36027665000136": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário dos Municípios da Microrregião do Médio Rio Pomba",
+          "CIMERP",
+          "MG"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL MULTIFINALITARIO DOS MUNICIPIOS DA MICRORREGIAO DO MEDIO RIO POMBA"
+    },
+    "36310843000131": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Manejo dos Resíduos Sólidos do Sertão de Inhamuns",
+          "CPMRS-SI",
+          "CE"
+        ]
+      ]
+    },
+    "36330988000102": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intergestores de Saúde da 5A Região de Saúde do Parana",
+          "CIS5RS",
+          "PR"
+        ]
+      ]
+    },
+    "36580300000134": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Centro do Estado de Sao Paulo - Cicesp",
+          "CICESP",
+          "SP"
+        ]
+      ]
+    },
+    "36689780000176": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Regional Sustentável de Politicas Publicas dos Sertoes de CaninDe",
+          "CONSORCIO INTERMUNICIPAL DOS SERTOES DE CANINDE",
+          "CE"
+        ]
+      ]
+    },
+    "36833348000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde Vale do Rio Cuiaba - Cisvarc",
+          "CISVARC",
+          "MT"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE VALE DO RIO CUIABA - CISVARC"
+    },
+    "37568608000127": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Manejo dos Resíduos Sólidos do Vale do Curu",
+          "CORES-VALE",
+          "CE"
+        ]
+      ]
+    },
+    "37578335000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Sanidade Agropecuária Sertão e Mar",
+          "SIM SERTÃO E MAR",
+          "RN"
+        ]
+      ]
+    },
+    "37584276000174": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Educação e Ensino do Paraná",
+          "CIEDEPAR",
+          "PR"
+        ]
+      ],
+      "pncp": "CIEDEPAR - CONSORCIO INTERMUNICIPAL DE EDUCACAO E ENSINO DO PARANA"
+    },
+    "38247590000124": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Interfederativo de Saúde da Região de Serrinha",
+          "CONPIS",
+          "BA"
+        ]
+      ]
+    },
+    "39323733000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Agência Reguladora Intermunicipal de Saneamento do Estado de Mato Grosso",
+          "ARIS MT",
+          "MT"
+        ]
+      ]
+    },
+    "39339802000166": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Ambiental Chapadao dos Parecis",
+          "COAMPA",
+          "MT"
+        ]
+      ]
+    },
+    "39610651000139": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal Geoparque Seridó",
+          "CPIGS",
+          "RN"
+        ]
+      ]
+    },
+    "39645506000193": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Agência Reguladora Saneamento do Norte de Minas",
+          "ARSAN",
+          "MG"
+        ]
+      ]
+    },
+    "39683725000167": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Serviço Socioassistencial do Alto Acre",
+          "CISAC",
+          "AC"
+        ]
+      ]
+    },
+    "39790491000157": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Agência Reguladora Intermunicipal de Saneamento",
+          "ARIS CEARÁ",
+          "CE"
+        ]
+      ],
+      "pncp": "AGENCIA REGULADORA INTERMUNICIPAL DE SANEAMENTO - ARIS CE"
+    },
+    "40465813000171": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Turismo Intermunicipal da Região Turística Maravilhas do Rio Grande",
+          "-",
+          "SP"
+        ]
+      ]
+    },
+    "41163506000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Politicas Públicas para o Desenvolvimento Regional Sustentável dos Municípios de Ubajara e Tiangua",
+          "CIPPDERSU",
+          "CE"
+        ]
+      ]
+    },
+    "41260989000150": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Pela Vida dos Municípios do Estado de Goias",
+          "-",
+          "GO"
+        ]
+      ]
+    },
+    "41542250000130": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Mampituba - Cima",
+          "CIMA",
+          "SC"
+        ]
+      ]
+    },
+    "41774599000106": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Nacional de Vacinas das Cidades Brasileiras",
+          "CONECTAR",
+          "DF"
+        ]
+      ]
+    },
+    "42421467000155": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Infraestrutura e Desenvolvimento do Vale do Arinos - Cindvale",
+          "CINDVALE",
+          "MT"
+        ]
+      ]
+    },
+    "42499226000129": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Publico Interfederativo de Saúde da Região da Grande Florianópolis",
+          "CIS-GRANFPOLIS",
+          "SC"
+        ]
+      ]
+    },
+    "42782354000185": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Gestão de Resíduos Sólidos do Vale do Sao Mateus",
+          "CONIGRES - VALE",
+          "MG"
+        ]
+      ]
+    },
+    "42786868000109": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento dos Municípios do Norte do Rio Grande do Sul - Comunors",
+          "COMUNORS",
+          "RS"
+        ]
+      ]
+    },
+    "42973647000140": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento da Infraestrutura Rodoviaria Entre Os Rios",
+          "CIDIRIOS",
+          "SC"
+        ]
+      ]
+    },
+    "43109606000172": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário da Região da Amai - Cim Amai",
+          "CIM-AMAI",
+          "SC"
+        ]
+      ]
+    },
+    "43171298000105": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário da Grande Florianopolis Cim Granfpolis",
+          "CIM GRANFPÓLIS",
+          "SC"
+        ]
+      ]
+    },
+    "43298895000103": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermuncipal de Governanca Cooperativa para o Desenvolvimento de Politicas Publicas Sustentaveis Nos Municípios do Semiarido Cearense",
+          "CONSIG",
+          "CE"
+        ]
+      ]
+    },
+    "43863467000178": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário dos Municípios do Extremo Sul de Minas - Cimesmi",
+          "CIMESMI",
+          "MG"
+        ]
+      ]
+    },
+    "44287298000138": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Municípios para o Desenvolvimento Integrado",
+          "COMDIM",
+          "MG"
+        ]
+      ]
+    },
+    "44298690000182": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Vale do Araguaia - Consórcio Vale de Saúde do Vale do Araguaia",
+          "-",
+          "TO"
+        ]
+      ]
+    },
+    "44493429000133": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Novo Vale Historico",
+          "-",
+          "SP"
+        ]
+      ]
+    },
+    "44678797000156": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Manejo dos Resíduos Sólidos da Serra da Ibiapaba",
+          "-",
+          "CE"
+        ]
+      ]
+    },
+    "44781803000104": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Agência Reguladora Intermunicipal dos Servicos de Saneamento da Zona da Mata e Adjacencias",
+          "ARIS-ZM",
+          "MG"
+        ]
+      ]
+    },
+    "44783161000174": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Manejo de Resíduos Sólidos do Litoral Oeste - Corsolo",
+          "CORSOLO",
+          "CE"
+        ]
+      ]
+    },
+    "44894047000111": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Manejo dos Resíduos Sólidos da Região Sertao Central 2",
+          "CONSERCE 2",
+          "CE"
+        ]
+      ]
+    },
+    "44988147000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Rio Grande e Paraná",
+          "CONGRAPAR",
+          "SP"
+        ]
+      ]
+    },
+    "45080766000161": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Municípios da Região Central",
+          "CONCEM",
+          "SP"
+        ]
+      ]
+    },
+    "45082421000147": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Agência Ambiental do Vale do Paraíba",
+          "-",
+          "SP"
+        ]
+      ]
+    },
+    "45129177000120": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário dos Municípios da Amnap",
+          "CIM-AMNAP",
+          "SP"
+        ]
+      ]
+    },
+    "45206105000130": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Agência Reguladora Intermunicipal de Saneamento Básico do Espírito Santo",
+          "ARIES",
+          "ES"
+        ]
+      ]
+    },
+    "45291787000126": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitário da Região da Amunesc",
+          "CIM-AMUNESC",
+          "SC"
+        ]
+      ]
+    },
+    "45421031000154": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público para Defesa e Revitalização do Rio Doce",
+          "-",
+          "MG"
+        ]
+      ]
+    },
+    "45562684000153": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saneamento Básico",
+          "-",
+          "SC"
+        ]
+      ]
+    },
+    "45599864000100": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público Intermunicipal de Desenvolvimento da Chapada Diamantina Sul",
+          "-",
+          "BA"
+        ]
+      ]
+    },
+    "45758212000170": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Serviço de Inspeção do Centro Oeste Mineiro - CISICOM",
+          "CISICOM",
+          "MG"
+        ]
+      ]
+    },
+    "45767764000145": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público de Desenvolvimento Turísitico do Complexo de Cânions Josafaz(CCJ)",
+          "CCJ",
+          "RS"
+        ]
+      ]
+    },
+    "45847892000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitario Grandes Sertões",
+          "CIMGRAS",
+          "MG"
+        ]
+      ]
+    },
+    "46125774000140": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitario do Baixo Sapucai",
+          "CIMBASP",
+          "MG"
+        ]
+      ]
+    },
+    "46335839000181": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Multifinalitario da Amnoroeste",
+          "CIMAM",
+          "SC"
+        ]
+      ]
+    },
+    "46636258000180": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Turismo e Cultura do Vale do Cafe - Citcvc",
+          "CITCVC",
+          "RJ"
+        ]
+      ]
+    },
+    "46679887000197": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Agência Reguladora Intermunicipal de Saneamento de Minas Gerais - CISAB",
+          "-",
+          "MG"
+        ]
+      ]
+    },
+    "46792943000103": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal da Infraestrutura Rodoviária Alto Vale do Itajaí",
+          "CIRVALI",
+          "SC"
+        ]
+      ]
+    },
+    "46930102000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal da Baixada Maranhense",
+          "CIBAM",
+          "MA"
+        ]
+      ]
+    },
+    "47080084000184": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Vale do Araguaia ",
+          "Consórcio Vale do Araguaia",
+          "TO"
+        ]
+      ]
+    },
+    "47100634000180": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Para Desenvolvimento do Alto Suaçui Grande - CIDASG",
+          "CIDASG",
+          "MG"
+        ]
+      ]
+    },
+    "47203050000130": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Sul Fronteira",
+          "CONSÓRCIO SUL FRONTEIRA",
+          "MS"
+        ]
+      ]
+    },
+    "47615394000156": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Interfederativo de Desenvolvimento do Estado de Rondonia",
+          "CINDERONDONIA",
+          "RO"
+        ]
+      ]
+    },
+    "47982911000125": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal das Guardas Municipais da Região Metropolitana de Curitiba",
+          "COIN-GM",
+          "PR"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DAS GUARDAS MUNICIPAIS DA"
+    },
+    "51109593000160": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Informática",
+          "CIN",
+          "SP"
+        ]
+      ]
+    },
+    "51501484000193": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal do Vale do Paranapanema",
+          "CIVAP",
+          "SP"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DO VALE DO PARANAPANEMA"
+    },
+    "51803492000194": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Televisão",
+          "COINTEL",
+          "SP"
+        ]
+      ]
+    },
+    "51857010000189": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "CONSORCIO INTERMUNICIPAL DE COLETA, DESTINACAO E TRATAMENTO DE RESIDUOS SOLIDOS URBANOS DAS REGIONAIS DO ACRE",
+          "CINRESOAC",
+          "AC"
+        ]
+      ]
+    },
+    "52356268000164": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento da Região de Governo de Sjbvista",
+          "-",
+          "SP"
+        ]
+      ]
+    },
+    "52356268000245": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento da Região de Governo de São João da Boa Vista",
+          "CONDERG",
+          "SP"
+        ]
+      ]
+    },
+    "52792957000111": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento dos povos da Floresta - CIDS FLORESTA",
+          "CIDS FLORESTA",
+          "AM"
+        ]
+      ]
+    },
+    "54129572000102": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal para Aterro Sanitário",
+          "CIPAS",
+          "SP"
+        ]
+      ]
+    },
+    "54158522000145": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Municípios da Alta Mogiana",
+          "COMAM",
+          "SP"
+        ]
+      ]
+    },
+    "54330766000163": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Desenvolvimento da Região de Governo de Itapetininga",
+          "CONDERGI",
+          "SP"
+        ]
+      ]
+    },
+    "54689302000148": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Aterro Sanitário",
+          "CIAS",
+          "SP"
+        ]
+      ]
+    },
+    "54713813000158": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal dos Vales do Rio Tietê - Paraná",
+          "CITP",
+          "SP"
+        ]
+      ]
+    },
+    "54726468000197": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde - CICA",
+          "CICA",
+          "SP"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE-CISA"
+    },
+    "54786010000123": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Desenvolvimento Econômico, Social e Meio Ambiente",
+          "CIDEMA",
+          "GO"
+        ]
+      ]
+    },
+    "55750301000124": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Microrregião de Penápolis",
+          "CIMPE",
+          "SP"
+        ]
+      ]
+    },
+    "57740490000180": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Vale do Ribeira e Litoral Sul",
+          "CONSAÚDE",
+          "SP"
+        ]
+      ]
+    },
+    "58151580000106": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Grande Abc",
+          "CIGABC",
+          "SP"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL GRANDE ABC"
+    },
+    "59756528000138": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consorcio Intermunicipal Ribeirao Lajeado",
+          "CRL",
+          "SP"
+        ]
+      ]
+    },
+    "61075563000133": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "CONSORCIO INTERMUNICIPAL MULTIFINALITARIO DO SUL DO MARANHAO",
+          "CONSULMAR",
+          "MA"
+        ]
+      ]
+    },
+    "62024318000160": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Nacional de Cidades Inteligentes",
+          "CONCIT",
+          "DF"
+        ]
+      ]
+    },
+    "64486822000107": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Alto São Francisco",
+          "CISASF",
+          "MG"
+        ]
+      ]
+    },
+    "67362418000110": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio de Estudos, Recuperação e Desenvolvimento da Bacia dos Rios Sorocaba e Médio Tietê",
+          "CERISO",
+          "SP"
+        ]
+      ]
+    },
+    "71203715000190": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde - Cis Circuito das Águas - do Sistema Microrregional de Saúde de São Lourenço",
+          "CIS CIRCUITO DAS ÁGUAS",
+          "MG"
+        ]
+      ]
+    },
+    "73449977000164": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde Costa Oeste do Paraná",
+          "CISCOPAR",
+          "PR"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE COSTA OESTE DO PARANA"
+    },
+    "73966913000130": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde /AMUNPAR",
+          "CIS/AMUNPAR",
+          "PR"
+        ]
+      ]
+    },
+    "80928039000102": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Para Proteção Ambiental da Bacia do Rio Tibagi",
+          "COPATI",
+          "PR"
+        ]
+      ]
+    },
+    "86689023000170": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde Cisa Amerios 12º R.S.",
+          "CONSÓRCIO INTERMUNICIPAL DE SAÚDE CISA AMERIOS 12º R.S.",
+          "PR"
+        ]
+      ]
+    },
+    "86763828000117": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde do Vale Paranapanema",
+          "CISVAP",
+          "PR"
+        ]
+      ]
+    },
+    "93592368000177": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Microrregião de São Luiz Gonzaga",
+          "COIS",
+          "RS"
+        ]
+      ],
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE"
+    },
+    "94188208000120": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Público da Fronteira Noroeste",
+          "COFRON",
+          "RS"
+        ]
+      ]
+    },
+    "94446804000162": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio  Intermunicipal da Região Centro do Rio Grande do Sul  (Público)",
+          "CI-CENTRO",
+          "RS"
+        ]
+      ]
+    },
+    "95640322000101": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Saúde da Comunidade dos Municípios da Região de Campo Mourão",
+          "CISCOMCAM",
+          "PR"
+        ]
+      ],
+      "pncp": "CONSORCIO INT DE SAUDE DA COM DOS M DA REG DE C MOURAO"
+    },
+    "96493663000164": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal dos Municípios da Bacia do Juqueri",
+          "CIMBAJU",
+          "SP"
+        ]
+      ]
+    },
+    "97523240000102": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal de Assistência Social",
+          "CIAS",
+          "PR"
+        ]
+      ]
+    },
+    "97550393000149": {
+      "cnm": [
+        [
+          "2026-05-14",
+          "Consórcio Intermunicipal Aliança Para A Saúde",
+          "CIAS",
+          "MG"
+        ]
+      ]
+    }
+  }
+}

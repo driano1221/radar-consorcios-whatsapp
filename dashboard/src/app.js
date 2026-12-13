@@ -452,6 +452,13 @@ function renderDetailedRecord(item, target) {
       if(field.basis?.startsWith('https://')) technical.append(link('Documento da identidade',field.basis));
       else if(field.basis) technical.append(node('small','',field.basis));
     }
+    if(meta.parties){
+      const party=meta.parties;
+      technical.append(label('Partes no ato'),node('p','detail-copy',party.role ||
+        [party.city+' ('+party.cityRole+')',party.name+' ('+party.entityRole+')'].join(' · ')));
+      technical.append(node('p','detail-copy','CNPJ '+party.cnpj+' · '+party.acronym));
+      if(party.nameSource) technical.append(link('Documento da mudança de nome',party.nameSource));
+    }
     if(meta.partySource) technical.append(link('Ver partes no instrumento original',meta.partySource));
     for(const warning of meta.warnings) technical.append(node('p','detail-copy',warning));
   }

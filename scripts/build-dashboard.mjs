@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { classifyItem, isStaleLegislativeDocument } from '../src/lib/classifier.mjs';
+import {applyActParties} from '../src/lib/act-parties.mjs';
 import {refineMetadata} from '../src/lib/metadata-evidence.mjs';
 import { confirmedMetadata,identityIndex,recordedContractClause,applyDocumentCheck } from '../src/lib/confirmed-metadata.mjs';
 import documentChecks from '../config/confirmed-metadata-evidence.json' with {type:'json'};
@@ -257,7 +258,7 @@ export function dashboardSourceCatalog(config = {}) {
 }
 
 export function buildDashboardData({ archive, events, consortia, links, pendingIdentity,
-  acts = [], participations = [], decisions = {}, editorialReviews = [], pdfRecovery = [],
+  acts = [], participations = [], decisions = {}, editorialReviews = [], identityReviews = [], pdfRecovery = [],
   articleTexts = [], alternativeTexts = [], alternativeDecisions = [], originalDecisions = new Map(), sourceHealth = {}, runs = {}, deliveryQueue = [], baseTables = [], sourceConfig = {}, geographyReviews = {} }, generatedAt = new Date().toISOString()) {
   const queuedUrls = new Set(deliveryQueue.map(item=>canonicalUrl(item.url||'')));
   const currentEvents = events.filter((row) => !isStaleLegislativeDocument({
@@ -266,6 +267,7 @@ export function buildDashboardData({ archive, events, consortia, links, pendingI
   const eventById = new Map(currentEvents.map((row) => [row.id, row]));
   const eventIds = new Set(eventById.keys());
   const pendingIds = new Map(pendingIdentity.map((row) => [row.documento_id, row.motivo]));
+  const identityDecisions = new Map(identityReviews.map(r=>[r.documento_id,r.decisao]));
   const reviewById = new Map(editorialReviews.filter((review) => review.documento_id && review.motivo)
     .map((review) => [review.documento_id, review]));
   const autoById = new Map(alternativeDecisions.map(d => [d.documento_id, d]));
@@ -557,6 +559,7 @@ export function buildDashboardData({ archive, events, consortia, links, pendingI
     applyDocumentCheck(item,stored,checkedDocuments.get(item.id),identityHold);
     refineMetadata(item,stored,{identityHold});
     if(validClause) item.metadata.partySource=stored.url_artigo;
+    applyActParties(item,stored,{identityHold:identityHold || identityDecisions.get(item.id)==='pendente',redact:redactPublicValue});
   }
   const geographicTables = baseTables.map((table) => {
     if (table.id === 'arquivo') return { ...table, rows: table.rows.map(row => itemById.get(row.id)?.splitPublication
@@ -689,7 +692,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const sourceConfig = JSON.parse(await readFile(path.join(root, 'config', 'default.json'), 'utf8'));
   const geographyReviews = JSON.parse(await readFile(path.join(catalog, 'ufs-revisadas.json'), 'utf8'));
   const data = buildDashboardData({ archive, acts, events, consortia, links, pendingIdentity,
-    editorialReviews, participations, pdfRecovery, articleTexts, alternativeTexts, alternativeDecisions, decisions, sourceHealth: state.health || {}, runs: state.runs || {},
+    editorialReviews, identityReviews:await readNdjson('revisoes-identidades.ndjson'), participations, pdfRecovery, articleTexts, alternativeTexts, alternativeDecisions, decisions, sourceHealth: state.health || {}, runs: state.runs || {},
     sourceConfig, geographyReviews, originalDecisions: await loadOriginalTriage(catalog),
     deliveryQueue: Object.values(state.pending || {}).map(entry=>entry.item).filter(Boolean),
     baseTables: [
