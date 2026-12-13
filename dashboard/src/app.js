@@ -457,6 +457,7 @@ function renderDetailedRecord(item, target) {
       technical.append(label('Partes no ato'),node('p','detail-copy',party.role ||
         [party.city+' ('+party.cityRole+')',party.name+' ('+party.entityRole+')'].join(' · ')));
       technical.append(node('p','detail-copy','CNPJ '+party.cnpj+' · '+party.acronym));
+      if(party.municipalitySource) technical.append(link('Conferir o CNPJ do município',party.municipalitySource));
       if(party.nameSource) technical.append(link('Documento da mudança de nome',party.nameSource));
     }
     if(meta.partySource) technical.append(link('Ver partes no instrumento original',meta.partySource));

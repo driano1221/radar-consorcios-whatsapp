@@ -1,3 +1,4 @@
+import {resolveActScope} from './act-scope.mjs';
 import {createHash} from 'node:crypto';
 import places from '../../config/municipios-ibge.json' with {type:'json'};
 import history from '../../config/consortium-name-history.json' with {type:'json'};
@@ -87,6 +88,7 @@ function qualifiedCity(list,cityName,text) {
 function assign(item,entry) {
   const m=item.metadata, field=value=>({value,status:'documentado',basis:entry.source});
   m.names=[entry.name]; m.consortium=field(entry.name); m.municipality=field(entry.city); m.uf=field(entry.uf);
+  if (entry.regional) m.municipality={value:'',status:'não aplicável',basis:entry.role+' · '+entry.source};
   m.partySource=entry.source; m.parties=entry; m.accepted=true;
 }
 export function applyActParties(item,stored,{identityHold=false,redact=value=>value}={}) {
@@ -105,6 +107,8 @@ export function applyActParties(item,stored,{identityHold=false,redact=value=>va
         (verified.page && (Number(facts.pagina_pdf)!==verified.page || (stored?.pdf_sha256 && stored.pdf_sha256!==verified.pdfHash)))) return;
     assign(item,verified); return;
   }
+  const scope=resolveActScope(item,validText ? stored : null,(city,uf)=>cities.get(norm(city))?.find(place=>place.uf===uf),redact);
+  if (scope) { assign(item,scope); return; }
   const passages=[item.evidence || ''];
   // Accept only one official publication; whole editions cannot supply a second party.
   const url=item.url || '';
