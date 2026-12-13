@@ -524,7 +524,13 @@
           "SC"
         ]
       ],
-      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DO OESTE DE SC"
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DO OESTE DE SC",
+      "documentedName": {
+        "changeYear": 2023,
+        "name": "Consórcio Interfederativo de Saúde do Oeste de Santa Catarina",
+        "alias": "CIS-AMOSC",
+        "source": "https://s3cache.dom.sc.gov.br/atos/2024/03/1709671368_balano_2023__notas_explicativas_extrato.pdf#page=4"
+      }
     },
     "01356308000137": {
       "cnm": [
@@ -3382,7 +3388,13 @@
           "RN"
         ]
       ],
-      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DOS MUNICIPIOS DA MICRO REGIAO DO SERIDO ORIENTAL - CIS/AMSO"
+      "pncp": "CONSORCIO INTERMUNICIPAL DE SAUDE DOS MUNICIPIOS DA MICRO REGIAO DO SERIDO ORIENTAL - CIS/AMSO",
+      "documentedName": {
+        "changeYear": 2021,
+        "name": "Consórcio Intermunicipal de Saúde do Seridó",
+        "alias": "CIS/SERIDÓ",
+        "source": "https://ipueira.rn.gov.br/uploads/pagina/arquivos/DISPENSA-No19-2023-Contratacao-do-consorcio-intermunicipal-do-serido-para-atender-a-secretaria-de-saude.pdf#page=15"
+      }
     },
     "12438954000160": {
       "cnm": [

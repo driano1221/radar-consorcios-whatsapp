@@ -1,4 +1,4 @@
-import {resolveActScope} from './act-scope.mjs';
+import {resolveActScope,reviewedPdf} from './act-scope.mjs';
 import {createHash} from 'node:crypto';
 import places from '../../config/municipios-ibge.json' with {type:'json'};
 import history from '../../config/consortium-name-history.json' with {type:'json'};
@@ -93,7 +93,7 @@ function assign(item,entry) {
 }
 export function applyActParties(item,stored,{identityHold=false,redact=value=>value}={}) {
   const m=item.metadata;
-  if (!m || m.accepted || identityHold || m.warnings.length || item.baseDecision!=='confirmado' || item.documentParentId ||
+  if (!m || m.accepted || identityHold || m.warnings.length || item.baseDecision!=='confirmado' ||
       item.splitPublication || item.editorialReview?.facts?.identidade_nao_aplicavel) return;
   const facts=item.editorialReview?.facts || {};
   if (facts.consorcios?.length>1 || facts.municipios?.length>1 || (item.links||[]).some(l=>/conflito|divergente/i.test(l.status))) return;
@@ -101,13 +101,19 @@ export function applyActParties(item,stored,{identityHold=false,redact=value=>va
   const validText=stored?.texto && sha(stored.texto)===stored.texto_sha256;
   if (stored?.texto && !validText) return;
   if (verified) {
+    if (item.documentParentId) return;
     const fingerprint=sha(JSON.stringify(redact([item.url,item.evidence,item.editorialReview,item.originalTitle,item.categoryFamily])));
     if (verified.proofHash!==fingerprint || verified.url!==item.url ||
         (verified.textHash && (!validText || verified.textHash!==stored.texto_sha256 || verified.textUrl!==stored.url_artigo)) ||
         (verified.page && (Number(facts.pagina_pdf)!==verified.page || (stored?.pdf_sha256 && stored.pdf_sha256!==verified.pdfHash)))) return;
     assign(item,verified); return;
   }
-  const scope=resolveActScope(item,validText ? stored : null,(city,uf)=>cities.get(norm(city))?.find(place=>place.uf===uf),redact);
+  const resolveCity=(city,uf)=>cities.get(norm(city))?.find(place=>place.uf===uf);
+  // A split act can use its own reviewed process and page, never the whole parent's text.
+  const pdf=reviewedPdf(item,resolveCity);
+  if (pdf) { assign(item,pdf); return; }
+  if (item.documentParentId) return;
+  const scope=resolveActScope(item,validText ? stored : null,resolveCity,redact);
   if (scope) { assign(item,scope); return; }
   const passages=[item.evidence || ''];
   // Accept only one official publication; whole editions cannot supply a second party.
@@ -117,7 +123,11 @@ export function applyActParties(item,stored,{identityHold=false,redact=value=>va
     passages.push(stored.texto.split(/\[p[áa]gina 2\]/i)[0].slice(0,5500));
   const hits=new Map();
   for (const passage of passages) {
-    const text=norm(passage);
+    let text=norm(passage);
+    // A repeated label is harmless only when the signature confirms the same city and UF.
+    const repeated=text.match(/; e municipio municipio de ([a-z' -]+\/rn), cnpj nº [\d./-]{18},/);
+    if (repeated && text.includes('signatarios:') && text.endsWith('prefeito(a) municipal de '+repeated[1]+'.'))
+      text=text.replace('; e municipio municipio de ','; e municipio de ');
     if (/\b(?:minuta|modelo de contrato|partes hipoteticas|nao celebram|instrumento anterior|contrato anterior|convenio anterior)\b/.test(text)) return;
     for (const {regex,cityRole,entityRole,reverse} of [...pairs,...reversePairs]) {
       for (const match of text.matchAll(regex)) {

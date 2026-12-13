@@ -456,7 +456,8 @@ function renderDetailedRecord(item, target) {
       const party=meta.parties;
       technical.append(label('Partes no ato'),node('p','detail-copy',party.role ||
         [party.city+' ('+party.cityRole+')',party.name+' ('+party.entityRole+')'].join(' · ')));
-      technical.append(node('p','detail-copy','CNPJ '+party.cnpj+' · '+party.acronym));
+      if(party.cnpj) technical.append(node('p','detail-copy','CNPJ '+party.cnpj+' · '+party.acronym));
+      if(party.reference) technical.append(link('Conferir identificação na fonte complementar',party.reference));
       for(const [key,title] of [['beneficiario','Município beneficiário'],['executor','Município executor'],['sede','Sede do consórcio']]){
         if(party.territory?.[key]) technical.append(node('p','detail-copy',title+' · '+party.territory[key]));
       }
