@@ -22,10 +22,12 @@ function exactOrg(item,name) {
   if (!org.pncp || key(org.pncp)!==key(name)) return;
   return compatible(item,tax,[name]);
 }
-function compatible(item,cnpj,extra=[]) {
+function compatible(item,cnpj,extra=[],taxInAct=false) {
   const org=registry[cnpj], [,label,abbr,uf]=org.cnm.at(-1);
   const m=item.metadata, facts=item.editorialReview?.facts || {};
-  if (org.change || !org.pncp || ![label, label+' '+abbr].some(name=>key(name)===key(org.pncp))) return;
+  // Historical spelling "micro-região" is accepted only with the CNPJ in the act.
+  const legalKey=name=>taxInAct ? key(name).replaceAll('microrregiao','microregiao') : key(name);
+  if (org.change || !org.pncp || ![label, label+' '+abbr].some(name=>legalKey(name)===legalKey(org.pncp))) return;
   const allowed=new Set([label,abbr,org.pncp,...extra].filter(Boolean).map(key));
   if (m.uf.value!==uf || (facts.uf && facts.uf!==uf) ||
       (facts.cnpj_consorcio && key(facts.cnpj_consorcio)!==cnpj) ||
@@ -44,6 +46,41 @@ function municipal(item,org,city,role,resolveCity) {
       .some(v=>key(v.split('/')[0])!==key(place.city))) return;
   return {...org,...place,role,source:item.url};
 }
+// A municipal role must be attached to the actor and object in the same act.
+function procurementPlaces(item,text,proof,resolveCity) {
+  const header=/\bo (consorcio [a-z ]+) - ([a-z-]+), situado [^;]{4,160}?, ([a-z' -]+?)-([a-z]{2}), cep: [\d-]+, inscrito no cnpj sob o n[º°] ([\d./-]{18}), denominado contratante, torna publico o ato de assinatura do contrato supracitado cujo objeto e a aquisicao de /g;
+  const matches=[...text.matchAll(header)];
+  if (matches.length!==1) return;
+  const match=matches[0], [,name,alias,seatName,seatUf,tax]=match;
+  const excerptStart=text.indexOf(proof);
+  if (excerptStart<0 || excerptStart>match.index || excerptStart+proof.length<match.index+2+name.length) return;
+  // Only the affirmative object clause can designate a beneficiary.
+  const object=text.slice(match.index+match[0].length).match(/^([^.;:]{3,280}), no valor global\b/)?.[1];
+  const destination=object?.match(/^[^;]{1,170} para (?:a sala de vacinacao|a unidade de saude|a rede municipal de saude) do municipio de ([a-z' -]+?)[/-]([a-z]{2})$/);
+  if (!destination || (object.match(/\bmunicipio\b/g) || []).length!==1 || /\b(?:exceto|salvo|nao|possivel|eventual|ou|mas)\b/.test(object)) return;
+  const cnpj=tax.replace(/\D/g,''), record=registry[cnpj];
+  if (!record) return;
+  const [,cnm,acronym]=record.cnm.at(-1);
+  if (key(cnm)!==key(name) || key(alias)!==key(acronym)) return;
+  const org=compatible(item,cnpj,[name],true);
+  if (!org || seatUf!==org.uf.toLowerCase() || destination[2]!==seatUf) return;
+  const seat=resolveCity(seatName,org.uf);
+  const hit=municipal(item,org,destination[1],'O consórcio contratou a aquisição para a unidade municipal de saúde indicada no objeto.',resolveCity);
+  if (seat && hit) return {...hit,territory:{beneficiario:hit.city,sede:seat.city}};
+}
+
+function commissionExecutor(item,text,proof,resolveCity) {
+  const header=text.match(/^prefeitura de ([a-z' -]+?) portaria ([a-z]+\/\d+),/);
+  if (!header || norm(item.title).match(/\bportaria ([a-z]+\/\d+)\b/)?.[1]!==header[2] ||
+      !text.includes('o prefeito municipal de '+header[1]+', no uso de suas atribuicoes')) return;
+  const decision=proof.match(/^art\. 1[º°] designar (?:as servidoras|os servidores) [^.;]{5,200} para avaliarem se ha ou nao divida pendente junto ao (consorcio [a-z ]+) - ([a-z]+)\b/);
+  if (!decision || !text.includes(proof)) return;
+  const org=exactOrg(item,decision[1]);
+  if (!org || key(org.acronym)!==key(decision[2])) return;
+  const hit=municipal(item,org,header[1],'A prefeitura designou servidores para apurar uma possível dívida junto ao consórcio.',resolveCity);
+  if (hit) return {...hit,territory:{executor:hit.city}};
+}
+
 export function resolveActScope(item,stored,resolveCity,redact) {
   if (!stored || stored.url_artigo!==item.url) return;
   // Stored articles may already omit personal identifiers present in a reviewed excerpt.
@@ -57,6 +94,14 @@ export function resolveActScope(item,stored,resolveCity,redact) {
     proof.includes('lanca programa abc + cultura') && norm(item.title).includes('programa abc + cultura');
   if (!proof || (!text.includes(proof) && !reviewedProgram && !reviewedCulture) || /\b(?:minuta|modelo de contrato|nao realizou|nao lancou|nao promoveu|nao firmou)\b/.test(proof)) return;
   const title=norm(item.title);
+  if (/^https:\/\/www\.diariomunicipal\.com\.br\/amm-mg\/materia\//.test(item.url) && !stored.pdf_sha256) {
+    const hit=commissionExecutor(item,text,proof,resolveCity);
+    if (hit) return hit;
+  }
+  if (!stored.pdf_sha256 && /^https:\/\/(?:www\.diariomunicipal\.com\.br\/[a-z-]+\/materia\/|amm\.diariomunicipal\.org\/publicacao\/)/.test(item.url)) {
+    const hit=procurementPlaces(item,text,proof,resolveCity);
+    if (hit) return hit;
+  }
   const normNo=/instrucao normativa n[º°o.]?\s*0*(\d+)\b/;
   const number=title.match(normNo)?.[1];
   const scopedNorm=Boolean(number && text.indexOf(proof)>=0 && text.indexOf(proof)<500 &&
@@ -130,6 +175,16 @@ export function resolveActScope(item,stored,resolveCity,redact) {
   if (officialABC) {
     if (/\b(?:se|caso) o consorcio|\b(?:hipotese|simulacao|desmentiu|negou que)\b/.test(proof)) return;
     const org=compatible(item,'58151580000106',['Consórcio ABC']);
+    // The reception address is not a town receiving scholarships.
+    const seat=text.match(/na sede da entidade regional, em ([a-z' -]+?) pessoas interessadas nas bolsas de graduacao/);
+    if (seat && (proof.includes('parceria') || proof.includes('bolsas de graduacao')) &&
+        text.includes('parceria entre o '+abc+' e a universidade metodista') &&
+        /(?:^|[.!?]\s*)firmada em [a-z]+, a parceria preve\b/.test(text) &&
+        text.includes('para estudantes de baixa renda') && text.includes(', centro, '+seat[1]+')')) {
+      const place=org && resolveCity(seat[1],org.uf);
+      const hit=regional(item,org,'O consórcio e a universidade firmaram a parceria para estudantes. A sede é o local indicado para entrega de documentos.');
+      if (place && hit) return {...hit,territory:{sede:place.city}};
+    }
     if ((reviewedCulture || proof.includes(abc+' lancou')) && /consorcio intermunicipal grande abc lancou,[^.;]{8,160}o programa abc \+ cultura,[^.;]{1,100}politicas culturais regionais/.test(text))
       return regional(item,org,'O consórcio lançou o programa cultural de abrangência regional em assembleia de prefeitos.');
     if (reviewedProgram && /guardas civis municipais \(gcms\) da regiao, o consorcio intermunicipal grande abc deu inicio a segunda fase do programa abc \+ seguro/.test(text))
@@ -147,6 +202,9 @@ export function resolveActScope(item,stored,resolveCity,redact) {
     if (proof.includes(abc+' avancou') && /na discussao de uma estrategia regional para ampliar a oferta/.test(proof) && norm(item.title).includes('assembleia de prefeitos'))
       return regional(item,org,'O consórcio discutiu a estratégia regional em assembleia de prefeitos.');
     const works=proof.match(/\bprefeitura de ([a-z' -]+?) inicia .{0,60}as obras .{10,220}projeto de engenharia elaborado pelo consorcio intermunicipal grande abc\b/);
-    if (works) return municipal(item,org,works[1],'A prefeitura executa as obras do projeto de engenharia elaborado pelo consórcio.',resolveCity);
+    if (works) {
+      const hit=municipal(item,org,works[1],'A prefeitura executa as obras do projeto de engenharia elaborado pelo consórcio.',resolveCity);
+      if (hit) return {...hit,territory:{executor:hit.city}};
+    }
   }
 }

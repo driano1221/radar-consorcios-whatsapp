@@ -15,7 +15,8 @@ export function newsRecord(item) {
       item.alertDecision==='elegivel'?'Elegível':'Sem envio registrado';
   const meta=item.metadata;
   const parties=meta?.parties;
-  return {cnpj:parties?.cnpj || '',partyEvidence:parties?.role ||
+  const territory=parties?.territory;
+  return {beneficiary:territory?.beneficiario || '',executor:territory?.executor || '',seat:territory?.sede || '',cnpj:parties?.cnpj || '',partyEvidence:parties?.role ||
       (parties ? [parties.city+' ('+parties.cityRole+')',parties.name+' ('+parties.entityRole+')'].join(' · ') : ''),
     nameSource:parties?.nameSource || '',metadataStatus:meta?(meta.accepted?'Validado':'A conferir'):'',
     metadataNotes:meta?.warnings.join(' | ') || '', identitySource:meta?.consortium.basis || '',
@@ -30,7 +31,7 @@ export function newsRecord(item) {
 export function newsCsv(items) {
   const fields={publication:'data_publicacao',discovered:'primeira_coleta',eventDate:'data_fato',title:'noticia',
     consortium:'consorcio',municipality:'municipio',uf:'uf',category:'classificacao',stage:'etapa',decision:'decisao',
-    whatsapp:'whatsapp',sentAt:'enviado_em',source:'fonte',url:'link',reason:'motivo',id:'id',editorialDecision:'decisao_editorial',metadataStatus:'validacao_cadastral',consortiumStatus:'validacao_consorcio',municipalityStatus:'validacao_municipio',ufStatus:'validacao_uf',identitySource:'base_identidade',metadataNotes:'divergencias_cadastrais',cnpj:'cnpj_consorcio',partyEvidence:'partes_no_ato',nameSource:'fonte_mudanca_nome'};
+    whatsapp:'whatsapp',sentAt:'enviado_em',source:'fonte',url:'link',reason:'motivo',id:'id',editorialDecision:'decisao_editorial',metadataStatus:'validacao_cadastral',consortiumStatus:'validacao_consorcio',municipalityStatus:'validacao_municipio',ufStatus:'validacao_uf',identitySource:'base_identidade',metadataNotes:'divergencias_cadastrais',cnpj:'cnpj_consorcio',partyEvidence:'partes_no_ato',nameSource:'fonte_mudanca_nome',beneficiary:'municipio_beneficiario',executor:'municipio_executor',seat:'sede_consorcio'};
   const cell=value=>'"'+String(value??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"';
   return '\uFEFF'+[Object.values(fields),...items.map(item=>{const record=newsRecord(item);return Object.keys(fields).map(key=>record[key]);})]
     .map(row=>row.map(cell).join(',')).join('\r\n')+'\r\n';

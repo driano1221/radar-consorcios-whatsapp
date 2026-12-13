@@ -25,6 +25,7 @@ test('reunião regional tem consórcio identificado e município não aplicável
 });
 test('município executor exige a cláusula que atribui a obra à prefeitura e o projeto ao consórcio',()=>{
   const sentence='A Prefeitura de Santo André inicia nesta segunda-feira as obras de um novo corredor de ônibus a partir de projeto de engenharia elaborado pelo '+agency;
+  assert.deepEqual(outcome(sentence).parties.territory,{executor:'Santo André'});
   assert.equal(outcome(sentence).municipality.value,'Santo André');
   assert.equal(outcome(sentence.replace('Prefeitura de','sede em')).accepted,false);
 });
@@ -60,4 +61,38 @@ test('homônimo de Catanduvas requer os CNPJs das duas partes na mesma cláusula
     terms.replace('denominado consorciado','endereço de correspondência'),terms+' '+terms]) {
     assert.equal(outcome(other,options).accepted,false);
   }
+});
+
+test('a aquisição identifica o município beneficiário e a sede pela cláusula do contratante',()=>{
+  const intro='Contrato nº 43/2026 O Consórcio Intermunicipal de Saúde da Microrregião de Viçosa';
+  const body=intro+' – CIS-MIV, situado à Rua Exemplo, Centro, Viçosa-MG, CEP: 36570-135, inscrito no CNPJ sob o nº 02.326.365/0001-36, denominado CONTRATANTE, torna público o ato de assinatura do contrato supracitado cujo objeto é a aquisição de câmara portátil para a Sala de Vacinação do Município de Cajuri-MG, no valor global de R$ 100.';
+  const options={text:body,uf:'MG',url:'https://www.diariomunicipal.com.br/amm-mg/materia/TESTE'};
+  const meta=outcome(intro,options);
+  assert.deepEqual(meta.parties.territory,{beneficiario:'Cajuri',sede:'Viçosa'});
+  assert.equal(meta.municipality.value,'Cajuri');
+  for (const change of [
+    body.replace('Cajuri-MG','Cajuri-SP'),body.replace('365/0001','366/0001'),
+    body.replace('denominado CONTRATANTE','denominado CONTRATADO'),
+    body.replace('para a Sala','exceto para a Sala'),body.replace('câmara portátil','câmara para o Município de Ervália e equipamento'),
+    body+' '+body]) assert.equal(outcome(intro,{...options,text:change}).accepted,false);
+  assert.equal(outcome(intro,{...options,review:{facts:{municipio:'Viçosa'}}}).accepted,false);
+});
+test('portaria atribui a execução da apuração à prefeitura que designou os servidores',()=>{
+  const title='Portaria PMOB/392';
+  const clause='Art. 1º Designar os servidores municipais da comissão para avaliarem se há ou não dívida pendente junto ao Consórcio Público para Desenvolvimento do Alto Paraopeba – CODAP';
+  const head='Prefeitura de Ouro Branco Portaria PMOB/392, de outubro. O Prefeito Municipal de Ouro Branco, no uso de suas atribuições. ';
+  const options={title,uf:'MG',url:'https://www.diariomunicipal.com.br/amm-mg/materia/TESTE',text:head+clause};
+  const meta=outcome(clause,options);
+  assert.deepEqual(meta.parties.territory,{executor:'Ouro Branco'});
+  assert.equal(outcome(clause,{...options,title:'Portaria PMOB/393'}).accepted,false);
+  assert.equal(outcome(clause,{...options,text:head.replace('Prefeitura de Ouro Branco','Prefeitura de Viçosa')+clause}).accepted,false);
+});
+test('a sede que recebe documentos não assume a execução nem os benefícios das bolsas',()=>{
+  const evidence='Firmada em maio, a parceria prevê bolsas de graduação para estudantes de baixa renda.';
+  const text='Entrega presencial na sede da entidade regional, em Santo André Pessoas interessadas nas bolsas de graduação oferecidas por meio da parceria entre o '+agency+' e a Universidade Metodista podem entregar a documentação (Rua Exemplo, Centro, Santo André). '+evidence;
+  const meta=outcome(evidence,{text});
+  assert.deepEqual(meta.parties.territory,{sede:'Santo André'});
+  assert.equal(meta.municipality.status,'não aplicável');
+  assert.equal(outcome(evidence,{text:text.replace('Centro, Santo André','Centro, Mauá')}).accepted,false);
+  assert.equal(outcome(evidence,{text,city:'Santo André'}).accepted,false);
 });

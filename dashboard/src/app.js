@@ -457,6 +457,9 @@ function renderDetailedRecord(item, target) {
       technical.append(label('Partes no ato'),node('p','detail-copy',party.role ||
         [party.city+' ('+party.cityRole+')',party.name+' ('+party.entityRole+')'].join(' · ')));
       technical.append(node('p','detail-copy','CNPJ '+party.cnpj+' · '+party.acronym));
+      for(const [key,title] of [['beneficiario','Município beneficiário'],['executor','Município executor'],['sede','Sede do consórcio']]){
+        if(party.territory?.[key]) technical.append(node('p','detail-copy',title+' · '+party.territory[key]));
+      }
       if(party.municipalitySource) technical.append(link('Conferir o CNPJ do município',party.municipalitySource));
       if(party.nameSource) technical.append(link('Documento da mudança de nome',party.nameSource));
     }
