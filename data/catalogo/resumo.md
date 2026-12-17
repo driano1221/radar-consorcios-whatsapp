@@ -1,25 +1,25 @@
 # Panorama da base histórica
 
-- 13757 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
-- 547 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
-- 147 identidades candidatas de consórcios; 312 vínculos documentais, dos quais 87 apoiados em fonte complementar conferida. A identidade e os eventos ainda exigem validação independente.
-- 274 documentos relevantes sem identidade segura, listados em `identidade-pendente.csv`.
+- 14201 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
+- 562 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
+- 145 identidades candidatas de consórcios; 315 vínculos documentais, dos quais 87 apoiados em fonte complementar conferida. A identidade e os eventos ainda exigem validação independente.
+- 287 documentos relevantes sem identidade segura, listados em `identidade-pendente.csv`.
 
 ## Registros por tema
 
 | Tema | Registros |
 |---|---:|
-| ATUAÇÃO | 164 |
-| RATEIO | 128 |
-| GOVERNANÇA | 92 |
+| ATUAÇÃO | 166 |
+| RATEIO | 142 |
+| GOVERNANÇA | 93 |
 | FINANÇAS | 39 |
-| CONTROLE | 34 |
-| ADESÃO AUTORIZADA | 30 |
+| CONTROLE | 33 |
+| ADESÃO AUTORIZADA | 31 |
 | PROTOCOLO | 24 |
-| ADESÃO | 11 |
+| ADESÃO | 10 |
 | CRISE | 6 |
 | RATEIO EM TRAMITAÇÃO | 6 |
-| CRIAÇÃO | 4 |
+| CRIAÇÃO | 3 |
 | SAÍDA | 3 |
 | COOPERAÇÃO AUTORIZADA | 2 |
 | ADESÃO EM TRAMITAÇÃO | 1 |
@@ -31,20 +31,20 @@
 
 | Publicação | Tema e etapa | Situação | Documento |
 |---|---|---|---|
-| 2026-12-16 | GOVERNANÇA —  | processando pela triagem — Obter o texto original antes de decidir; falha de leitura não é dúvida para revisão humana. | [RESOLUÇÃO Nº 07/2026 CIAS](https://www.diariomunicipal.com.br/amp/materia/5472B418) |
+| 2026-12-17 | RATEIO — aditivo de rateio formalizado; pagamento e novo ingresso não comprovados | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [3º TERMO ADITIVO AO CONTRATO DE RATEIO Nº 016/2026 QUE ENTRE SI CELEBRAM O CONSÓRCIO PÚBLICO INTERMUNICIPAL DE SAÚDE DO TRIÂNGULO MINEIRO – AMVAP SAÚDE E O MUNICÍPIO DE NOVA PONTE - MG.](https://www.diariomunicipal.com.br/amm-mg/materia/02AB107A) |
+| 2026-12-17 | RATEIO — aditivo ao rateio formalizado em extrato; não comprova pagamento ou novo ingresso | confirmado pela triagem — extrato de rateio com partes públicas e assinatura ou declaração expressa de celebração | [EXTRATO DO 3º TERMO ADITIVO AO CONTRATO DE RATEIO Nº 23/2026 – AJUSTE FINANCEIRO](https://www.diariomunicipal.com.br/amp/materia/0DC4F623) |
+| 2026-12-17 | ADESÃO AUTORIZADA — autorização legal de ingresso/participação; adesão efetiva não comprovada | confirmado pela triagem — dispositivo operativo da lei prevalece sobre cláusulas hipotéticas de retirada nos anexos | [LEI Nº 4.438, DE 15 DE DEZEMBRO DE 2026.](https://www.diariomunicipal.com.br/amp/materia/228E0080) |
+| 2026-12-17 | GOVERNANÇA — ratificação de alteração contratual publicada; teor do anexo e novo ingresso não comprovados | confirmado pela triagem — a ratificação publicada é o fato; não inventar o conteúdo do anexo nem adesão municipal | [LEI MUNICIPAL NR. 2.994, DE 10/12/2026.](https://www.diariomunicipal.com.br/amm-mg/materia/5059CD8D) |
+| 2026-12-17 | ATUAÇÃO — norma operacional de inspeção publicada; não comprova fiscalização realizada nem alteração constitutiva | confirmado pela triagem — norma técnica de inspeção; protocolo citado no preâmbulo é fundamento, não objeto de alteração | [INSTRUÇÃO NORMATIVA Nº 18 DE 17 DE DEZEMBRO DE 2026.](https://amm.diariomunicipal.org/publicacao/1965972/) |
+| 2026-12-17 | ATUAÇÃO — norma operacional de inspeção publicada; não comprova fiscalização realizada nem alteração constitutiva | confirmado pela triagem — norma técnica de inspeção; protocolo citado no preâmbulo é fundamento, não objeto de alteração | [INSTRUÇÃO NORMATIVA Nº 17 DE 17 DE DEZEMBRO DE 2026.](https://amm.diariomunicipal.org/publicacao/1965969/) |
+| 2026-12-16 | GOVERNANÇA —  | processando pela triagem — Obter o texto original antes de decidir; falha de leitura não é dúvida para revisão humana. | [Gilvan Ferreira é eleito novo presidente do Consórcio Intermunicipal Grande ABC - O Grande ABC](https://news.google.com/rss/articles/CBMiqAFBVV95cUxQcFhmaWxfUmVyTTR1SzQ4dVpMZnBBSWYzUzBwUTVmZXc3MDlBcmZzbjkxWXFlSkhLMHQtcXFndHJFYm5RWFFURVdyX2xXdlhQblVpcUVoQnZPbkpIN0JFYWMyZ3pqOHB1ZlZWRVhodnlibWdNcmM1S2NFUmh4SWdnZ240dUhWbjJROWpMUzhHSThHUmZRQ0RxWlBsUTY5dTdUUWIwMG02WHY?oc=5) |
 | 2026-12-16 | RATEIO — aditivo ao rateio formalizado em extrato; não comprova pagamento ou novo ingresso | confirmado pela triagem — extrato de rateio com partes públicas e assinatura ou declaração expressa de celebração | [PRIMEIRO TERMO ADITIVO AO CONTRATO DE RATEIO DE 2026](https://www.diariomunicipal.com.br/amm-mg/materia/ED157CC8) |
-| 2026-12-16 | GOVERNANÇA —  | processando pela triagem — Obter o texto original antes de decidir; falha de leitura não é dúvida para revisão humana. | [ATA Nº 03/2026 - CIAS](https://www.diariomunicipal.com.br/amp/materia/4F08ABF6) |
 | 2026-12-16 | RATEIO — rateio firmado em extrato publicado; não comprova pagamento ou novo ingresso | confirmado pela triagem — extrato de rateio com partes públicas e assinatura ou declaração expressa de celebração | [EXTRATOS DE CONTRATOS DE RATEIO](https://www.diariomunicipal.com.br/amp/materia/D856928B) |
 | 2026-12-16 | ATUAÇÃO — instrumento município–consórcio publicado; execução, pagamento e novo ingresso não inferidos | confirmado pela triagem — partes públicas e objeto do instrumento identificados; fornecedor privado não é o fato aceito | [SEGUNDO TERMO ADITIVO AO CONVÊNIO Nº 064/2026](https://www.diariomunicipal.com.br/femurn/materia/4282D9D7) |
-| 2026-12-16 | GOVERNANÇA —  | processando pela triagem — Obter o texto original antes de decidir; falha de leitura não é dúvida para revisão humana. | [EXTRATO DE AUTORIZAÇÃO DA CONTRATAÇÃO DIRETA](https://www.diariomunicipal.com.br/amm-mg/materia/ACF9F56B) |
 | 2026-12-16 | RATEIO — contrato de rateio citado; celebração a conferir | processando pela triagem — Obter o texto original antes de decidir; falha de leitura não é dúvida para revisão humana. | [LEI_Nº_627_2026_LOA_2027_RUY BARBOSA](https://www.diariomunicipal.com.br/femurn/materia/315F4694) |
-| 2026-12-16 | ADESÃO —  | processando pela triagem — Obter o texto original antes de decidir; falha de leitura não é dúvida para revisão humana. | [LEI Nº. 4.588 DE 02 DE DEZEMBRO DE 2026](https://www.diariomunicipal.com.br/amm-mg/materia/46513E7B) |
 | 2026-12-16 | ADESÃO AUTORIZADA — autorização legal de ingresso/participação; adesão efetiva não comprovada | confirmado pela triagem — dispositivo operativo da lei prevalece sobre cláusulas hipotéticas de retirada nos anexos | [LEI MUNICIPAL Nº 2.388, DE 15 DE DEZEMBRO DE 2026.](https://www.diariomunicipal.com.br/amm-mg/materia/3DB969AE) |
-| 2026-12-15 | GOVERNANÇA —  | processando pela triagem — Obter o texto original antes de decidir; falha de leitura não é dúvida para revisão humana. | [Gilvan Ferreira é eleito novo presidente do Consórcio Intermunicipal ABC - Repórter Diário](https://news.google.com/rss/articles/CBMiwAFBVV95cUxObktVU3pGSzdRSWppb0RxY09IYVJmZC1VbUFuTG1FZGRZZkhBQm90VTJsMGlpSEYxYXNBSTFYTkRRcllYLWdxWVNnMjlXeXMyMVJpbXRjZmticUpCWjJUZ1dPQzRUdWZrYkZoTm9iN0U1WFFINHVHcG5uNXg2U2ppSEkxY25mblU3UUJ6UXpuYUN0Y2xuNUhSY2RJSXBWYVM3T2gxdGZNOGpJcTJrWThHVDZNc2UwRnE5MXdzUHNOZlk?oc=5) |
-| 2026-12-15 | GOVERNANÇA —  | processando pela triagem — Obter o texto original antes de decidir; falha de leitura não é dúvida para revisão humana. | [Gilvan Ferreira é eleito novo presidente do Consórcio Int... - Consórcio Intermunicipal - Grande ABC](https://news.google.com/rss/articles/CBMixgFBVV95cUxQSFRqVFFtQUI3SWxCcnlpTXdQVVpoQnVNSVZhNTl2UFZFb2s4VWtZYmUxOXFpLXJUeS1EUlpiQTI3dGJwMlYxNUVEQmxveHZVemhySEFSTEFrWXpuemVXcHBEMGtuS1huNnNIZ0JPWTRGR1Z6UEtOLTRpVm53SV9pYTRjUHc0ZjNBbXZHWjdmTHpxT0dpa0hYRmFOSEkyX0FuS2tidlNKMGN1bXdKQWJ3NEtHVW9JaW8tWmphXzVlNjBSSG01YWc?oc=5) |
-| 2026-12-15 | ATUAÇÃO — instrumento município–consórcio publicado; execução, pagamento e novo ingresso não inferidos | confirmado pela triagem — partes públicas e objeto do instrumento identificados; fornecedor privado não é o fato aceito | [CONTRATO Nº 164/2026](https://www.diariomunicipal.com.br/amupe/materia/A512611D) |
-| 2026-12-15 | GOVERNANÇA — ratificação de alteração contratual/protocolo publicada; não é novo ingresso nem novo rateio | confirmado pela triagem — dispositivo inicial ratifica alteração de instrumento já existente; cláusulas do anexo não são fatos ocorridos | [LEI MUNICIPAL Nº 968/2026](https://www.diariomunicipal.com.br/femurn/materia/AEA96B1B) |
-| 2026-12-15 | CONTROLE —  | processando pela triagem — Obter o texto original antes de decidir; falha de leitura não é dúvida para revisão humana. | [TERMO DE DELIBERAÇÃO E AVISO DE SUSPENSÃO TEMPORÁRIA](https://www.diariomunicipal.com.br/amp/materia/64EFE5B5) |
-| 2026-12-15 | CRIAÇÃO — constituição documentada | processando pela triagem — Obter o texto original antes de decidir; falha de leitura não é dúvida para revisão humana. | [REUNIÃO EXTRAORDINÁRIA](https://www.diariomunicipal.com.br/amp/materia/F6264543) |
+| 2026-12-16 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRAO DE RATEIO 13/2027 - CORONEL MARTINS](https://diariomunicipal.sc.gov.br/atos/9124727) |
+| 2026-12-16 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRATO DE RATEIO 017/2027 - GALVAO](https://diariomunicipal.sc.gov.br/atos/9124710) |
+| 2026-12-16 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRATO DE RATEIO 30/2027 - NOVA ERECHIM](https://diariomunicipal.sc.gov.br/atos/9124691) |
 
 Veja todos os registros em `eventos.csv`. Classificação automática, publicação pelo radar e autorização legal não comprovam sozinhas a composição de um consórcio.
