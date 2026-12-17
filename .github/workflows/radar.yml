@@ -35,7 +35,7 @@ concurrency:
 jobs:
   radar:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 16
     outputs:
       state_changed: ${{ steps.persist.outputs.changed }}
     env:

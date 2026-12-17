@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import { isDeepStrictEqual } from 'node:util';
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
@@ -26,7 +26,11 @@ if (process.argv.includes('--before')) {
   await writeFile(file, JSON.stringify(snapshot));
   console.log(`[segurança] Fotografia de ${rows.length} documentos; ${reviewed.size} revisões; estado de envios protegido.`);
 } else {
-  assert.deepEqual(snapshot, JSON.parse(await readFile(file, 'utf8')),
-    'Recuperação não pode criar documentos/atos, mudar revisão ou alterar estado de envios');
+  const before = JSON.parse(await readFile(file, 'utf8'));
+  // Não imprimir milhares de trechos nem dados de recibos nos logs do Actions.
+  if (!isDeepStrictEqual(snapshot, before)) {
+    const changes = Object.keys(snapshot).filter(key => !isDeepStrictEqual(snapshot[key], before[key]));
+    throw new Error(`Recuperação alterou dados protegidos (${changes.join(', ')}). Documentos: ${before.ids?.length} → ${snapshot.ids.length}.`);
+  }
   console.log('[segurança] IDs, atos, decisões revisadas, prova lacrada e estado de envios INALTERADOS.');
 }
