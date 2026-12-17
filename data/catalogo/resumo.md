@@ -1,8 +1,8 @@
 # Panorama da base histórica
 
-- 14201 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
-- 562 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
-- 145 identidades candidatas de consórcios; 315 vínculos documentais, dos quais 87 apoiados em fonte complementar conferida. A identidade e os eventos ainda exigem validação independente.
+- 14254 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
+- 563 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
+- 145 identidades candidatas de consórcios; 316 vínculos documentais, dos quais 87 apoiados em fonte complementar conferida. A identidade e os eventos ainda exigem validação independente.
 - 287 documentos relevantes sem identidade segura, listados em `identidade-pendente.csv`.
 
 ## Registros por tema
@@ -10,7 +10,7 @@
 | Tema | Registros |
 |---|---:|
 | ATUAÇÃO | 166 |
-| RATEIO | 142 |
+| RATEIO | 143 |
 | GOVERNANÇA | 93 |
 | FINANÇAS | 39 |
 | CONTROLE | 33 |
@@ -31,6 +31,7 @@
 
 | Publicação | Tema e etapa | Situação | Documento |
 |---|---|---|---|
+| 2026-12-17 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRATO DE RATEIO Nº 107.2026 - CONSÓRCIO INTERFEDERATIVO SANTA CATARINA – CINCATARINA](https://diariomunicipal.sc.gov.br/atos/9139648) |
 | 2026-12-17 | RATEIO — aditivo de rateio formalizado; pagamento e novo ingresso não comprovados | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [3º TERMO ADITIVO AO CONTRATO DE RATEIO Nº 016/2026 QUE ENTRE SI CELEBRAM O CONSÓRCIO PÚBLICO INTERMUNICIPAL DE SAÚDE DO TRIÂNGULO MINEIRO – AMVAP SAÚDE E O MUNICÍPIO DE NOVA PONTE - MG.](https://www.diariomunicipal.com.br/amm-mg/materia/02AB107A) |
 | 2026-12-17 | RATEIO — aditivo ao rateio formalizado em extrato; não comprova pagamento ou novo ingresso | confirmado pela triagem — extrato de rateio com partes públicas e assinatura ou declaração expressa de celebração | [EXTRATO DO 3º TERMO ADITIVO AO CONTRATO DE RATEIO Nº 23/2026 – AJUSTE FINANCEIRO](https://www.diariomunicipal.com.br/amp/materia/0DC4F623) |
 | 2026-12-17 | ADESÃO AUTORIZADA — autorização legal de ingresso/participação; adesão efetiva não comprovada | confirmado pela triagem — dispositivo operativo da lei prevalece sobre cláusulas hipotéticas de retirada nos anexos | [LEI Nº 4.438, DE 15 DE DEZEMBRO DE 2026.](https://www.diariomunicipal.com.br/amp/materia/228E0080) |
@@ -45,6 +46,5 @@
 | 2026-12-16 | ADESÃO AUTORIZADA — autorização legal de ingresso/participação; adesão efetiva não comprovada | confirmado pela triagem — dispositivo operativo da lei prevalece sobre cláusulas hipotéticas de retirada nos anexos | [LEI MUNICIPAL Nº 2.388, DE 15 DE DEZEMBRO DE 2026.](https://www.diariomunicipal.com.br/amm-mg/materia/3DB969AE) |
 | 2026-12-16 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRAO DE RATEIO 13/2027 - CORONEL MARTINS](https://diariomunicipal.sc.gov.br/atos/9124727) |
 | 2026-12-16 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRATO DE RATEIO 017/2027 - GALVAO](https://diariomunicipal.sc.gov.br/atos/9124710) |
-| 2026-12-16 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRATO DE RATEIO 30/2027 - NOVA ERECHIM](https://diariomunicipal.sc.gov.br/atos/9124691) |
 
 Veja todos os registros em `eventos.csv`. Classificação automática, publicação pelo radar e autorização legal não comprovam sozinhas a composição de um consórcio.
