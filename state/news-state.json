@@ -957690,8 +957690,8 @@
       "query": "consórcio",
       "from": "2026-12-17",
       "to": "2026-12-18",
-      "nextPage": 2,
-      "complete": false,
+      "nextPage": 3,
+      "complete": true,
       "pending": [],
       "headUrls": [
         "https://www.diariomunicipal.com.br/amupe/materia/23239B14",
