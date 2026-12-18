@@ -950748,7 +950748,7 @@
           "rawText": "",
           "contentProvenance": "resumo_listagem",
           "previewOnly": true,
-          "extractionError": "Íntegra adiada pelo limite de leitura da rodada"
+          "extractionError": "SIGPub: corpo HTTP: SIGPub: HTML excede 8 MB"
         }
       ],
       "headUrls": [
@@ -950781,10 +950781,10 @@
     },
     "https://www.diariomunicipal.com.br/amupe/pesquisar": {
       "query": "consórcio",
-      "from": "2026-12-16",
-      "to": "2026-12-17",
-      "nextPage": 3,
-      "complete": true,
+      "from": "2026-12-17",
+      "to": "2026-12-18",
+      "nextPage": 2,
+      "complete": false,
       "pending": [],
       "headUrls": [
         "https://www.diariomunicipal.com.br/amupe/materia/23239B14",
