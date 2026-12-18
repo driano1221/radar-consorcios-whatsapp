@@ -933688,10 +933688,10 @@
     },
     "https://www.diariomunicipal.com.br/amupe/pesquisar": {
       "query": "consórcio",
-      "from": "2026-12-13",
-      "to": "2026-12-16",
-      "nextPage": 3,
-      "complete": true,
+      "from": "2026-12-16",
+      "to": "2026-12-17",
+      "nextPage": 2,
+      "complete": false,
       "pending": [],
       "headUrls": [
         "https://www.diariomunicipal.com.br/amupe/materia/199EAA9B",
