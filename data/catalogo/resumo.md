@@ -1,8 +1,8 @@
 # Panorama da base histórica
 
-- 14624 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
-- 597 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
-- 149 identidades candidatas de consórcios; 368 vínculos documentais, dos quais 87 apoiados em fonte complementar conferida. A identidade e os eventos ainda exigem validação independente.
+- 14654 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
+- 596 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
+- 149 identidades candidatas de consórcios; 366 vínculos documentais, dos quais 87 apoiados em fonte complementar conferida. A identidade e os eventos ainda exigem validação independente.
 - 280 documentos relevantes sem identidade segura, listados em `identidade-pendente.csv`.
 
 ## Registros por tema
@@ -12,7 +12,7 @@
 | ATUAÇÃO | 175 |
 | RATEIO | 164 |
 | GOVERNANÇA | 94 |
-| FINANÇAS | 40 |
+| FINANÇAS | 39 |
 | CONTROLE | 33 |
 | ADESÃO AUTORIZADA | 32 |
 | PROTOCOLO | 24 |
