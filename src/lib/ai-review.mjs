@@ -1,4 +1,3 @@
-import { isReviewedPending } from './queued-review.mjs';
 import { itemId } from './dedupe.mjs';
 import { normalizeWhitespace } from './text.mjs';
 import { INSTITUTIONAL_REVIEW_POLICY } from './institutional-proof.mjs';
@@ -160,6 +159,7 @@ function localDay(now) {
 export async function reviewQueue(items, state, {
   apiKey, maxPosts = 3, maxCallsRun = 12, maxCallsDay = 60,
   now = new Date(), reviewImpl = reviewWithDeepSeek, selectable = () => true,
+  isReviewedPending = () => false,
 } = {}) {
   state.aiReviews ||= {};
   const today = localDay(now);

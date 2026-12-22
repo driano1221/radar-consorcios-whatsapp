@@ -1,6 +1,6 @@
 import { mkdir, writeFile, appendFile } from 'node:fs/promises';
 import path from 'node:path';
-import { reviewedPending } from './lib/queued-review.mjs';
+import { reviewedPending, isReviewedPending } from './lib/queued-review.mjs';
 import { loadConfig } from './config.mjs';
 import { classifyItem } from './lib/classifier.mjs';
 import {
@@ -190,6 +190,7 @@ async function main() {
       maxPosts: Math.min(config.maxPostsPerRun, remainingToday),
       maxCallsRun: Math.max(0, config.maxAiReviewsPerRun - previewReviewCalls),
       maxCallsDay: config.maxAiReviewsPerDay,
+      isReviewedPending,
       selectable: item => {
         const triaged = applySimpleTriage(item);
         return triaged.catalogDecision === 'confirmado' && isWhatsAppCategoryAllowed(triaged);

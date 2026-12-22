@@ -49,7 +49,7 @@ test('um alerta documental respeita cotas, dispensa IA e conserva recibo e ident
   const { state, item } = fixture();
   const ready = reviewedPending(item, state, options);
   assert.ok(isReviewedPending(ready));
-  const queue = maxPosts => reviewQueue([ready], state, { maxPosts, maxCallsRun: 0, now: options.now });
+  const queue = maxPosts => reviewQueue([ready], state, { maxPosts, maxCallsRun: 0, now: options.now, isReviewedPending });
   assert.equal((await queue(0)).selected.length, 0);
   const { selected, callsRun } = await queue(1);
   assert.equal(callsRun, 0);
@@ -92,7 +92,7 @@ test('a autorização não se transfere para outra fila, conteúdo, decisão, ex
   assert.equal(reviewedPending(item, duplicate, options), null);
   const copy = { ...item, approvedDocument: true };
   assert.equal(isReviewedPending(copy), false);
-  assert.equal((await reviewQueue([copy], state, { maxCallsRun: 0 })).selected.length, 0);
+  assert.equal((await reviewQueue([copy], state, { maxCallsRun: 0, isReviewedPending })).selected.length, 0);
 });
 
 test('expiração durante a conexão não produz envio nem recibo', async () => {
