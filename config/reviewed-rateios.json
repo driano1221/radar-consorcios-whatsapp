@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://www.diariomunicipal.com.br/amp/materia/D856928B",
+    "sha256": "327d3d64cbaa2ccbc81d5efa550123d5c77b2bf06732a6452af77013c47da864",
+    "publishedAt": "2026-12-16T15:00:00.000Z",
+    "name": "Consórcio de Saúde dos Municípios do Oeste do PR",
+    "acronym": "CONSAMU",
+    "cnpj": "17.420.047/0001-07",
+    "uf": "PR",
+    "ibge": ["4117909", "4114609"],
+    "evidence": "contratos de rateio, firmados entre o Consórcio de Saúde dos Municípios do Oeste do PR – CONSAMU – CNPJ 17.420.047/0001-07 e os Municípios abaixo relacionados",
+    "contracts": [
+      ["Palotina", "2/124/2026", "76.208.487/0001-64"],
+      ["Palotina", "3/124/2026", "76.208.487/0001-64"],
+      ["Marechal Cândido Rondon", "2/132/2026", "76.205.814/0001-24"]
+    ],
+    "approval": {
+      "queueId": "c16ff79ec6b0741373bf0297c95074e99272a8dafc17e2bd961969aa003ee3fd",
+      "queuedAt": "2026-12-16T19:33:00.498Z",
+      "expiresAt": "2026-12-23T15:00:00.000Z"
+    }
+  }
+]

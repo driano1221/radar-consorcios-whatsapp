@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AI_PROMPT_VERSION, applyAiReview, reviewQueue, reviewWeeklyFindings, reviewWithDeepSeek, shouldReviewWithAi } from '../src/lib/ai-review.mjs';
+import { inputFor, AI_PROMPT_VERSION, applyAiReview, reviewQueue, reviewWeeklyFindings, reviewWithDeepSeek, shouldReviewWithAi } from '../src/lib/ai-review.mjs';
 import { classifyItem } from '../src/lib/classifier.mjs';
 import { itemId } from '../src/lib/dedupe.mjs';
 
@@ -359,4 +359,26 @@ test('IA revisa no envio e na prévia só quando pedida', () => {
   assert.equal(shouldReviewWithAi({ ...base, sendEnabled: true }, 5), true);
   assert.equal(shouldReviewWithAi({ ...base, sendEnabled: true }, 0), false);
   assert.equal(shouldReviewWithAi({ ...base, aiReviewEnabled: false, aiPreview: true }, 5), false);
+});
+
+test('título colado ao extrato não invalida a primeira frase literal nem admite paráfrase', async () => {
+  const title = 'EXTRATOS DE CONTRATOS DE RATEIO';
+  const literal = 'Extratos dos contratos de rateio, firmados entre o Consórcio de Saúde e os Municípios abaixo relacionados';
+  const rawText = 'CIS - ' + title + literal + '. MUNICÍPIO CONTRATO Nº CNPJ VALOR';
+  const entry = { kind: 'gazette', title, rawText, summary: rawText,
+    classification: { category: 'RATEIO', evidenceText: rawText } };
+  const read = evidencia => reviewWithDeepSeek(entry, { apiKey: 'simulada', fetchImpl: async () => ({
+    ok: true, json: async () => ({ choices: [{ message: { content: JSON.stringify({
+      relevante: true, novo_consorcio: false, categoria: 'RATEIO', evidencia,
+    }) } }] }),
+  }) });
+  assert.equal(inputFor(entry).corpo, rawText);
+  assert.equal(inputFor(entry).trecho, rawText.slice(rawText.indexOf('Extratos dos')));
+  assert.equal((await read(literal)).evidence, literal);
+  await assert.rejects(read(literal.replace('firmados', 'pagos')), /evidência não localizada/);
+  await assert.rejects(read(literal.slice(2)), /evidência não localizada/);
+  for (const variant of [{ kind: 'news' }, { title: 'EXTRATOS DE CONVÊNIOS' },
+    { rawText: 'Não se aplica ' + title + literal }, { rawText: title + 'ExtratosFalsos dos contratos' }]) {
+    assert.equal(inputFor({ ...entry, ...variant }).trecho, rawText);
+  }
 });

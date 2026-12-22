@@ -1,5 +1,6 @@
 import { mkdir, writeFile, appendFile } from 'node:fs/promises';
 import path from 'node:path';
+import { reviewedPending } from './lib/queued-review.mjs';
 import { loadConfig } from './config.mjs';
 import { classifyItem } from './lib/classifier.mjs';
 import {
@@ -178,7 +179,11 @@ async function main() {
     if (removed) console.log(`[fila] ${removed} item(ns) antigos descartados após reclassificação.`);
   }
   if (config.persistState) await saveState(config.stateFile, state);
-  const available = (config.sendEnabled ? listPending(state) : discovered).filter(isWhatsAppCategoryAllowed);
+  const approvalOptions = { confirmedEvents, editorialGuard, ...publicationOptions,
+    scheduled: config.sendEnabled && config.persistState && process.env.GITHUB_EVENT_NAME === 'schedule' &&
+      process.env.GITHUB_REF === 'refs/heads/main' && process.env.GITHUB_RUN_ATTEMPT === '1' };
+  const available = (config.sendEnabled ? listPending(state) : discovered).filter(isWhatsAppCategoryAllowed)
+    .map(item => reviewedPending(item, state, approvalOptions)).filter(Boolean);
   const reviewResult = shouldReviewWithAi(config, remainingToday)
     ? await reviewQueue(available, state, {
       apiKey: process.env.DEEPSEEK_API_KEY,
@@ -336,6 +341,7 @@ async function main() {
       authDir: config.authDir,
       groupId: config.groupId,
       messages: payload,
+      beforeSend: ({ item }) => Boolean(reviewedPending(item, state, approvalOptions)),
       delayMs: config.messageDelayMs,
       onSent: async (entry) => {
         markSeen(state, entry.item);

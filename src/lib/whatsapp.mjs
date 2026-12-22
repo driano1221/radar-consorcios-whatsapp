@@ -118,7 +118,7 @@ export function validateGroupId(groupId) {
 }
 
 export async function sendMessages({ authDir, groupId, messages, delayMs = 5000, onSent,
-  expectedGroupName='',connectImpl=connectWhatsApp }) {
+  expectedGroupName='',connectImpl=connectWhatsApp, beforeSend }) {
   validateGroupId(groupId);
   const socket = await connectImpl({ authDir });
   const sent = [];
@@ -130,6 +130,7 @@ export async function sendMessages({ authDir, groupId, messages, delayMs = 5000,
       console.log(`Destino conferido: ${group.subject}`);
     }
     for (const message of messages) {
+      if (beforeSend && !(await beforeSend(message))) continue;
       await socket.sendMessage(groupId, { text: message.text }, message.messageId ? { messageId: message.messageId } : {});
       sent.push(message);
       if (onSent) await onSent(message);

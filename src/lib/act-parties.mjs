@@ -1,3 +1,4 @@
+import { verifiedRateio } from './reviewed-rateios.mjs';
 import {resolveActScope,reviewedPdf} from './act-scope.mjs';
 import {createHash} from 'node:crypto';
 import places from '../../config/municipios-ibge.json' with {type:'json'};
@@ -100,6 +101,16 @@ export function applyActParties(item,stored,{identityHold=false,redact=value=>va
   const verified=checked.get(item.id);
   const validText=stored?.texto && sha(stored.texto)===stored.texto_sha256;
   if (stored?.texto && !validText) return;
+  if (!verified && !item.documentParentId && item.categoryFamily === 'RATEIO' && !item.editorialReview &&
+      validText && stored.url_artigo === item.url && !m.names.length) {
+    const rateio = verifiedRateio(item.url, stored.texto);
+    if (rateio && (!m.uf.value || m.uf.value === rateio.uf)) {
+      assign(item, rateio);
+      item.municipality = rateio.city;
+      item.uf = rateio.uf;
+      return;
+    }
+  }
   if (verified) {
     if (item.documentParentId) return;
     const fingerprint=sha(JSON.stringify(redact([item.url,item.evidence,item.editorialReview,item.originalTitle,item.categoryFamily])));

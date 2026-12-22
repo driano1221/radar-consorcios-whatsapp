@@ -167,6 +167,7 @@ function gazetteKeyPoints(item) {
 }
 
 export function buildSummary(item) {
+  if (item.approvedDocument && item.verifiedRateioSummary) return item.verifiedRateioSummary;
   if (item.kind === 'gazette') return gazetteLead(item);
   if (item.verifiedSummary) return firstCompleteSentence(item.verifiedSummary, item.presentationTitle || item.title);
   if (/(?:\.\.\.|…)/.test(item.title || '') && /(?:\.\.\.|…)/.test(item.summary || '')) return '';

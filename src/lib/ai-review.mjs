@@ -1,3 +1,4 @@
+import { isReviewedPending } from './queued-review.mjs';
 import { itemId } from './dedupe.mjs';
 import { normalizeWhitespace } from './text.mjs';
 import { INSTITUTIONAL_REVIEW_POLICY } from './institutional-proof.mjs';
@@ -19,6 +20,23 @@ const EMOJI = {
 
 const SYSTEM = `Você revisa notícias sobre consórcios públicos intermunicipais brasileiros. Classifique APENAS o fato comprovado no texto recebido. CRIAÇÃO significa fundação de NOVA entidade consorcial; se consórcio existente criou agenda ou projeto relevante, classifique ATUAÇÃO. ADESÃO é ingresso oficializado; ADESÃO AUTORIZADA é lei ou ato que autoriza ingresso, relevante, mas NÃO prova adesão concluída; mera proposta sem autorização é irrelevante. CRISE inclui inadimplência que retire financiamento, paralise atividade ou cause prejuízo concreto a municípios. RATEIO exige contrato de rateio concreto publicado ou celebrado, não linha contábil, balanço, orçamento ou menção normativa. RATEIO EM TRAMITAÇÃO é autorização específica de dispensa ou outra etapa para formalizar contrato de rateio, sem prova de que foi assinado; nunca chame esse ato de contrato publicado. PROTOCOLO exige ratificação, assinatura ou alteração como fato principal, não citação incidental em contrato de serviço. Contrato rotineiro de prestação de serviço ou locação, mesmo com consórcio, não é notícia estrutural relevante. CONTROLE exige fiscalização real, não cláusula genérica sobre improbidade. Se o texto não comprova evento novo, marque relevante=false e categoria=IRRELEVANTE. Responda somente JSON: {"relevante":boolean,"categoria":"CRIAÇÃO|ADESÃO|ADESÃO AUTORIZADA|SAÍDA|RATEIO|RATEIO EM TRAMITAÇÃO|PROTOCOLO|GOVERNANÇA|CONTROLE|CRISE|ATUAÇÃO|IRRELEVANTE|INCERTO","novo_consorcio":boolean,"evidencia":"trecho literal curto do texto","justificativa":"uma frase"}. Não invente fatos nem use conhecimento externo.`;
 
+// Alguns diários colam o cabeçalho ao primeiro termo do ato. Exponha o
+// início literal apenas quando o título completo e a primeira palavra
+// repetida delimitarem a junção. Não altere o corpo nem o validador de citações.
+function gazetteExcerpt(item, body) {
+  if (item.kind !== 'gazette') return '';
+  const title = normalizeWhitespace(item.title || '');
+  const first = title.match(/^\p{Lu}{4,}/u)?.[0];
+  if (!first || title.length < 12 || title !== title.toUpperCase()) return '';
+  const at = body.indexOf(title);
+  if (at < 0 || at > 130 || (at && !/[-–—:]\s*$/u.test(body.slice(0, at)))) return '';
+  const start = at + title.length;
+  if (!/\p{Lu}$/u.test(title)) return '';
+  const next = body.slice(start).match(/^\p{Lu}\p{Ll}+/u)?.[0];
+  if (next?.toUpperCase() !== first || /[\p{L}\p{N}]/u.test(body[start + first.length] || '')) return '';
+  return body.slice(start, start + 2200);
+}
+
 export function inputFor(item) {
   const body = normalizeWhitespace(item.rawText || '');
   const proof = normalizeWhitespace(item.classification?.evidenceText || '');
@@ -26,7 +44,7 @@ export function inputFor(item) {
   return {
     titulo: item.title || '',
     resumo: (item.summary || '').slice(0, 1400),
-    trecho: (item.classification?.evidenceText || item.rawText || '').slice(0, 2200),
+    trecho: gazetteExcerpt(item, body) || (item.classification?.evidenceText || item.rawText || '').slice(0, 2200),
     // Short articles are supplied in full. Long documents retain the beginning
     // and a separate contextual window; never splice two spans into one quote.
     corpo: body.length <= 24000 ? body : body.slice(0, 12000),
@@ -153,6 +171,12 @@ export async function reviewQueue(items, state, {
   for (const item of items) {
     if (selected.length >= maxPosts) break;
     const id = item.id || itemId(item);
+    if (isReviewedPending(item)) {
+      const accepted = selectable(item);
+      if (accepted) selected.push(item);
+      audit.push({ id, status: 'documentary-confirmed', category: item.classification.category, selected: accepted });
+      continue;
+    }
     let review = state.aiReviews[id];
     if (!review || review.promptVersion !== AI_PROMPT_VERSION ||
         !['approved', 'rejected', 'disputed'].includes(review.status)) {

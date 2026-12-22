@@ -10,6 +10,7 @@ import {classifyItem} from '../src/lib/classifier.mjs';
 import {applySimpleTriage} from '../src/lib/simple-triage.mjs';
 import {decidePublication,isNotifiable} from '../src/lib/publication-gate.mjs';
 import {isWhatsAppCategoryAllowed} from '../src/lib/whatsapp-policy.mjs';
+import {pendingReviewFor} from '../src/lib/queued-review.mjs';
 import {formatWhatsAppMessage} from '../src/lib/format.mjs';
 
 export function selectApprovedPending(state,ids,{guard,confirmedEvents,minimumScore=5,lookbackHours=168}={}) {
@@ -20,6 +21,7 @@ export function selectApprovedPending(state,ids,{guard,confirmedEvents,minimumSc
     if(state.seen?.[id])continue;
     const queued=state.pending?.[id]?.item;
     assert.ok(queued,'Notícia não está na fila');
+    if (pendingReviewFor(queued)?.approval) continue; // autorização restrita à coleta agendada
     const classified={...queued,classification:classifyItem(queued),ruleClassification:undefined};
     const item=applySimpleTriage(decidePublication(applyEditorialGuard(classified,guard),{lookbackHours,minimumScore}));
     assert.ok(item.catalogDecision==='confirmado'&&isNotifiable(item,minimumScore)&&isWhatsAppCategoryAllowed(item),
