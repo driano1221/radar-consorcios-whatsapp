@@ -1,9 +1,9 @@
 # Panorama da base histórica
 
-- 15330 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
-- 611 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
-- 152 identidades candidatas de consórcios; 374 vínculos documentais, dos quais 87 apoiados em fonte complementar conferida. A identidade e os eventos ainda exigem validação independente.
-- 288 documentos relevantes sem identidade segura, listados em `identidade-pendente.csv`.
+- 15371 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
+- 610 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
+- 152 identidades candidatas de consórcios; 375 vínculos documentais, dos quais 87 apoiados em fonte complementar conferida. A identidade e os eventos ainda exigem validação independente.
+- 286 documentos relevantes sem identidade segura, listados em `identidade-pendente.csv`.
 
 ## Registros por tema
 
@@ -13,14 +13,14 @@
 | RATEIO | 165 |
 | GOVERNANÇA | 100 |
 | FINANÇAS | 39 |
+| ADESÃO AUTORIZADA | 34 |
 | CONTROLE | 34 |
-| ADESÃO AUTORIZADA | 33 |
 | PROTOCOLO | 25 |
-| ADESÃO | 12 |
+| ADESÃO | 11 |
 | CRISE | 6 |
 | RATEIO EM TRAMITAÇÃO | 6 |
-| SAÍDA | 4 |
 | CRIAÇÃO | 3 |
+| SAÍDA | 3 |
 | COOPERAÇÃO AUTORIZADA | 2 |
 | ADESÃO EM TRAMITAÇÃO | 1 |
 | CRIAÇÃO EM TRAMITAÇÃO | 1 |
@@ -41,10 +41,10 @@
 | 2026-12-21 | GOVERNANÇA — ratificação de alteração contratual/protocolo publicada; não é novo ingresso nem novo rateio | confirmado pela triagem — dispositivo inicial ratifica alteração de instrumento já existente; cláusulas do anexo não são fatos ocorridos | [LEI Nº 897/2026 RATIFICA TERMOS ADITIVO AOS PROTOCOLOS DE INTENÇÕES DOS CONSÓRCIO PÚBLICO DE SAÚDE DA MICRORREGIÃO DE QUIXADÁ, POR MEIO DO QUAL FOI ACRESCIDO NOVOS DISPOSITIVOS AO INSTRUMENTO ORIGINAL, PERMANECENDO INALTERADAS AS DEMAI](https://www.diariomunicipal.com.br/aprece/materia/45C2860F) |
 | 2026-12-21 | ATUAÇÃO — instrumento município–consórcio publicado; execução, pagamento e novo ingresso não inferidos | confirmado pela triagem — partes públicas e objeto do instrumento identificados; fornecedor privado não é o fato aceito | [EXTRATO DE PUBLICAÇÃO DO CONTRATO Nº 177/2026](https://www.diariomunicipal.com.br/amp/materia/69AE802C) |
 | 2026-12-21 | GOVERNANÇA — ratificação de alteração contratual/protocolo publicada; não é novo ingresso nem novo rateio | confirmado pela triagem — dispositivo inicial ratifica alteração de instrumento já existente; cláusulas do anexo não são fatos ocorridos | [LEI Nº 1.514/2026 RATIFICA A TERCEIRA ALTERAÇÃO E CONSOLIDAÇÃO DO PROTOCOLO DE INTENÇÕES/CONTRATO DE CONSÓRCIO PÚBLICO DO CONSÓRCIO INTERMUNICIPAL DE DESENVOLVIMENTO ECONÔMICO, SOCIAL E MEIO AMBIENTE – CIDEMA E DÁ OUTRAS PROVIDÊNCIAS](https://diariomunicipal.sc.gov.br/atos/9163371) |
-| 2026-12-21 | SAÍDA — proposta — não aprovada | descartado pela triagem — Regra e segunda leitura rejeitam o conteúdo examinado. | [Projeto de Lei Ordinária nº 71 de 2026 - sapl.entreriosdeminas.mg.leg.br](https://news.google.com/rss/articles/CBMiYkFVX3lxTE5ZcGpOdWl4TndoS2hjUjJmNUZlOXdJSU9ueHpsRDFUQnVIZ2NrTzdhVXZlWkJPQmlXaWlrVXRqR3RoTVE0Nnl5azN6TnpHTkM4MXhNMXItQWJhMUpKMVlkUU13?oc=5) |
 | 2026-12-21 | PROTOCOLO — ratificação legal do protocolo; ingresso homologado, constituição e rateio assinado não comprovados | confirmado pela triagem — dispositivo legal ratifica protocolo; não inferir efeitos posteriores | [LEI ORDINÁRIA Nº 2.186/2026 - RATIFICA O PROTOCOLO DE INTENÇÕES CONSOLIDADO DO CONSÓRCIO INTERMUNICIPAL DE ABRIGO PARA CRIANÇA E ADOLESCENTE – CIACA, E DÁ OUTRAS PROVIDÊNCIAS](https://diariomunicipal.sc.gov.br/atos/9162230) |
 | 2026-12-21 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRATO DE RATEIO Nº 46/2027 - CISAMOSC - SLO](https://diariomunicipal.sc.gov.br/atos/9162048) |
 | 2026-12-21 | GOVERNANÇA — ratificação de alteração contratual/protocolo publicada; não é novo ingresso nem novo rateio | confirmado pela triagem — dispositivo inicial ratifica alteração de instrumento já existente; cláusulas do anexo não são fatos ocorridos | [Lei nº 4.126, de 03 de abril de 2025 - SAPL - Câmara Municipal de Lagoa da Prata](https://news.google.com/rss/articles/CBMiZEFVX3lxTE9ZdmVCRkMyZmlQd1Vjam8zMjlBLVFHQk85RE91YnpMU2l1cHkzQ0NFckJEVHpNZ1dpWHYzdUlFSjF0UVhqQUxtZXZSbUpuY3FwTldDY0JuMHc3ZmdHVTBPMUh3S2g?oc=5) |
 | 2026-12-19 | GOVERNANÇA — estatuto consolidado ratificado por lei municipal; consórcio já existente | confirmado pela triagem — ratificação estatutária não cria consórcio nem comprova nova adesão | [Lei Ordinária-PMBG nº 5.162, de 30 de setembro de 2026 - sapl.barradogarcas.mt.leg.br](https://news.google.com/rss/articles/CBMiZkFVX3lxTFB5MTVuM09aVTVIUEVWcTdWU0ZHeF93NDlvTFpNOGN5aUlEQnVHc2JFR2M0TFN0S1Rnb2NOa29lay12N0JIdnV1b2FVSU9tVEd2dV9fMDc4YTRzTEpBYjY5aWF4YzRXZw?oc=5) |
+| 2026-12-18 | ADESÃO AUTORIZADA — autorização de ingresso; rateio apenas previsto, não celebrado | confirmado pela triagem — Texto original lido; regra e segunda leitura concordam, com evidência literal. | [PREFEITURA MUNICIPAL DE LAVRAS - sapl.lavras.mg.leg.br](https://news.google.com/rss/articles/CBMiwgFBVV95cUxORVh1ZXc2akNzbnNCbzRGU1FvTkViSWtha05DZUxqQ2NzenN4cXNqVzlFX2l4c0N0VXpBcXRWWUp1bjlDN3BsOTBsRjF3dnRoeXVnaHlibVd3R25RUzFPaFlTZERfOUxzWDdrM09SV1JBZGFVU3YzSVpzcDhNVG0zb3FVVUNxbFRKQjRWcXFaaW1xX2h3dWVQVUxpSlZiRDRXb0YyaHZVaFZNZUJjRWdRN0otVWhvYjFicEpua1M5TUVtdw?oc=5) |
 
 Veja todos os registros em `eventos.csv`. Classificação automática, publicação pelo radar e autorização legal não comprovam sozinhas a composição de um consórcio.
