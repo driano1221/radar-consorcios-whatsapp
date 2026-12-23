@@ -1,9 +1,9 @@
-import { publicationBucket as triageBucket, pendingKinds, pendingLabels } from './triage-model.mjs?v=cadastro20261212';
+import { publicationBucket as triageBucket, pendingKinds, pendingLabels } from './triage-model.mjs?v=trincheira20261223';
 import { buildResults } from './results-model.mjs?v=cadastro20261212';
 import { recoveredSourcesView } from './recovery-view.mjs';
 import { primaryEvidenceView } from './primary-evidence-view.mjs';
 import {fetchSnapshot,hydrateTable} from './snapshot-loader.mjs';
-import {newsRecord,isQueuedForDelivery} from './news-view.mjs?v=cadastro20261212';
+import {newsRecord,isQueuedForDelivery} from './news-view.mjs?v=trincheira20261223';
 
 const $ = (selector) => document.querySelector(selector);
 const state = { data: null, view: 'overview', selectedItem: '', selectedOverviewItem: '', limit: 40,
@@ -325,7 +325,8 @@ function renderDetailedRecord(item, target) {
       : item.baseStatus === 'evento_candidato' || item.baseDecision === 'confirmado' ? (item.categoryDisplay || item.category) : 'Não classificado como achado'],
     ['BASE', newsRecord(item).decision],
     ...(item.actPage ? [['PÁGINA DO ATO', String(item.actPage)]] : []),
-    ['ALERTA', item.automaticAlternativeReview ? 'Recuperação para a base — não libera envio' : item.alertDecision === 'historico' ? 'Não enviar — fato antigo'
+    ['ALERTA', ['cadastro','rejeitado','revisao'].includes(item.alertDecision) ? newsRecord(item).whatsapp
+      : item.automaticAlternativeReview ? 'Recuperação para a base — não libera envio' : item.alertDecision === 'historico' ? 'Não enviar — fato antigo'
       : item.alertDecision === 'enviado' ? item.baseDecision === 'descartado'
         ? 'Enviado antes da correção' : 'Já enviado'
         : item.alertDecision === 'elegivel' ? 'Pode ser avaliado para envio'
@@ -515,6 +516,7 @@ function detail(item, target) {
     : `Enviado ao WhatsApp em ${date(item.sentAt, true)}.`
     : item.splitPublication ? 'Esta fonte não gera outro alerta: os fatos já têm registros próprios.'
       : item.alertDecision === 'historico' ? `Não enviado: ${item.alertReason || 'é um fato histórico, não uma novidade da coleta.'}`
+      : ['cadastro','rejeitado','data_inconsistente','data_nao_verificada','revisao'].includes(item.alertDecision) ? newsRecord(item).whatsapp
       : item.alertDecision === 'elegivel' ? 'Pode ser considerado para o WhatsApp após as verificações do envio.'
         : item.alertDecision === 'previa' ? 'Fonte em teste; não será enviado automaticamente.'
         : item.alertDecision === 'descartado' ? 'Não será enviado ao WhatsApp.'

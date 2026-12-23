@@ -306,8 +306,21 @@ export async function loadCatalog(file) {
   }
 }
 
-export async function saveCatalog(directory, records, { now = new Date(), lookbackHours = 168 } = {}) {
+export async function saveCatalog(directory, records, options = {}) {
   await mkdir(directory, { recursive: true });
+  return renderCatalog(directory, records, options, writeFile);
+}
+
+// Mesma projeção da coleta, sem gravar dados antes de validar e sem simular recibos.
+export async function previewCatalog(directory, records, options = {}) {
+  const tables = new Map();
+  await renderCatalog(directory, records, options, (file, contents) => {
+    if (file.endsWith('.csv')) tables.set(path.basename(file), contents);
+  });
+  return tables;
+}
+
+async function renderCatalog(directory, records, { now = new Date(), lookbackHours = 168 }, emit) {
   let all = [...records.values()].sort((a, b) => a.id.localeCompare(b.id));
   let actDefinitions = [];
   try {
@@ -353,7 +366,7 @@ export async function saveCatalog(directory, records, { now = new Date(), lookba
       decisao_alerta:row.enviado_em?'enviado':'historico',
       motivo_alerta:'Revisão retroativa preservada; não autoriza envio ou resumo retroativo.'};
   });
-  await writeFile(path.join(directory, 'arquivo-coletas.ndjson'), all.map((row) => JSON.stringify(row)).join('\n') + '\n');
+  await emit(path.join(directory, 'arquivo-coletas.ndjson'), all.map((row) => JSON.stringify(row)).join('\n') + '\n');
   const reviewed = [...all, ...acts].map((row) => {
     if (splitParents.has(row.id)) return { ...row, tipo_evento: 'GERAL',
       decisao_base: 'descartado', decisao_alerta: 'historico',
@@ -430,9 +443,9 @@ export async function saveCatalog(directory, records, { now = new Date(), lookba
   });
   const relevant = reviewed.filter((row) => row.tipo_evento !== 'GERAL' && row.tipo_evento !== 'NÃO CLASSIFICADO');
   const reviewedActs = reviewed.filter((row) => row.registro_tipo === 'ato');
-  await writeFile(path.join(directory, 'atos.csv'), [FIELDS.join(','), ...reviewedActs.map((row) =>
+  await emit(path.join(directory, 'atos.csv'), [FIELDS.join(','), ...reviewedActs.map((row) =>
     FIELDS.map((field) => csvCell(row[field])).join(','))].join('\n') + '\n', 'utf8');
-  await writeFile(path.join(directory, 'eventos.csv'), [FIELDS.join(','), ...relevant.map((row) =>
+  await emit(path.join(directory, 'eventos.csv'), [FIELDS.join(','), ...relevant.map((row) =>
     FIELDS.map((field) => csvCell(row[field])).join(','))].join('\n') + '\n', 'utf8');
   let previousIdentities = [];
   try {
@@ -472,10 +485,10 @@ export async function saveCatalog(directory, records, { now = new Date(), lookba
     suppressAutoIdentity: suppressedIdentity.get(row.id)?.trecho_sha256 ===
       createHash('sha256').update(row.trecho || '').digest('hex') }));
   const { identities, links } = buildIdentityCatalog(enriched, previousIdentities);
-  await writeFile(path.join(directory, 'identidades.ndjson'), identities.map((row) => JSON.stringify(row)).join('\n') + '\n', 'utf8');
+  await emit(path.join(directory, 'identidades.ndjson'), identities.map((row) => JSON.stringify(row)).join('\n') + '\n', 'utf8');
   const linkFields = ['documento_id', 'consorcio_id', 'situacao', 'nome_mencionado',
     'sigla_mencionada', 'cnpj_mencionado', 'origem', 'evidencia', 'url', 'url_evidencia'];
-  await writeFile(path.join(directory, 'vinculos-documentos.csv'), [linkFields.join(','),
+  await emit(path.join(directory, 'vinculos-documentos.csv'), [linkFields.join(','),
     ...links.map((row) => linkFields.map((field) => csvCell(row[field])).join(','))].join('\n') + '\n', 'utf8');
   // Participação é relação município–consórcio, não atributo do consórcio.
   // Uma notícia recente comprova, no máximo, o ano daquela evidência; não a data de ingresso.
@@ -514,14 +527,14 @@ export async function saveCatalog(directory, records, { now = new Date(), lookba
   }
   const participantFields = ['consorcio_id', 'consorcio', 'municipio', 'cnpj_municipio',
     'ano_ingresso', 'ano_ultima_evidencia_participacao', 'situacao', 'documento_id', 'fonte_ultima_evidencia'];
-  await writeFile(path.join(directory, 'participacoes.csv'), [participantFields.join(','),
+  await emit(path.join(directory, 'participacoes.csv'), [participantFields.join(','),
     ...[...participantByKey.values()].sort((a, b) => a.consorcio.localeCompare(b.consorcio, 'pt-BR') ||
       a.municipio.localeCompare(b.municipio, 'pt-BR')).map((participant) =>
       participantFields.map((field) => csvCell(participant[field])).join(','))].join('\n') + '\n', 'utf8');
   const linkedDocuments = new Set(links.map((link) => link.consorcio_id ? link.documento_id : '').filter(Boolean));
   const pendingIdentity = enriched.filter((row) => !linkedDocuments.has(row.id));
   const pendingFields = ['documento_id', 'motivo', 'tipo_evento', 'titulo', 'url'];
-  await writeFile(path.join(directory, 'identidade-pendente.csv'), [pendingFields.join(','),
+  await emit(path.join(directory, 'identidade-pendente.csv'), [pendingFields.join(','),
     ...pendingIdentity.map((row) => {
       const values = { documento_id: row.id,
         motivo: row.suppressAutoIdentity ? suppressedIdentity.get(row.id).motivo
@@ -532,7 +545,7 @@ export async function saveCatalog(directory, records, { now = new Date(), lookba
   const mentionCounts = new Map();
   for (const link of links) if (link.consorcio_id) mentionCounts.set(link.consorcio_id, (mentionCounts.get(link.consorcio_id) || 0) + 1);
   const entityFields = ['id', 'nome', 'sigla', 'cnpj', 'aliases', 'documentos_vinculados', 'situacao', 'fonte_inicial'];
-  await writeFile(path.join(directory, 'consorcios.csv'), [entityFields.join(','),
+  await emit(path.join(directory, 'consorcios.csv'), [entityFields.join(','),
     ...identities.map((entity) => entityFields.map((field) => csvCell(field === 'aliases'
       ? entity.aliases.join(' | ') : field === 'documentos_vinculados'
         ? mentionCounts.get(entity.id) || 0 : entity[field])).join(','))].join('\n') + '\n', 'utf8');
@@ -555,7 +568,7 @@ export async function saveCatalog(directory, records, { now = new Date(), lookba
     ...recent.map((row) => `| ${(row.data_publicacao || row.primeira_coleta).slice(0, 10)} | ${row.tipo_evento} — ${row.etapa.replaceAll('|', '\\|')} | ${row.situacao_analise.replaceAll('|', '\\|')} | [${row.titulo.replaceAll('|', '\\|').replaceAll('[', '\\[').replaceAll(']', '\\]')}](${row.url}) |`),
     '', 'Veja todos os registros em `eventos.csv`. Classificação automática, publicação pelo radar e autorização legal não comprovam sozinhas a composição de um consórcio.', '',
   ];
-  await writeFile(path.join(directory, 'resumo.md'), summary.join('\n'), 'utf8');
+  await emit(path.join(directory, 'resumo.md'), summary.join('\n'), 'utf8');
   return { all: all.length, acts: acts.length, relevant: relevant.length, consortia: identities.length,
     links: links.length, pendingIdentity: pendingIdentity.length };
 }

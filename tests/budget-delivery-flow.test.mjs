@@ -59,16 +59,22 @@ test('fila é eixo de entrega: só confirmadas aguardam envio, leitura pendente 
   deliveryQueue:archive,decisions:{confirmed:{status:'fila',triage:{version:2,status:'processando',category:'ATUAÇÃO',reason:'Leitura antiga pendente'}},
    reading:{status:'fila',reason:'Na fila persistente',triage:{version:TRIAGE_VERSION,status:'processando',category:'ATUAÇÃO',reason:'Recuperar texto',checks:[]}}}});
  const byId=new Map(data.items.map(i=>[i.id,i]));
- assert.equal(newsRecord(byId.get('confirmed')).whatsapp,'Na fila de envio');
+ const held=byId.get('confirmed');
+ assert.equal(newsRecord(held).whatsapp,'Aguarda cadastro');
+ assert.equal(isQueuedForDelivery(held),false);
+ assert.equal(held.baseDecision,'confirmado');
+ const valid={...held,metadata:{...held.metadata,accepted:true},deliveryQueued:true,alertDecision:'elegivel'};
+ assert.equal(newsRecord(valid).whatsapp,'Na fila de envio');
  assert.equal(newsRecord(byId.get('reading')).decision,'Em processamento automático');
  assert.equal(newsRecord(byId.get('reading')).reason,'Recuperar texto');
  assert.equal(newsRecord(byId.get('reading')).whatsapp,'Aguarda triagem');
  assert.equal(newsRecord(byId.get('rejected')).decision,'Rejeitada');
- assert.deepEqual(data.items.filter(isQueuedForDelivery).map(i=>i.id),['confirmed']);
- assert.match(newsCsv(data.items),/Na fila de envio/);
- assert.equal(isQueuedForDelivery({...byId.get('confirmed'),alertDecision:'historico'}),false);
- assert.equal(isQueuedForDelivery({...byId.get('confirmed'),category:'CONTROLE'}),false);
- assert.equal(isQueuedForDelivery({...byId.get('confirmed'),sentAt:'2026-10-22T18:00:00Z'}),false);
+ assert.deepEqual([...data.items,valid].filter(isQueuedForDelivery).map(i=>i.id),['confirmed']);
+ assert.match(newsCsv([valid]),/Na fila de envio/);
+ assert.match(newsCsv(data.items),/Aguarda cadastro/);
+ assert.equal(isQueuedForDelivery({...valid,alertDecision:'historico'}),false);
+ assert.equal(isQueuedForDelivery({...valid,category:'CONTROLE'}),false);
+ assert.equal(isQueuedForDelivery({...valid,sentAt:'2026-10-22T18:00:00Z'}),false);
 });
 
 test('migração só conclui pendências antigas, preserva decisões humanas/seladas e não toca entregas',async()=>{

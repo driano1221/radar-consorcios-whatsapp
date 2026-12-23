@@ -9,7 +9,7 @@ import {refineMetadata} from '../src/lib/metadata-evidence.mjs';
 import { confirmedMetadata,identityIndex,recordedContractClause,applyDocumentCheck } from '../src/lib/confirmed-metadata.mjs';
 import documentChecks from '../config/confirmed-metadata-evidence.json' with {type:'json'};
 import { resolveGeography } from '../dashboard/src/geography-model.mjs';
-import { compareNewestDiscovery, publicationBucket } from '../dashboard/src/triage-model.mjs';
+import { compareNewestDiscovery, publicationBucket, reconcileAlert } from '../dashboard/src/triage-model.mjs';
 import {newsCsv,newsRecord} from '../dashboard/src/news-view.mjs';
 import { writeFlowDiagrams } from './build-flow-diagram.mjs';
 import { dashboardAlternatives, textPreview } from './dashboard-recovery.mjs';
@@ -43,19 +43,12 @@ function csvRows(text) {
   return data.map((values) => Object.fromEntries(headers.map((header, index) => [header, values[index] || ''])));
 }
 
-async function readCsv(name) {
-  return csvRows(await readFile(path.join(catalog, name), 'utf8'));
-}
 
 async function readCsvColumns(name) {
   const firstLine = (await readFile(path.join(catalog, name), 'utf8')).split(/\r?\n/, 1)[0];
   return firstLine.split(',').map((value) => value.trim()).filter(Boolean);
 }
 
-async function readNdjson(name) {
-  return (await readFile(path.join(catalog, name), 'utf8'))
-    .split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line));
-}
 
 const TABLES = [
   ['eventos', 'Eventos', 'Fatos confirmados e casos em Revisar comigo, com categoria, etapa e evidência da triagem.'],
@@ -287,7 +280,7 @@ export function buildDashboardData({ archive, events, consortia, links, pendingI
     if (!linkedByDocument.has(link.documento_id)) linkedByDocument.set(link.documento_id, []);
     linkedByDocument.get(link.documento_id).push({
       consortiumId: link.consorcio_id, status: link.situacao,
-      name: link.nome_mencionado, evidence: link.evidencia,
+      name: link.nome_mencionado, evidence: link.evidencia, taxId: link.cnpj_mencionado || '',
       evidenceUrl: link.url_evidencia,
     });
   }
@@ -561,6 +554,7 @@ export function buildDashboardData({ archive, events, consortia, links, pendingI
     if(validClause) item.metadata.partySource=stored.url_artigo;
     applyActParties(item,stored,{identityHold:identityHold || identityDecisions.get(item.id)==='pendente',redact:redactPublicValue});
   }
+  for (const item of items) reconcileAlert(item,decisions[item.id]);
   const geographicTables = baseTables.map((table) => {
     if (table.id === 'arquivo') return { ...table, rows: table.rows.map(row => itemById.get(row.id)?.splitPublication
       ? { ...row, decisao_base: 'descartado', situacao_analise: itemById.get(row.id).reason } : row) };
@@ -657,9 +651,19 @@ export function buildPublicDashboardData(data) {
   return publicData;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Fonte comum para o Pages e os dois canais. Uma coleta pode fornecer
+// tabelas ainda em memória, antes de o catálogo ser validado e gravado.
+export async function readDashboardInputs(catalog, archiveRows, tables) {
+  async function readCsv(name) {
+    return csvRows(tables?.get(name) ?? await readFile(path.join(catalog, name), 'utf8'));
+  }
+
+  async function readNdjson(name) {
+    return (await readFile(path.join(catalog, name), 'utf8'))
+      .split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line));
+  }
   const [archive, acts, events, consortia, links, pendingIdentity, editorialReviews, participations, pdfRecovery, articleTexts, alternativeTexts, alternativeDecisions] = await Promise.all([
-    readNdjson('arquivo-coletas.ndjson'), readCsv('atos.csv'), readCsv('eventos.csv'), readCsv('consorcios.csv'),
+    archiveRows || readNdjson('arquivo-coletas.ndjson'), readCsv('atos.csv'), readCsv('eventos.csv'), readCsv('consorcios.csv'),
     readCsv('vinculos-documentos.csv'), readCsv('identidade-pendente.csv'), readNdjson('revisoes-eventos.ndjson'),
     readCsv('participacoes.csv'),
     Promise.all([readNdjson('recuperacao-pdf.ndjson'), readNdjson('recuperacao-pdf-grandes.ndjson'),
@@ -670,6 +674,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     readNdjson('fontes-alternativas.ndjson').catch((error) => error.code === 'ENOENT' ? [] : Promise.reject(error)),
     readNdjson('triagem-fontes-alternativas.ndjson').catch((error) => error.code === 'ENOENT' ? [] : Promise.reject(error)),
   ]);
+  return { archive, acts, events, consortia, links, pendingIdentity, editorialReviews, participations, pdfRecovery, articleTexts, alternativeTexts, alternativeDecisions,
+    identityReviews: await readNdjson('revisoes-identidades.ndjson'),
+    geographyReviews: JSON.parse(await readFile(path.join(catalog, 'ufs-revisadas.json'), 'utf8')),
+    originalDecisions: await loadOriginalTriage(catalog) };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const inputs = await readDashboardInputs(catalog);
+  const { archive, events, acts, consortia, links, pendingIdentity, editorialReviews, participations } = inputs;
   const state = JSON.parse(await readFile(path.join(root, 'state', 'news-state.json'), 'utf8'));
   const [eventColumns, actColumns, consortiumColumns, participationColumns, linkColumns, pendingColumns] = await Promise.all(
     ['eventos.csv', 'atos.csv', 'consorcios.csv', 'participacoes.csv', 'vinculos-documentos.csv', 'identidade-pendente.csv']
@@ -690,10 +703,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     }];
   })), ...state.decisions };
   const sourceConfig = JSON.parse(await readFile(path.join(root, 'config', 'default.json'), 'utf8'));
-  const geographyReviews = JSON.parse(await readFile(path.join(catalog, 'ufs-revisadas.json'), 'utf8'));
-  const data = buildDashboardData({ archive, acts, events, consortia, links, pendingIdentity,
-    editorialReviews, identityReviews:await readNdjson('revisoes-identidades.ndjson'), participations, pdfRecovery, articleTexts, alternativeTexts, alternativeDecisions, decisions, sourceHealth: state.health || {}, runs: state.runs || {},
-    sourceConfig, geographyReviews, originalDecisions: await loadOriginalTriage(catalog),
+  const data = buildDashboardData({ ...inputs, decisions, sourceHealth: state.health || {}, runs: state.runs || {},
+    sourceConfig,
     deliveryQueue: Object.values(state.pending || {}).map(entry=>entry.item).filter(Boolean),
     baseTables: [
       makeBaseTable('eventos', events, eventColumns),

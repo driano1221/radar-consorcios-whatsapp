@@ -1,3 +1,4 @@
+import history from '../../config/consortium-name-history.json' with {type:'json'};
 import {createHash} from 'node:crypto';
 
 // Exact documentary names. Short forms require a matching UF and their own
@@ -11,6 +12,31 @@ const references = [
   ['Consórcio Intermunicipal Grande ABC','Consórcio ABC','SP','https://consorcioabc.sp.gov.br/noticia/6221/grande-abc-ganha-guia-digital-inedito-que-reune-mais-de-360-atracoes-turisticas-culturais-e-de-lazer/'],
 ];
 const key = s => String(s || '').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+// Uma sigla secundária pode apontar para uma grafia com palavras coladas.
+// Só dispensar esse vínculo na contagem se o ato já trouxer o nome extenso,
+// uma única UF e uma única entidade correspondente no histórico de CNPJs.
+export function sameDocumentedParty(links, registry, proof, ufs) {
+  if (ufs.length !== 1 || links.length < 2) return false;
+  const named = links.filter(l => l.name);
+  if (named.length !== 1 || links.some(l => !l.name && !/^sigla conhecida no contexto/.test(l.status))) return false;
+  const name = key(named[0].name);
+  if (!name.startsWith('consorcio ') || name.length < 40 || !proof.includes(' '+name+' ')) return false;
+  const compact = s => key(s).replaceAll(' ', '');
+  const candidates = Object.entries(history.orgs).filter(([, org]) =>
+    org.cnm.some(([, label]) => compact(label) === compact(name)));
+  if (candidates.length !== 1) return false;
+  const [tax, org] = candidates[0];
+  return org.cnm.some(([, label, alias, uf]) => alias && uf === ufs[0] && key(label) === name &&
+    proof.includes(' '+key(alias)+' ') && links.every(l => {
+      const entity = registry.byId.get(l.consortiumId);
+      if (!entity || (l.taxId && l.taxId.replace(/\D/g, '') !== tax)) return false;
+      const acronym = key(entity.sigla);
+      return compact(entity.nome) === compact(name) &&
+        (!entity.cnpj || entity.cnpj.replace(/\D/g, '') === tax) &&
+        (acronym === key(alias) || acronym === key(alias)+' '+key(alias));
+    }));
+}
+
 const clean = list => [...new Set(list.map(s=>s.trim()).filter(Boolean))];
 const field = (value, status, basis) => ({value,status,basis});
 
@@ -83,10 +109,12 @@ export function confirmedMetadata(item,row,geo,registry,identityHold=false,contr
   const explicit=clean(reviewNames.length?reviewNames:[facts.consorcio || facts.sigla || '']);
   const recorded=clean([item.consortium || item.consortiumAcronym || row.consorcio || row.sigla || '']);
   const links=(item.links || []).filter(link=>link.consortiumId && registry.byId.has(link.consortiumId));
-  const linked=clean(links.map(link=>registry.byId.get(link.consortiumId).nome));
+
   const proof=' '+key([item.originalTitle || item.title,item.evidence,contractClause].join(' '))+' ';
   const compatibleRegion=uf=>!geo.ufs.length || geo.ufs.includes(uf);
-  const multipleNamedConsortia=new Set((item.links || []).map(l=>l.consortiumId).filter(Boolean)).size>1;
+  const resolved = !identityHold && links.length === item.links?.length && sameDocumentedParty(links,registry,proof,geo.ufs);
+  const linked=clean((resolved ? links.filter(l=>l.name) : links).map(link=>registry.byId.get(link.consortiumId).nome));
+  const multipleNamedConsortia=!resolved && new Set((item.links || []).map(l=>l.consortiumId).filter(Boolean)).size>1;
   const matches=references.filter(([name,alias,uf])=>(compatibleRegion(uf) && proof.includes(' '+key(name)+' ')) ||
     (alias && geo.ufs.length===1 && geo.ufs[0]===uf && proof.includes(' '+key(alias)+' ')));
   const primary=explicit.length?explicit:recorded.length?recorded:linked;

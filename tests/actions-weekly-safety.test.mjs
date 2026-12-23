@@ -132,6 +132,22 @@ test('entrada semanal isola resposta inválida e gera só aprovados, sem rede re
               ? 'Fica ratificado, em todos os seus termos, o Protocolo de Intenções'
               : 'Consórcio Intermunicipal Vale Verde realizou visita técnica' }) } }] });
         };
+        // A falha parcial continua testada diretamente. Os dois itens fictícios
+        // não estão no cadastro e agora nem devem alcançar a IA pelo CLI.
+        const {reviewWeeklyFindings}=await import('./src/lib/ai-review.mjs');
+        const {buildWeeklyReport,weeklyWindow}=await import('./src/lib/history.mjs');
+        const {prepareWeeklyState}=await import('./src/lib/weekly-selection.mjs');
+        const sample=JSON.parse(await (await import('node:fs/promises')).readFile(process.env.NEWS_STATE_FILE));
+        const window=weeklyWindow(new Date(process.env.WEEKLY_REFERENCE_TIME));
+        const prepared=await prepareWeeklyState(sample,'data/catalogo',window);
+        const report=buildWeeklyReport(prepared,window);
+        const result=await reviewWeeklyFindings(report.highlights,sample,{apiKey:process.env.DEEPSEEK_API_KEY});
+        const assert=(await import('node:assert/strict')).default;
+        assert.equal(result.calls, sample.observations.Aprovada ? 3 : 2);
+        assert.equal(result.audit.filter(v=>v.status==='deferred').length,1);
+        assert.equal(result.highlights.length,sample.observations.Aprovada ? 1 : 0);
+        assert.ok(result.highlights.every(v=>v.title.includes('Aprovada')));
+        globalThis.fetch=async()=>{throw Error('Nenhum desses itens tem cadastro validado')};
         await import(${JSON.stringify(new URL('../src/weekly.mjs', import.meta.url).href)});
       `;
       const run = spawnSync(process.execPath, ['--input-type=module', '-e', script], {
@@ -141,13 +157,13 @@ test('entrada semanal isola resposta inválida e gera só aprovados, sem rede re
           WEEKLY_REBUILD_PREVIEW: 'true', WEEKLY_TEST: 'false', WEEKLY_EDITION: '',
           WEEKLY_REFERENCE_TIME: '2030-10-26T12:01:00Z', GITHUB_STEP_SUMMARY: '' },
       });
-      assert.equal(run.status, withApproved ? 0 : 1, run.stderr);
+      assert.equal(run.status, 0, run.stderr);
       const report = JSON.parse(await readFile(path.join(output, 'weekly-report.json'), 'utf8'));
       const audit = JSON.parse(await readFile(path.join(output, 'weekly-ai-audit.json'), 'utf8'));
-      assert.equal(report.events, withApproved ? 1 : 0);
-      assert.equal(audit.calls, withApproved ? 3 : 2);
-      assert.equal(audit.audit.filter(v => v.status === 'deferred').length, 1);
-      assert.ok(report.highlights.every(v => v.title.includes('Aprovada')));
+      assert.equal(report.events, 0);
+      assert.equal(audit.calls, 0);
+      assert.deepEqual(report.highlights, []);
+      assert.deepEqual(audit.audit, []);
       assert.equal(await readFile(stateFile, 'utf8'), state);
       await assert.rejects(access(path.join(directory, 'auth')), { code: 'ENOENT' });
     }

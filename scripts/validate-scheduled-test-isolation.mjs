@@ -1,6 +1,9 @@
 // Production-like flags without live collection/dispatch or secrets. Negative
 // guard tests can invoke the weekly CLI, which must abort before connecting.
 import assert from 'node:assert/strict';
+import baseline from '../config/confirmed-baseline-20261223.json' with {type:'json'};
+import {compareConfirmations} from '../src/lib/publication-regression.mjs';
+import {loadPublicationIndex,screenWeeklyState,publicationBlock} from '../src/lib/publication-index.mjs';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
@@ -39,13 +42,19 @@ assert.deepEqual(flags,{SEND_ENABLED:process.env.SEND_ENABLED,PERSIST_STATE:proc
 // schedules. No src/weekly.mjs, transport, shortening, decryption or API calls.
 const state=JSON.parse(await readFile('state/news-state.json','utf8')),original=JSON.stringify(state);
 const config=JSON.parse(await readFile('config/default.json','utf8'));
+const publications=await loadPublicationIndex('data/catalogo',state);
+const regressions=compareConfirmations([...publications.values()].map(entry=>entry.record),baseline);
+await writeFile(out+'/confirmed-regressions.json',JSON.stringify({reference:Object.keys(baseline).length,regressions},null,2));
+console.log('[trincheira] %d confirmações de referência, %d reaberturas.',Object.keys(baseline).length,regressions.length);
+assert.ok(regressions.every(change=>change.justified),'Perda de confirmação sem justificativa. Conferir confirmed-regressions.json.');
 const previews=[];
 for(const time of ['2026-10-24T12:00:00Z','2026-10-24T15:00:00Z']){
   const window=weeklyWindow(new Date(time));
   const prepared=await prepareWeeklyState(state,'data/catalogo',window,{
     lookbackHours:config.lookbackHours,minimumScore:config.minimumScore,
     sourceActivations:config.webScrapers?.sites?.filter(s=>s.alertsFrom)||[]});
-  const report=buildWeeklyReport(prepared,window,config.minimumScore);
+  const report=buildWeeklyReport(screenWeeklyState(prepared,publications),window,config.minimumScore);
+  assert.ok(report.highlights.every(item=>!publicationBlock(publications,item,'weekly')));
   assert.ok(report.highlights.every(isWhatsAppCategoryAllowed));
   const messages=formatWeeklyMessages(report);
   assert.ok(messages.every(m=>m.length<=3400));

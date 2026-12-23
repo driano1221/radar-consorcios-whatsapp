@@ -1,5 +1,6 @@
 import { mkdir, writeFile, appendFile } from 'node:fs/promises';
 import path from 'node:path';
+import { loadPublicationIndex, canAlert } from './lib/publication-index.mjs';
 import { reviewedPending, isReviewedPending } from './lib/queued-review.mjs';
 import { loadConfig } from './config.mjs';
 import { classifyItem } from './lib/classifier.mjs';
@@ -165,7 +166,13 @@ async function main() {
   const publishableRelevant = relevant.filter((item) => !item.previewOnly && isWhatsAppCategoryAllowed(item));
   const sentToday = countSentToday(state);
   const remainingToday = Math.max(0, config.maxPostsPerDay - sentToday);
-  const discovered = selectUnseen(publishableRelevant, state, { confirmedEvents });
+  const candidates = selectUnseen(publishableRelevant, state, { confirmedEvents });
+  const publications = candidates.length || listPending(state).length
+    ? await loadPublicationIndex(catalogDirectory, state, { incoming: candidates, ...publicationOptions }) : new Map();
+  const allowed = item => canAlert(publications, item, state, { confirmedEvents, ...publicationOptions });
+  const discovered = candidates.filter(allowed);
+  if (candidates.length !== discovered.length)
+    console.log('[trincheira] %d candidato(s) sem liberação para alerta.', candidates.length - discovered.length);
   if (config.sendEnabled) enqueuePending(state, discovered);
   if (config.sendEnabled) {
     const removed = reclassifyPending(state, config.minimumScore,
@@ -182,7 +189,7 @@ async function main() {
   const approvalOptions = { confirmedEvents, editorialGuard, ...publicationOptions,
     scheduled: config.sendEnabled && config.persistState && process.env.GITHUB_EVENT_NAME === 'schedule' &&
       process.env.GITHUB_REF === 'refs/heads/main' && process.env.GITHUB_RUN_ATTEMPT === '1' };
-  const available = (config.sendEnabled ? listPending(state) : discovered).filter(isWhatsAppCategoryAllowed)
+  const available = (config.sendEnabled ? listPending(state) : discovered).filter(isWhatsAppCategoryAllowed).filter(allowed)
     .map(item => reviewedPending(item, state, approvalOptions)).filter(Boolean);
   const reviewResult = shouldReviewWithAi(config, remainingToday)
     ? await reviewQueue(available, state, {
@@ -193,12 +200,12 @@ async function main() {
       isReviewedPending,
       selectable: item => {
         const triaged = applySimpleTriage(item);
-        return triaged.catalogDecision === 'confirmado' && isWhatsAppCategoryAllowed(triaged);
+        return triaged.catalogDecision === 'confirmado' && allowed(triaged);
       },
     }) : null;
   const unseen = (reviewResult?.selected || available.slice(0, Math.min(config.maxPostsPerRun, remainingToday)))
     .map(applySimpleTriage).filter(item => item.catalogDecision === 'confirmado')
-    .filter(isWhatsAppCategoryAllowed);
+    .filter(isWhatsAppCategoryAllowed).filter(allowed);
   if (reviewResult) {
     console.log(`[ia] ${reviewResult.callsRun} chamada(s); ${reviewResult.audit.filter((r) => r.status === 'approved').length} aprovado(s); ` +
       `${reviewResult.audit.filter((r) => r.status === 'rejected').length} rejeitado(s); ` +
@@ -342,7 +349,7 @@ async function main() {
       authDir: config.authDir,
       groupId: config.groupId,
       messages: payload,
-      beforeSend: ({ item }) => Boolean(reviewedPending(item, state, approvalOptions)),
+      beforeSend: ({ item }) => allowed(item) && Boolean(reviewedPending(item, state, approvalOptions)),
       delayMs: config.messageDelayMs,
       onSent: async (entry) => {
         markSeen(state, entry.item);

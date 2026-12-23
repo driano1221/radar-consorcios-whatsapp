@@ -26,6 +26,30 @@ export function publicationBucket(item) {
   return decision === 'accepted' && item.metadata?.accepted !== true ? 'metadata-open' : decision;
 }
 
+// A aprovação do fato permanece no histórico mesmo se o cadastro ou o
+// canal forem bloqueados. Um recibo real sempre tem precedência na exibição.
+export function reconcileAlert(item, decision) {
+  if (item.sentAt || item.baseDecision !== 'confirmado') return;
+  const block = (code, reason) => {
+    item.alertDecision = code;
+    item.alertReason = reason;
+    item.deliveryQueued = false;
+  };
+  if (item.alertDecision === 'historico') return;
+  if (decision?.status === 'rejeitado') {
+    return block('rejeitado', decision.reason || 'Rejeitado pela revisão automática de envio.');
+  }
+  if (['data_inconsistente','data_nao_verificada'].includes(decision?.publicationDecision)) {
+    return block(decision.publicationDecision, decision.publicationReason || decision.reason || 'Conferir a data da fonte.');
+  }
+  if (decision?.status === 'revisao' && item.alertDecision === 'elegivel') {
+    return block('revisao',decision.reason || 'Revisão de envio pendente.');
+  }
+  if (publicationBucket(item) !== 'accepted' && (item.deliveryQueued || item.alertDecision === 'elegivel')) {
+    block('cadastro', 'Cadastro a conferir. Alerta e resumo aguardam a validação cadastral.');
+  }
+}
+
 function hasSettledReview(item) {
   return ['confirmar_evento', 'corrigir_categoria', 'nao_evento', 'duplicata']
     .includes(item.editorialReview?.decision);
