@@ -949886,8 +949886,8 @@
       "query": "consórcio",
       "from": "2026-12-22",
       "to": "2026-12-23",
-      "nextPage": 3,
-      "complete": false,
+      "nextPage": 4,
+      "complete": true,
       "pending": [],
       "headUrls": [
         "https://www.diariomunicipal.com.br/amupe/materia/463C925A",
