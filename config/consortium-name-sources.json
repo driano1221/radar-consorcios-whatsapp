@@ -1,0 +1,331 @@
+{
+  "observed": "2026-12-23",
+  "records": [
+    {
+      "cnpj": "11117243000120",
+      "uf": "SC",
+      "name": "Consórcio Intermunicipal de Desenvolvimento da Infraestrutura Rodoviária",
+      "acronym": "CIDIR",
+      "source": "https://diariomunicipal.sc.gov.br/atos/9173219",
+      "documentId": "d2a499707e4c38b345567b512a76cff88beee1c1a6870ef3e404ddabc421e844",
+      "bodyHash": "119c90f80e723051c2f044c338fa26c2277b2de7597bfee27cbe66bcf2c46085",
+      "published": "2026-12-23"
+    },
+    {
+      "cnpj": "01336261000140",
+      "uf": "SC",
+      "name": "Consórcio Público Interfederativo de Saúde do Oeste de Santa Catarina",
+      "acronym": "CIS-AMOSC",
+      "source": "https://diariomunicipal.sc.gov.br/atos/9171610",
+      "documentId": "a6586f75e34dbf03f48e9bdfb8aada530ec822f3833e03049969e1001fddd4a1",
+      "bodyHash": "2851981bc0157deb380461323818b13a21965acda71eaa981de7d425e6896886",
+      "published": "2026-12-23"
+    },
+    {
+      "cnpj": "08061295000118",
+      "uf": "PR",
+      "name": "Consórcio Metropolitano de Serviços do Paraná",
+      "acronym": "COMESP",
+      "source": "https://dioe.pr.gov.br/portal/edicoes/download/17426#page=96"
+    },
+    {
+      "cnpj": "13044206000165",
+      "uf": "CE",
+      "name": "Consórcio Público de Saúde da Microrregião de Icó-CE",
+      "acronym": "CPSMIC",
+      "source": "https://www.cpsmic.ce.gov.br/wp-content/uploads/2025/03/Contrato-de-Rateio-No-10-2025-Policlinica.pdf#page=2"
+    },
+    {
+      "cnpj": "17420047000107",
+      "uf": "PR",
+      "name": "Consórcio de Saúde dos Municípios do Oeste do Paraná",
+      "acronym": "CONSAMU",
+      "source": "https://www.diariomunicipal.com.br/amp/materia/719865DD",
+      "documentId": "0ceee14d792c60dbd4c276d7e4763da4b7d8624a1713085911cf211c79ef5802",
+      "bodyHash": "cff150fb732f232d5f06e1a36418103ea4540b048bb3616661ac73e81f4cadbd"
+    },
+    {
+      "cnpj": "59558305000166",
+      "uf": "MT",
+      "name": "Consórcio Interfederativo de Compras Públicas do Estado de Mato Grosso",
+      "acronym": "CINCOP-MT",
+      "source": "https://amm.diariomunicipal.org/publicacao/1951055/",
+      "documentId": "9a2a59d01a1f1121be4799638e1d229af77ce3eafd4522b70fe466aa20458f50",
+      "bodyHash": "8de44f2fef67e450f0e70b5b10edb9eb0188a908a4f599fde84907f3aca6e785",
+      "published": "2026-11-30"
+    },
+    {
+      "cnpj": "31856345000175",
+      "uf": "PE",
+      "name": "Consórcio Intermunicipal de Segurança Pública, Defesa Social, Ciência, Tecnologia, Inovação e Políticas Transversais de Pernambuco",
+      "acronym": "CONSEG/PE",
+      "source": "https://www.diariomunicipal.com.br/amupe/materia/7F716A91",
+      "documentId": "4cf7e649a18cd93f6d55cd1d09b37f55e7cfe274e801141bd6ebba6a66f31aff",
+      "bodyHash": "6e34499c26e6b6ba709456d755cc281203e0c964fcfa930cbf3aded25befd2f0",
+      "published": "2026-11-24"
+    },
+    {
+      "cnpj": "09267291000153",
+      "uf": "SC",
+      "name": "Consórcio Interfederativo de Turismo Costa Verde e Mar",
+      "acronym": "CITMAR",
+      "source": "https://diariomunicipal.sc.gov.br/?data=2026-03-20&id=337&r=pesquisa%2Fentidade"
+    },
+    {
+      "cnpj": "42421467000155",
+      "uf": "MT",
+      "name": "Consórcio Intermunicipal de Infraestrutura e Desenvolvimento do Vale do Rio Arinos",
+      "acronym": "CINDVALE",
+      "source": "https://amm.diariomunicipal.org/publicacao/1939080/",
+      "documentId": "1058d62f996c8879ad7c66bb5446e37bf9b61f79941d75ebc26cf3845961a7a7",
+      "bodyHash": "25db64110ccaa6ca9e0b630625fa4bfa25b4c02b65a3827673ee7c03f54c2664",
+      "published": "2026-11-10"
+    },
+    {
+      "cnpj": "09235065000190",
+      "uf": "MT",
+      "name": "Consórcio Intermunicipal de Desenvolvimento Econômico, Social e Ambiental do Portal do Araguaia",
+      "acronym": "CIDESAPA",
+      "source": "https://amm.diariomunicipal.org/publicacao/1931053/",
+      "documentId": "b71ae540862aeba248ac44e149171f2685e01094ca6a268cfd492b29b938da65",
+      "bodyHash": "a66c217e3f52cee3ebaf11c743354ea5e251fedff1949cb468cbd9e8c06b4ae4",
+      "published": "2026-10-26"
+    },
+    {
+      "cnpj": "07753868000101",
+      "uf": "PE",
+      "name": "Consórcio de Municípios do Agreste e Mata Sul de Pernambuco",
+      "acronym": "COMAGSUL",
+      "source": "https://comagsul.pe.gov.br/uploads/estatuto.pdf#page=1"
+    },
+    {
+      "cnpj": "01990521000104",
+      "uf": "MG",
+      "name": "Consórcio Intermunicipal de Saúde dos Municípios da Microrregião do Alto do Rio Pardo",
+      "acronym": "CISMARPA",
+      "source": "https://siave.pocosdecaldas.mg.leg.br/arquivo?Id=239711#page=1"
+    },
+    {
+      "cnpj": "06346208000143",
+      "uf": "MG",
+      "name": "Consórcio Público para o Desenvolvimento da Microrregião do Alto Paraopeba e Vertentes",
+      "acronym": "CONDAPAV",
+      "source": "https://www.diariomunicipal.com.br/amm-mg/materia/3E87809E",
+      "documentId": "0d2a3796e7b4b2b53745be26b901616207209dfb0a33616e62077a46b3c0fd46",
+      "bodyHash": "27ba5d9723f6c9b32ad2a085847a0f180f05f00333897fc40a7c9e3c65bc80b7",
+      "published": "2026-10-22"
+    },
+    {
+      "cnpj": "07996239000102",
+      "uf": "MT",
+      "name": "Consórcio Intermunicipal de Desenvolvimento Econômico, Social Vale do Teles Pires",
+      "acronym": "CIDVAT",
+      "source": "https://amm.diariomunicipal.org/publicacao/1928018/",
+      "documentId": "9f1a2c31aa853de1c84c6268f36dca32a5dc601f5c2df2089433c9bfab0e5f9d",
+      "bodyHash": "ad28117ff0cea3cfa691277f1de7a6c8e875bb5567f3b7b554951d7c307db8df",
+      "published": "2026-10-20"
+    },
+    {
+      "cnpj": "15605955000140",
+      "uf": "RN",
+      "name": "Consórcio Intermunicipal Multifinalitário da Região do Seridó",
+      "acronym": "CIM SERIDÓ",
+      "source": "https://www.diariomunicipal.com.br/femurn/materia/F2A1265D",
+      "documentId": "13c62b0c1e0ba25bfdba46f3daab47890e346ad331d99a9685fb28552af137f8",
+      "bodyHash": "2a37ed7e4a5b77d8941588e6704ddd9aff23e874a0d526c74182f74a2ece75b8"
+    },
+    {
+      "cnpj": "00333678000196",
+      "uf": "PR",
+      "name": "Consórcio Intermunicipal de Saúde do Sudoeste",
+      "acronym": "CONSUD",
+      "source": "https://www.consud.org/uploads/pagina/arquivos/Contrato-de-Consorcio-Publico-ARSS-Assinado-Versao-Final.pdf#page=1"
+    },
+    {
+      "cnpj": "13791885000136",
+      "uf": "SC",
+      "name": "Consórcio Público Interfederativo de Saúde da AMREC",
+      "acronym": "CISAMREC",
+      "source": "https://diariomunicipal.sc.gov.br/atos/8812468",
+      "documentId": "418b9b6642bb3a4e82b975e9d05641d3ec28f424a12a8eef8cb7b3e4407bea08",
+      "bodyHash": "4e11320945204e53c2535515172eda206cd28e3e03132d56b61d8d692c9ac4ce"
+    },
+    {
+      "cnpj": "12397803000100",
+      "uf": "RN",
+      "name": "Consórcio Intermunicipal de Saúde do Seridó",
+      "acronym": "CIS/SERIDÓ",
+      "source": "https://www.diariomunicipal.com.br/femurn/materia/B73DD32B",
+      "documentId": "47b56f18902fda8cbe8cfef436f0f2fa77eb6a5c867265c4d709ca6ed8733e5a",
+      "bodyHash": "345aee52eb6b17c6666fb8373fbd3fd810ee98648fb3e671c6d14b4cfa302e45"
+    },
+    {
+      "cnpj": "01201427000110",
+      "uf": "SC",
+      "name": "Consórcio Público Interfederativo de Saúde da AMERIOS",
+      "acronym": "CISAMERIOS",
+      "source": "https://portal.doe.sea.sc.gov.br/repositorio/2026/20261027/Materias/1238212/1238212_final.html"
+    },
+    {
+      "cnpj": "30462323000168",
+      "uf": "PR",
+      "name": "Consórcio Intermunicipal SAMU Campos Gerais",
+      "acronym": "CIMSAMU",
+      "source": "https://castro.atende.net/atende.php?rot=54002&aca=737&processo=visualizar&parametro=%7B%22codigo%22%3A%223294%22%2C%22hash%22%3A%22100CA72EF5C2CD912E9F0F3BC4AC53C50EE6AC76%22%7D&cidade=padrao",
+      "documentId": "c24a8dce6c30929dfaf267752a6e5d49b7f7c78fe91941398f34692a0c7af5c6",
+      "bodyHash": "90365683a871925176a41c4157a527df8704137b4df99745e2313e4153a479c1",
+      "published": "2026-10-14"
+    },
+    {
+      "cnpj": "54771168000120",
+      "uf": "MG",
+      "name": "Consórcio Intermunicipal Multifinalitário dos Municípios do Vale do Itapecerica",
+      "acronym": "CIMMVI",
+      "source": "https://www.diariomunicipal.com.br/amm-mg/download/edicao/493E8CA3#page=29"
+    },
+    {
+      "cnpj": "08957566000118",
+      "uf": "MT",
+      "name": "Consórcio Intermunicipal de Desenvolvimento Econômico, Social e Ambiental do Araguaia",
+      "acronym": "CIDESAA",
+      "source": "https://amm.diariomunicipal.org/publicacao/1921817/"
+    },
+    {
+      "cnpj": "02575700000130",
+      "uf": "MT",
+      "name": "Consórcio Intermunicipal de Saúde da Região Garças/Araguaia",
+      "acronym": "CISGA",
+      "source": "https://amm.diariomunicipal.org/publicacao/1952424/"
+    },
+    {
+      "cnpj": "02716554000115",
+      "uf": "PB",
+      "name": "Consórcio Intermunicipal de Saúde da Região do Vale do Piancó",
+      "acronym": "CISVAP",
+      "source": "https://camaraibiara.pb.gov.br/images/arquivos/documentos/1753104602.pdf#page=11"
+    },
+    {
+      "cnpj": "07588711000178",
+      "uf": "MT",
+      "name": "Consórcio Intermunicipal de Saúde da Região Centro Norte do Estado de Mato Grosso de Diamantino (CISCN)",
+      "acronym": "CISCN",
+      "source": "https://www.diamantino.mt.gov.br/fotos_downloads/3161.pdf#page=1"
+    },
+    {
+      "cnpj": "09528346000131",
+      "uf": "RJ",
+      "name": "Consórcio Público Multifinalitário do Noroeste",
+      "acronym": "CONSPNOR",
+      "source": "https://www.sjb.rj.gov.br/arquivos/diario_oficial/053_25_do-21032025-ed053.pdf#page=1"
+    },
+    {
+      "cnpj": "18151467000106",
+      "uf": "MG",
+      "name": "Consórcio Público Intermunicipal de Saúde do Triângulo Mineiro",
+      "acronym": "AMVAP SAÚDE",
+      "source": "https://www.diariomunicipal.com.br/amm-mg/materia/E6F22836",
+      "documentId": "f9d3dcdbd51123d245f6ce2e9c59810cea9f4f8c78c05fc52193ab62d4b73fd6",
+      "bodyHash": "21243c08a7de0b427a63f51180c248dd8fd59b9d864f1a36cd08882fc0cc8bc2"
+    },
+    {
+      "cnpj": "09410164000161",
+      "uf": "MT",
+      "name": "Consórcio Intermunicipal de Desenvolvimento Econômico, Social e Ambiental – Norte Araguaia",
+      "acronym": "CIDESA-NA",
+      "source": "https://amm.diariomunicipal.org/publicacao/1924128/",
+      "documentId": "ac59dad56e739c8513ae74f657b313155786cc66567fe7b2c4407bc586e15eef",
+      "bodyHash": "1f0c3b8053ed2482bfb67366df83a53323ac3c5f39f539525413a965802926e3",
+      "published": "2026-10-14"
+    },
+    {
+      "cnpj": "03008926000111",
+      "uf": "ES",
+      "name": "Consórcio Público da Região Norte do Espírito Santo",
+      "acronym": "CIM Norte",
+      "source": "https://www.cimnorte.es.gov.br/wp-content/uploads/2026/07/PUBLICACAO-ATA-04-2021.pdf",
+      "documentId": "e8a5daf6927a35a7f1b6bf5d0fd48708eb1a2d704a1469655374c5080279162e",
+      "bodyHash": "49f50bd112d2969b19329122b809eddb56256fcc304115fd0d2129c65f4fbfc3"
+    },
+    {
+      "cnpj": "41774599000106",
+      "uf": "DF",
+      "name": "Consórcio Nacional de Vacinas das Cidades Brasileiras",
+      "acronym": "CONECTAR",
+      "source": "https://sapl.indaiatuba.sp.leg.br/sapl_documentos/materia/3442.pdf?1790516949.445887",
+      "documentId": "aadee687a51a9f8cdc070b405f8879c0303ae4dfc68782b7b3209e100d2ceed6",
+      "bodyHash": "feb2469de8f3989776491195a028bbf9af3db733753e84812333e9fcf04b6d8f",
+      "actUf": "SP",
+      "scope": "nacional"
+    },
+    {
+      "cnpj": "08920483000154",
+      "uf": "MT",
+      "name": "Consórcio Intermunicipal de Desenvolvimento Sustentável Portal da Amazônia",
+      "acronym": "CIDESPA",
+      "source": "https://amm.diariomunicipal.org/publicacao/1927061/",
+      "documentId": "60bc8640d02a5ddf299bf6af39450bdc103e3ef261f93163b7bc716e08be03df",
+      "bodyHash": "788cc5a57297a7bac5886aa4417f7576e83fd7d326c35f5f61e8529b69944b76",
+      "published": "2026-10-19"
+    }
+  ],
+  "pncp": {
+    "11117243000120": "CONSORCIO INTERMUNICIPAL DE DESENVOLVIMENTO DA INFRAESTRUTURA RODOVIARIA - CIDIR",
+    "01336261000140": "CONSORCIO INTERMUNICIPAL DE SAUDE DO OESTE DE SC",
+    "08061295000118": "CONSORCIO METROPOLITANO DE SAUDE DO PARANA - COMESP",
+    "05238413000122": "CONSORCIO REGIONAL DE SAUDE SUL DE MATO GROSSO",
+    "11592737000167": "CONSORCIO INTERMUNICIPAL DE SAUDE DE UBA E REGIAO - SIMSAUDE",
+    "03273207000128": "CONSORCIO INTERGESTORES PARANA SAUDE",
+    "08051612000115": "CONSORCIO INTERMUNICIPAL DE DESENVOLVIMENTO ECONOMICO, SOCIAL E AMBIENTAL DA REGIAO SUL",
+    "13044206000165": "CONSORCIO PUBLICO DE SAUDE DA MICRORREGIAO DE ICO - CPSMIC",
+    "23019551000100": "CONSORCIO PUBLICO DE SAUDE VALE DO TELES PIRES",
+    "17420047000107": "CONSORCIO DE SAUDE DOS MUNICIPIOS DO OESTE DO PARANA - CONSAMU",
+    "15185079000140": "CONSORCIO INTERMUNICIPAL MULTIFINALITARIO DOS MUNICIPIOS DO OESTE POTIGUAR",
+    "59558305000166": "CONSORCIO INTERFEDERATIVO DE COMPRAS PUBLICAS DO ESTADO DE MATO GROSSO",
+    "01870663000120": "CONSORCIO INTERMUNICIPAL DE SAUDE DO OESTE DE MATO GROSSO",
+    "03455536000190": "CONS. INTERM. DE DESENV. ECON. SOCIAL E MEIO AMB.",
+    "31856345000175": "CONSORCIO INTERMUNICIPAL DE SEGURANCA PUBLICA E DEFESA SOCIAL DE PERNAMBUCO",
+    "19526155000194": "CONSORCIO PUBLICO INTERMUNICIPAL DE DESENVOLVIMENTO SUSTENTAVEL DO TRIANGULO MINEIRO E ALTO PARANAIBA",
+    "08920483000154": "CONSORCIO INTERMUNICIPAL DE DESENVOLVIMENTO SUSTENTAVEL PORTAL DA AMAZONIA",
+    "07770343000184": "CONSORCIO INTERMUNICIPAL DE SAUDE DA REGIAO DO VALE DO GUAPORE",
+    "18151467000106": "CONSORCIO PUBLICO INTERMUNICIPAL DE SAUDE DO TRIANGULO MINEIRO",
+    "09267291000153": "CONSORCIO INTERMUNICIPAL DE TURISMO COSTA VERDE E MAR",
+    "37584276000174": "CIEDEPAR - CONSORCIO INTERMUNICIPAL DE EDUCACAO E ENSINO DO PARANA",
+    "09235065000190": "CONSORCIO INTERMUNICIPAL DE DESENVOLVIMENTO ECONOMICO, SOCIAL E AMBIENTAL - PORTAL DO ARAGUAIA",
+    "03111139000109": "CONSORCIO INTERMUNICIPAL DO MEDIO VALE DO ITAJAI",
+    "07753868000101": "CONSORCIO DE MUNICIPIOS DO AGRESTE E MATA SUL DO ESTADO DE PERNAMBUCO - COMAGSUL",
+    "01990521000104": "CONSORCIO INTERMUNIC.SAUDE MUNIC.MICROREGIAO ALTO R.PARDO",
+    "06346208000143": "CONSORCIO PUBLICO PARA DESENVOLVIMENTO DA MICRO REGIAO DO ALTO PARAOPEBA E VERTENTES - CONDAPAV",
+    "17989386000109": "CONSORCIO PUBLICO INTERMUNICIPAL DE GESTAO DA AMUSEP - PROAMUSEP",
+    "07996239000102": "CONSORCIO INTERMUNICIPAL DE DESENVOLVIMENTO ECONOMICO E SOCIAL DO VALE DO TELES PIRES",
+    "15605955000140": "CONSORCIO PUBLICO REGIONAL DE RESIDUOS SOLIDOS DO SERIDO",
+    "00333678000196": "ASSOCIACAO REGIONAL DE SAUDE DO SUDOESTE",
+    "13791885000136": "CONSORCIO INTERMUNICIPAL DE SAUDE DA AMREC - CISAMREC",
+    "12397803000100": "CONSORCIO INTERMUNICIPAL DE SAUDE DOS MUNICIPIOS DA MICRO REGIAO DO SERIDO ORIENTAL - CIS/AMSO",
+    "03040187000145": "CONSORCIO INTERMUNICIPAL DA APA FEDERAL DO NOROESTE DO PARANA",
+    "00445188000181": "CONSORCIO INTERMUNICIPAL DE SAUDE DO MEDIO PARANAPANEMA",
+    "12120272000104": "CONSORCIO PUBLICO INTERMUNICIPAL DO RIO GRANDE DO NORTE",
+    "01201427000110": "CONSORCIO INTERMUNICIPAL DE SAUDE DA AMERIOS",
+    "04823494000165": "CONSORCIO INTERMUNICIPAL DE SANEAMENTO DO PARANA - CISPAR",
+    "07242772000189": "CONSORCIO INTERMUNICIPAL DE SERVICOS DO VALE DO TAQUARI",
+    "30462323000168": "CONSORCIO INTERMUNICIPAL SAMU CAMPOS GERAIS - CIMSAMU",
+    "54771168000120": "CONSORCIO INTERMUNICIPAL MULTIFINALITARIO DOS MUNICIPIOS DO VALE DO ITAPECERICA - CIMMVI",
+    "08957566000118": "CONSORCIO INTERMUNICIPAL DE DESENVOLVIMENTO ECONOMICO, SOCIAL E AMBIENTAL ARAGUAIA",
+    "09410164000161": "CONSORCIO INTERMUNICIPAL DE DESENVOLVIMENTO ECONOMICO SOCIAL AMBIENTAL 'NORTE ARAGUAIA'",
+    "04805882000113": "CONSORCIO INTERMUNICIPAL DE SAUDE DO ARAGUAIA",
+    "02575700000130": "CONSORCIO INTERMUNICIPAL DE SAUDE DA REGIAO DO GARCAS/ARAGUAIA",
+    "18236606000196": "CONSORCIO INTERMUNICIPAL DA SERRA DA CANASTRA, ALTO SAO FRANCISCO E MEDIO RIO GRANDE - CICANASTRA",
+    "12075748000132": "CONSORCIO INTERFEDERATIVO SANTA CATARINA - CINCATARINA",
+    "05012725000113": "CONSORCIO INTERMUNICIPAL CEMMIL - SANEAMENTO AMBIENTAL",
+    "02716554000115": "CONSORCIO INTERMUNICIPAL DE SAUDE DA REGIAO DO VALE DO PIANCO",
+    "07588711000178": "CONSORCIO INTERMUNICIPAL DE SAUDE DA REGIAO CENTRO-NORTE DE MATO GROSSO",
+    "09237626000190": "CONSORCIO INTERMUNICIPAL DE DESENVOLVIMENTO ECONOMICO SOCIAL E AMBIENTAL DO MEDIO ARAGUAIA - CODEMA",
+    "03008926000111": "CONSORCIO PUBLICO DA REGIAO NORTE DO ESPIRITO SANTO",
+    "95640322000101": "CONSORCIO INT DE SAUDE DA COM DOS M DA REG DE C MOURAO",
+    "41774599000106": "CONECTAR - CONSORCIO NACIONAL DE VACINAS DAS CIDADES BRASILEIRAS",
+    "11636961000103": "CONSORCIO INTERMUNICIPAL DE SAUDE DA REDE DE URGENCIA DO NORTE DE MINAS",
+    "58151580000106": "CONSORCIO INTERMUNICIPAL GRANDE ABC",
+    "10393006000120": "CONSORCIO REGIONAL DE PROMOCAO DA CIDADANIA - MULHERES DAS GERAIS",
+    "09528346000131": "CONSORCIO DE SAUDE PUBLICA DO NOROESTE",
+    "19904298000192": "CONSORCIO INTERMUNICIPAL DO AGRESTE ALAGOANO - CONAGRESTE"
+  }
+}

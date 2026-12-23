@@ -84,7 +84,7 @@ summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid #17634d; ou
 .news-title { display:block;padding:0;border:0;background:none;text-align:left;color:#194e39;font:600 13px/1.5 "Segoe UI",Arial,sans-serif;cursor:pointer; }
 .news-title:hover { text-decoration:underline; }.news-title:focus-visible { outline:2px solid #237658;outline-offset:4px; }
 .news-table .active { background:#f1f7ef; }.news-stage { color:#4d6556!important; }
-.news-actions { display:flex;gap:20px;align-items:center; }.news-actions a { text-decoration:none; }
+.news-actions { display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center; }.news-actions a { text-decoration:none; }
 .deck-filters { display:flex;flex-wrap:wrap;gap:8px; }
 .deck-filters > .search-wrap { flex:1;min-width:240px; }
 .deck-filters > .select-wrap { min-height:44px;padding:8px 10px;min-width:165px; }

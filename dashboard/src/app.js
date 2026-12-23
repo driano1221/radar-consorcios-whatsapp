@@ -3,7 +3,7 @@ import { buildResults } from './results-model.mjs?v=cadastro20261212';
 import { recoveredSourcesView } from './recovery-view.mjs';
 import { primaryEvidenceView } from './primary-evidence-view.mjs';
 import {fetchSnapshot,hydrateTable} from './snapshot-loader.mjs';
-import {newsRecord,isQueuedForDelivery} from './news-view.mjs?v=trincheira20261223';
+import {newsRecord,isQueuedForDelivery} from './news-view.mjs?v=historico20261223';
 
 const $ = (selector) => document.querySelector(selector);
 const state = { data: null, view: 'overview', selectedItem: '', selectedOverviewItem: '', limit: 40,
@@ -110,6 +110,10 @@ function readableReason(item) {
   if (/ata de pre[cç]os|contrata[cç][aã]o/i.test(item.reason)) return 'Trata de uma compra ou contratação, não de entrada de município no consórcio.';
   return 'O texto não mostrou um acontecimento sobre consórcios que deva entrar na lista principal.';
 }
+function identityTerms(item) {
+  const id=item.metadata?.identity;
+  return [item.metadata?.consortium?.value,id?.cnpj,formatCnpj(id?.cnpj),id?.acronym,...(id?.names || [])].join(' ');
+}
 function deckItems() {
   const query = $('#deck-search').value.toLocaleLowerCase('pt-BR').trim();
   const filter = $('#deck-filter').value;
@@ -118,7 +122,7 @@ function deckItems() {
     filter==='delivery' && isQueuedForDelivery(item) ||
     pendingKinds.some((kind) => kind.key === filter && kind.matches(item))) &&
     (!category || item.categoryFamily === category) &&
-    (!query || [item.title, item.source, item.stage, item.category,
+    (!query || [identityTerms(item),item.title, item.source, item.stage, item.category,
       item.links.map((link) => link.name).join(' '),item.metadata?.consortium.value,item.metadata?.uf.value,item.metadata?.municipality.value,item.uf,item.municipality,
       Object.values(item.editorialReview?.facts||{}).join(' ')].join(' ').toLocaleLowerCase('pt-BR').includes(query)));
 }
@@ -453,11 +457,26 @@ function renderDetailedRecord(item, target) {
       if(field.basis?.startsWith('https://')) technical.append(link('Documento da identidade',field.basis));
       else if(field.basis) technical.append(node('small','',field.basis));
     }
+    if(meta.identity){
+      const id=meta.identity;
+      technical.append(label('Vínculo cadastral'),node('p','detail-copy',
+        [id.cnpj && formatCnpj(id.cnpj),id.acronym,id.status].filter(Boolean).join(' · ')));
+      if(id.names?.length) technical.append(label('Nomes e siglas observados nesse CNPJ'),
+        node('p','detail-copy',id.names.join(' · ')),
+        link('Consultar datas e fontes no histórico (CSV)',new URL('./historico-consorcios.csv',document.baseURI).href));
+      if(id.registryUf && id.registryUf!==meta.uf.value)
+        technical.append(node('p','detail-copy','UF cadastral '+id.registryUf+' · UF do ato '+meta.uf.value));
+      if(id.role) technical.append(node('p','detail-copy',id.role));
+      if(id.reason && id.reason!==id.role) technical.append(node('p','detail-copy',id.reason));
+      if(id.source) technical.append(link([id.kind,id.observed && 'observado em '+id.observed].filter(Boolean).join(' · '),id.source));
+      if(id.check) technical.append(link('Fonte para conferir o vínculo',id.check));
+      if(id.changeSource && !meta.parties?.nameSource) technical.append(link('Documento da mudança de nome',id.changeSource));
+    }
     if(meta.parties){
       const party=meta.parties;
       technical.append(label('Partes no ato'),node('p','detail-copy',party.role ||
         [party.city+' ('+party.cityRole+')',party.name+' ('+party.entityRole+')'].join(' · ')));
-      if(party.cnpj) technical.append(node('p','detail-copy','CNPJ '+party.cnpj+' · '+party.acronym));
+      if(party.cnpj && !meta.identity) technical.append(node('p','detail-copy','CNPJ '+party.cnpj+' · '+party.acronym));
       if(party.reference) technical.append(link('Conferir identificação na fonte complementar',party.reference));
       for(const [key,title] of [['beneficiario','Município beneficiário'],['executor','Município executor'],['sede','Sede do consórcio']]){
         if(party.territory?.[key]) technical.append(node('p','detail-copy',title+' · '+party.territory[key]));
@@ -576,7 +595,7 @@ function filteredFeed() {
     if (filter === 'sent' && !item.sentAt) return false;
     if (filter === 'pending' && !needsAttention(item)) return false;
     if (filter === 'incomplete' && (!needsAttention(item) || item.contentQuality === 'trecho_disponivel' || item.pdfEvidence?.length || hasRecoveredFullText(item))) return false;
-    return !query || [item.title, item.stage, item.source, item.category,
+    return !query || [identityTerms(item),item.title, item.stage, item.source, item.category,
       item.links.map((row) => row.name).join(' '), Object.values(item.editorialReview?.facts || {}).join(' ')]
       .join(' ').toLocaleLowerCase('pt-BR').includes(query);
   });

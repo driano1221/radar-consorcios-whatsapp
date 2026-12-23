@@ -1,6 +1,7 @@
 // Production-like flags without live collection/dispatch or secrets. Negative
 // guard tests can invoke the weekly CLI, which must abort before connecting.
 import assert from 'node:assert/strict';
+import identityAudit from '../config/confirmed-identity-audit.json' with {type:'json'};
 import baseline from '../config/confirmed-baseline-20261223.json' with {type:'json'};
 import {compareConfirmations} from '../src/lib/publication-regression.mjs';
 import {loadPublicationIndex,screenWeeklyState,publicationBlock} from '../src/lib/publication-index.mjs';
@@ -47,6 +48,20 @@ const regressions=compareConfirmations([...publications.values()].map(entry=>ent
 await writeFile(out+'/confirmed-regressions.json',JSON.stringify({reference:Object.keys(baseline).length,regressions},null,2));
 console.log('[trincheira] %d confirmações de referência, %d reaberturas.',Object.keys(baseline).length,regressions.length);
 assert.ok(regressions.every(change=>change.justified),'Perda de confirmação sem justificativa. Conferir confirmed-regressions.json.');
+// Baseline cadastral por ato. Uma mudança da prova não autoriza copiar
+// a inscrição antiga. O relatório indica o que precisa ser revalidado.
+const identityResults=Object.entries(identityAudit).map(([id,ref])=>{
+  const result=publications.get(id)?.record.metadata?.identity;
+  const changed=ref.expected ? result?.cnpj!==ref.expected :
+    Boolean(result?.cnpj || !result?.reason);
+  return {id,expected:ref.expected,cnpj:result?.cnpj,status:result?.status,
+    reason:result?.reason,source:result?.source || result?.check,changed};
+});
+await writeFile(out+'/confirmed-identity-audit.json',JSON.stringify(identityResults,null,2));
+const changed=identityResults.filter(entry=>entry.changed);
+console.log('[cadastro] %d atos, %d CNPJs preenchidos, %d alterações.',identityResults.length,
+  identityResults.filter(entry=>entry.cnpj).length,changed.length);
+assert.equal(changed.length,0,'Conferir alteração de prova ou vínculo em confirmed-identity-audit.json.');
 const previews=[];
 for(const time of ['2026-10-24T12:00:00Z','2026-10-24T15:00:00Z']){
   const window=weeklyWindow(new Date(time));

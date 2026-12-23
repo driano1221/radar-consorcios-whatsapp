@@ -1,0 +1,901 @@
+{
+  "d2a499707e4c38b345567b512a76cff88beee1c1a6870ef3e404ddabc421e844": {
+    "proof": "62f1195a7afb9363696374c33a6dcf5262ce4f8cb44e941ced6a2700c09f512c",
+    "role": "instrumento",
+    "bodyHash": "119c90f80e723051c2f044c338fa26c2277b2de7597bfee27cbe66bcf2c46085",
+    "expected": "11117243000120"
+  },
+  "a6586f75e34dbf03f48e9bdfb8aada530ec822f3833e03049969e1001fddd4a1": {
+    "proof": "1c671121495df1f769a065c19e54b8fdece65e9c04bdeeb831745826c00a49b2",
+    "role": "rateio",
+    "bodyHash": "2851981bc0157deb380461323818b13a21965acda71eaa981de7d425e6896886",
+    "expected": "01336261000140"
+  },
+  "b5d0d1cf1d6941742e6bb99e7c3cb7d26582f66d55a72b3a46173ed5e8e8e612": {
+    "proof": "b91e28cdc2ee73ff9a5f434de23ed43831f6d0f781e1993422b742ae9920cf7c",
+    "role": "norma",
+    "bodyHash": "9edf3cff30503fc6b2df9fc3f39431c8f0706cbe7fbc555e3936446e99290ab2",
+    "expected": "08061295000118"
+  },
+  "ac62ad59499414cf1f46d18516d097c09b26b837b28ac37000fbc31b6516e4d6": {
+    "proof": "9ab07735577944d6024053fba238149bc6aa85b77f23407ba79a0eab4a35bfb4",
+    "role": "rateio",
+    "bodyHash": "60f200715e86fcf85aee16a111892888707af5a8df8b1019734a655cbc45a109",
+    "expected": "05238413000122"
+  },
+  "227655a2870cc8f2cc960f42ed708184951a814edd9b060f43ff87537678692e": {
+    "proof": "28aac0ffd0946f369bf19555987605b5b97af4efbccc172e5fde2d49e03d13d2",
+    "role": "rateio",
+    "bodyHash": "4b7cce5166c40663dbb16179659741f362e8e92dd6926261488caf8606ea062c",
+    "expected": "11592737000167"
+  },
+  "7966e806530b5b0204adf4f1ea9c2f2129c97fd53476f71be19bb6570b09144c": {
+    "proof": "1eb0ae98d6fea610323ad7355fd8ba7c563879ca1a36d462b62eb4d9a80b055e",
+    "role": "rateio",
+    "expected": "01336261000140"
+  },
+  "681fa6e56172684fb73376d9b021c0c82f62ce0b40e4da48382325a40ae12757": {
+    "proof": "03471ab8a82248e98b17a377ec146f74450c3db5ff5b861696cac01d69869ff2",
+    "role": "instrumento",
+    "bodyHash": "da0b50c598a287d898dc8040fb522c8caa30381c153caf1c3cd9c84d6d8915dd",
+    "expected": "03273207000128"
+  },
+  "5093b0be153744a5dd9c52448cbb03f693e03d2dfb4f266ebf770e730812e49a": {
+    "proof": "81b2f1b69e5fbcda3710afe855869e7967819a4baa0c5efbf00cbbce2befeadc",
+    "role": "instrumento",
+    "bodyHash": "dd301d05819950d41cfccee6364b1c4fdefc8e884040246463dadc7e422b2da5",
+    "expected": "08051612000115"
+  },
+  "3f57d6dac134f0972705fd45b190ca5995fcb3aeaf0666f192cecb342ddee87a": {
+    "proof": "4c1073fb8f2e5b15ce997c35e065254d0bfbd88b8999862f7ebdd8b5f224f9eb",
+    "role": "norma",
+    "bodyHash": "d5a1407baae6004b9088c0379fbcb9542a87bac5eb4daca0f4a5bcdb20ff63b6",
+    "expected": "13044206000165"
+  },
+  "d07c491c03a251ac1e5550675b1917322efd353656cbd6e4d81e4c4bd08206bb": {
+    "proof": "4b7d2b7c5a94b6f258ddb3e6a81185063e18196a1e6c9a5d594fd3fb67aa83cf",
+    "role": "rateio",
+    "bodyHash": "1069990d9f86df333314e52a9adff73c10669ec34a5d7e3d2895f6192d502b7e",
+    "expected": "23019551000100"
+  },
+  "85ba04a8e2381baa6371e213ecc142db1d049238774ee49508206d1ad2b9524e": {
+    "proof": "cbf47d70f9a8abee0519b152d327bf5cf357763b0651618ab4d0a27a5b950705",
+    "role": "institucional",
+    "bodyHash": "5193bf80518886f453b57ef48132891901c4022c5d72c50f07cd3ba48fb38f70",
+    "expected": "17420047000107"
+  },
+  "2e0c55771c55bb97d68b7720d9ac3889a43f4d67112f70fef569c6d9683710e7": {
+    "proof": "0bf8965ffd014250f841a9dba9cad436bc59b6523f4304fff227d87f853a3244",
+    "role": "institucional",
+    "bodyHash": "0baed638db93b7b5f746a9ed95ce04525161ae239240cc1f3df363cd8d0438de",
+    "expected": "17420047000107"
+  },
+  "3e7957bfba03a0d19f36cbdc75ccfac562d5be87f6d3e1e0c78098739588425a": {
+    "proof": "d7979f4f337e054825752f53fafe54d22912359385b268257e549e3c175bca9f",
+    "role": "institucional",
+    "bodyHash": "c061a1967de69f1a2be5447013fcb00e1e181db12219683592a7c94c42e0e9e9",
+    "expected": "17420047000107"
+  },
+  "a63902b81d52cddae9ada9c6498afe9d78f037c4686504e3152d898dc472f144": {
+    "proof": "2ba7bedcb8e7f485877741d0d5f8e8dd7b42acccc04754b1e01244255b498626",
+    "role": "institucional",
+    "bodyHash": "c9f95705457f73d9be14a491eaee47a4c3d1c973e0829a2ba4a942367a87fff2",
+    "expected": "17420047000107"
+  },
+  "358d180284731b6d133fa7bbb3dc5ebbab988640f13f6a46d57114bf1add7dc5": {
+    "proof": "30ba948b3cdf3c3e98809ddc7d4e852a5ec5f26c0c92101cb8f2c3b565c4e5b5",
+    "role": "rateio",
+    "bodyHash": "c9bc7407d7bc95399b124507f66b21d7eed72ee58f6c613eecd3bec465b8da62",
+    "expected": "15185079000140"
+  },
+  "9a2a59d01a1f1121be4799638e1d229af77ce3eafd4522b70fe466aa20458f50": {
+    "proof": "e93474e60d36548e64fa24c0341edd9725886101ec31181b5e29d43edc5586da",
+    "role": "autorizacao",
+    "bodyHash": "8de44f2fef67e450f0e70b5b10edb9eb0188a908a4f599fde84907f3aca6e785",
+    "expected": "59558305000166"
+  },
+  "2188004f2869bcef52665d4d483de6eae4b985af71ce119dcb009eafe4c76ea5": {
+    "proof": "b3d7652eba56b0798296c84c3c890566d38cb99960ff833d633ffc1b161a586c",
+    "role": "institucional",
+    "bodyHash": "b2e64754103a9a9318cd1f1e7dbd5b1088137a3cbaf4053325336c0fc4ba3b0d",
+    "expected": "17420047000107"
+  },
+  "6d05a43b8613b1e071e6fa436d61e66514acb9284c29207022c674609420faec": {
+    "proof": "c0a824a5b73ab4499ed9147c956b1d0e5653710e788428f54ba1fc35f1a90f8b",
+    "role": "rateio",
+    "bodyHash": "4e9c16b2b23287c7630698e5fc91fa36d6d852df8c665b975aeb3dfa5b905b1e",
+    "expected": "01870663000120"
+  },
+  "6bccd1bae84aeb3993447580bb05d6730afb437fe85d01a14da909c35a3f3913": {
+    "proof": "ba920bd66034bf499344ac36fffeb8589d7c31a80f1333f2a580cb0fac26e188",
+    "role": "norma",
+    "bodyHash": "0f775a60522d4bd7000a5651b0f2d1e481175fd625e29b6c7ba4b868a6aa7026",
+    "expected": "03455536000190"
+  },
+  "0c722db8c56cc655b4477a3b13eeefb4d787ba68663479f9aba6eb04a5077223": {
+    "proof": "b6ed9797115f41607c8f0a2d0d6713ce9c6787d4a661d0be75b2298013a9c3fa",
+    "role": "instrumento",
+    "bodyHash": "35e628e149159c5a8bc5851087fa3c7fd64606fba3e3fbb766df14b8107a77af",
+    "expected": "03273207000128"
+  },
+  "93867491c39f335d35d92ef10e60e1c9846d86a9e0118d428a7c607953d514e9": {
+    "proof": "87e25e051e3f5dd0e801158a72e9e0382fc8688a29c1493196255fdcdffab0ca",
+    "role": "rateio",
+    "bodyHash": "f3079ffc059cb4dacd5b27bc7f056bce829b87ddf5b52e91dd624cada7c7c974",
+    "expected": "11592737000167"
+  },
+  "f92afdcaee353e28012b91d2d10731b3e24f92e697367cc4cc2344bfa8106148": {
+    "proof": "795d886f778e6468f2ea9f317d499a342d4eeddf115ff4aa77e7e19c22a5f99e",
+    "role": "instrumento",
+    "bodyHash": "a97b6ceb96c5eab79ea3b980a5729e35bc54cb1c490b76758538636d99b30954",
+    "expected": "03273207000128"
+  },
+  "e876bf6429a66b5097038ccb22f866c57526ec32b8bc9aed9d96da7358e73160": {
+    "proof": "dfcf94f6303ffa885c1d9cc4d1c815e2b1038cef14a6528e23016c480a91b48d",
+    "role": "institucional",
+    "bodyHash": "11b4c5733f9b42c797c01eff3bca66509ccb879193de22d651140099fb05318c",
+    "expected": "17420047000107"
+  },
+  "ef6b8c65ffe917bc81c71f6ad7e106f3ae7e3acbde47abdb28fd0999e65f1d96": {
+    "proof": "48aef67a72ec726306bd1dce762ed9556a6199ce2139a9a07bb0d24a2ddf26d6",
+    "role": "norma",
+    "bodyHash": "d3f207aaaf7ec24c83d0c7dd8f5f0a17136d6b03ff1dcf39797fe40dacaaf83b",
+    "expected": "03455536000190"
+  },
+  "15a168a1dfe66c4b1828083c6f6379d4fa025933c6881ef15374a8c2948438df": {
+    "proof": "58f573b4bd5157a017c445b4901c39ffc7368b23b2a96cd033802216d49a4a60",
+    "role": "institucional",
+    "bodyHash": "277f17b30e7939f3e1117c385ad3b353f66b34e0849d0789bc6f3ae2089fc973",
+    "expected": "17420047000107"
+  },
+  "25a8c93f0a18e53bd84a2e2b2c6dc6c000c0946a7291a8785643bee99ed4122e": {
+    "proof": "91969780a07e1ca236a20ef8ecdd89a3fbce420363158d2025bdeaa293dfb414",
+    "role": "instrumento",
+    "bodyHash": "b010d0a978c85ac2d3cbb51a8addebddd5ae448925614edfc96510c28dbd0283",
+    "expected": "03273207000128"
+  },
+  "3e95d877f37b17531b1dc30ab5aa77c3cbfd3fc3975147bbb95d5921787fd252": {
+    "proof": "2cb20407568ab1694833e0e7f106f7d04759c1efba006b73e92a730b651ab532",
+    "role": "instrumento",
+    "bodyHash": "b9f889c8f692b829b510590e2ec51ed7d9c4a7e67ff05afde35a42cfd4e8c38f",
+    "expected": "03273207000128"
+  },
+  "4cf7e649a18cd93f6d55cd1d09b37f55e7cfe274e801141bd6ebba6a66f31aff": {
+    "proof": "bd0bc3914d855ff61ab7f86daa54c2739fc038575b2f21461d37f824887cead1",
+    "role": "instrumento",
+    "bodyHash": "6e34499c26e6b6ba709456d755cc281203e0c964fcfa930cbf3aded25befd2f0",
+    "expected": "31856345000175"
+  },
+  "cf08762b42c0b008ab686220b975bf21ab7bef02ac87f23e62607a17a21ce425": {
+    "proof": "627c68c64b27a8de488d2dc59c5d56ae4f7710847e5312f389f46dd1d7b22e5c",
+    "role": "rateio",
+    "bodyHash": "cc2e52e03283f0ac2f24c3dc2600a2d6e525cb7cc1bf44901f5d1627bfbc2754",
+    "expected": "19526155000194"
+  },
+  "2008949fc65dcdf517ec8ead269022c0319e3aa5325f9b28fd79837c3806e032": {
+    "proof": "e6571d3b7679a749f161dac07f974928dc4e04baa3dde73f80b1ea7509b595c8",
+    "role": "instrumento",
+    "bodyHash": "2ca24f3864a77954e14322f4989a14542c7f1689a89eb6cdd067690c749987ec",
+    "expected": "03273207000128"
+  },
+  "20449c762e72dfad5a95e2359ce7329d5fbd8814bade895fe5c7c4ac545b17fb": {
+    "proof": "818537eaba19f5e7101066cc7f35073cb76fe2c05310d384c1540d01da3b8301",
+    "role": "instrumento",
+    "bodyHash": "06e29336b32efad261a4608d5e47ce5f5f7cd6c85162319cfa355b2608f26847",
+    "expected": "03273207000128"
+  },
+  "64b98586c6eb8685780d68ed5bd75543b52f75765b3c42dd7403c4e7da9741dc": {
+    "proof": "83e64123a3867012c8984856494bbbe4dca891c876eb9d00a1c2d675928fd022",
+    "role": "rateio",
+    "bodyHash": "2b38c751d4dd4d28f8229143a074cf993291e9782b5bc53563f2903d76627de2",
+    "expected": "11592737000167"
+  },
+  "a4fb9ffc4843253ddabc6f6421bb708aca82dff0c8f6e875b1447d54ee584554": {
+    "proof": "59fb6083f757cde063547683633a007505ae3ee0167ba8281b797f6ea0896d34",
+    "role": "protocolo",
+    "reason": "Conferir inscrição e data de constituição do Geoparque em ato oficial. Só há cadastro secundário e leis de ratificação.",
+    "check": "https://casadosdados.com.br/solucao/cnpj/consorcio-publico-intermunicipal-geoparque-cariri-paraibano-70337059000155",
+    "bodyHash": "6ac7ab361a77578309a6ea1ecd672ae3865a299172aaccfedf09c96177cd51d2"
+  },
+  "b8c8ff772e1ceb6daed212b46a7314d16afbd28fcfc72ed490f0b62061e18339": {
+    "proof": "0e19956423a31d3648cbb8e0e174fab15ad8a6dd66808f3024d8be7986eb1b23",
+    "role": "instrumento",
+    "bodyHash": "8c511d3338f3333b4d8148e2f9b8494d27ab18e0d88f06462ab4ad926b91cb52",
+    "expected": "03273207000128"
+  },
+  "2cbf6809d46994909929606e54d25e435d65ef7dcdd3a3b85d5e3c62aaedfbee": {
+    "proof": "62c8cf20598eaf296c6e316f7a7b6b29ce726e224f12980b47162e21cebb7ba7",
+    "role": "norma",
+    "bodyHash": "fbea63d23a0ae7cd209e8d7344cb6edffb4771e58abc28ed2ae21034db86e472",
+    "expected": "08920483000154"
+  },
+  "0d36084e44a715a6ec767fd001e84c9d37d0e26d57bb30155c6d9d5d8fc5161a": {
+    "proof": "ad8827f9f0d441dcf8fb0cc602a896d0ab2ab806f4aecb8124b8809709a8c18b",
+    "role": "rateio",
+    "bodyHash": "08d287404f21c5c2e5f360f7db4ac613a9cfb5cd147ced5b4559088d1d8b6651",
+    "expected": "07770343000184"
+  },
+  "67f640796c75ccf36b74c7418d7d24a4b3b9cee744d4239887c6a17e1cd151cb": {
+    "proof": "cfd4e3787a4dbc016cf79112f1025200a874521d4df16f2535394be69fb4586b",
+    "role": "rateio",
+    "bodyHash": "ef751eae1e1dbfd192e226a9b68e931f8b82e6d2da388101fd66540d00c3e578",
+    "expected": "07770343000184"
+  },
+  "1d3d9f0c5f71a6e3eca127c57575fbad45deabafc991f3748d5339a1134f8de0": {
+    "proof": "ebf6ac5f8e8e748a511afde514a725835b6e69cc538efeb9b201c5fe97fd8bd2",
+    "role": "instrumento",
+    "bodyHash": "1d4f2385a20003db1ea5f8fda84bd61f0b4403b1986873fda8e80163031fc56b",
+    "expected": "03273207000128"
+  },
+  "d7bafc7eb9622b74d20dc2b995ccf7b8f4c68d6a9fa9d59a42975be5a8418639": {
+    "proof": "8df58788be0f03d9db58f50099424c4888ce8930c6af65dec1c48d301de5aa7f",
+    "role": "rateio",
+    "bodyHash": "e1b6ffa42729193ee864fb207e5b53b4135ec895d2c4ccff21b049a9ad4450bd",
+    "expected": "07770343000184"
+  },
+  "f27b0097a317acab60f1f3954122a61bb9c3955187a26216ff7d74231df2306b": {
+    "proof": "627622c4454919f9236f5a45d28e28df11cec9bcb0d6ca30ef9e003b1ef598d5",
+    "role": "norma",
+    "bodyHash": "2896a060b5dcc65b1f7dfa457f6210fe25c80e45badfbabaf81a35bbfc7ebd82",
+    "expected": "08920483000154"
+  },
+  "3581df7c3d357d1041c0a6e141c91ccd76d50121400c2557b1c1e0d24bc5e681": {
+    "proof": "15deba3bb5d85ba6f697e8b3e0136b860d35381251e1f39d94671c54f9cce7b7",
+    "role": "instrumento",
+    "bodyHash": "26cffd15a3805d8ec21b0d099bd61ec505ed77f9cafb1e443ad58996e6eb5a1f",
+    "expected": "11117243000120"
+  },
+  "5b01e0d3d69494762eeba866476116db4d49d93fbb33d45914bc746eed18b6b1": {
+    "proof": "aae82f95569c8f0988114b3224a7c6a45b7e432244d188d071cb3c689ade230b",
+    "role": "rateio",
+    "bodyHash": "d5a340bfd0177d7b90336f98c2f8554a1401c7afacd87301b4319869964b62ba",
+    "expected": "18151467000106"
+  },
+  "360a2c4e154a397c8a55b2d62a7e09dedcf3cd9cf704d4092e3e9f5b9a2503db": {
+    "proof": "daffa40d783808f9ab34a2d8968c39f4e94deb12d4e0b269a0ce59bbc113d301",
+    "role": "instrumento",
+    "bodyHash": "9bed0da6fccf3a22b1db22d5a9e58703bb3f5b325094579bb89bf76bf4db13e2",
+    "expected": "03273207000128"
+  },
+  "83c4ddaa890404e967ba7110511ec26cd9eb485e8f7cdb125fcfe398633f2d38": {
+    "proof": "94756f50ec09d6a0600c1a0d06136456fea28007edb41480bc447947d37f7731",
+    "role": "institucional",
+    "bodyHash": "873070b9fdaf10671ce9c863615877eeb4cf7cf5bce3101952f9a998ade56f21",
+    "expected": "19526155000194"
+  },
+  "d5f4383e77b8601825c4602a2f6a59ac0e70721b9d1b456533cea28b7c3568d3": {
+    "proof": "528c80a3ffd10ba157e473cd47241ea1239085479ad5397ffef70e4359901189",
+    "role": "norma",
+    "bodyHash": "c9fea9c6ff99e3a1f7be944dd7d12548523bd542b39a50a675de737e91e9cd7b",
+    "expected": "09267291000153"
+  },
+  "58d9dd4b369773514bbfd4e483bd1876fd6413131f1388a8f5344d04a030f7b3": {
+    "proof": "8cde0d462aaff1f68b4c89442d93abbea2dffa1085a02086dc381f1e464150f6",
+    "role": "rateio",
+    "bodyHash": "412d307ed771eadea3fa42451c6e90b54ce113adbd5c98c5ec42287d7846e4c0",
+    "expected": "23019551000100"
+  },
+  "c9c109a65c3b1b89542e4ce3840cc37149dbf0df67ac5815d2b07d3116d2e945": {
+    "proof": "4d1158698b43016b8485213e5e65cb42e7fc93b91c3aabfd831bc574bbe86b2b",
+    "role": "norma",
+    "bodyHash": "5255be68ea311b843c64e0ef5ca81ecf4b6268c502277352140c14f2e609e733",
+    "expected": "08920483000154"
+  },
+  "2dc76e59c6f48079eb90f497d920c8852bdaa6e699d22105d1ae966882f55353": {
+    "proof": "a1d284b27569719b7af4cbda2900c908b2013d0676a757695ba8416718c1e272",
+    "role": "institucional",
+    "bodyHash": "a84a58e284aca5dad35690e2dbd18a3800933ef38e4f5e7506cd9b0be0279663",
+    "expected": "17420047000107"
+  },
+  "9f58c906e51c61f595b0314b177ae518fb6db3151222193edcb0e36ce33e0045": {
+    "proof": "ee36cbdd8e3313bfe5f8b133724ee645e3c1add2273e3b25e41751aac0ea4a9e",
+    "role": "instrumento",
+    "bodyHash": "572739a4bcf646350afeaafc9bb091acf92a95cc40ba948408c99afbda4e313d",
+    "expected": "11117243000120"
+  },
+  "2f1de46467b6820abd27a9089d51528965119885537abe54033271b6fa9a26b2": {
+    "proof": "e94517255652caa32d1a68e387c8441376945ecab8625dd8b9797596e8a01b27",
+    "role": "instrumento",
+    "bodyHash": "572739a4bcf646350afeaafc9bb091acf92a95cc40ba948408c99afbda4e313d",
+    "expected": "11117243000120"
+  },
+  "1058d62f996c8879ad7c66bb5446e37bf9b61f79941d75ebc26cf3845961a7a7": {
+    "proof": "a26e8fa23f4750ceb7273c29f6ec5f814c95ee8497dc9d6d3297f00d7298278b",
+    "role": "norma",
+    "bodyHash": "25db64110ccaa6ca9e0b630625fa4bfa25b4c02b65a3827673ee7c03f54c2664",
+    "expected": "42421467000155"
+  },
+  "6d5c7767f66c16f6a52831515e4a57e35713d6fd165f6bf1a06709ad3f48db10": {
+    "proof": "6e538214e6344a4e3fbb071871b41ddf397d7be7a4b28519aab6aa48af294c9d",
+    "role": "institucional",
+    "bodyHash": "671dcc2c469f96b3e501004aa40c0fa8ecc256a099b4ba558d2db5e1698c7ed6",
+    "expected": "17420047000107"
+  },
+  "c63893886ee83e4ec7e93043acfd3a01b6e0c137ff5b32eb3cb39352696382aa": {
+    "proof": "51751d56a64114be38e2ff6bdcec0d0673710a8eedfdfd255d664edadfc48004",
+    "role": "rateio",
+    "bodyHash": "6a7e5d27d3e05413f4360573d4c2ca9f512f39b144e8c2eceef81494ee9ba89b",
+    "expected": "23019551000100"
+  },
+  "21395e1871d4ac3430864544f4d54a424c7c901b7983beb4ced8bde0c3322d8a": {
+    "proof": "120e4c812b69b0ed3efeb8bdcad225aeb656d826bad199745e7deea34f15d01b",
+    "role": "instrumento",
+    "bodyHash": "791aa799f87270f5e61e0025361ddf31b01b67e9103646c29930974970a2c358",
+    "expected": "03273207000128"
+  },
+  "3cd4dc426c8a4edbbff6850691b4d2c92099b96da99b1f316a90cb3bf82416d5": {
+    "proof": "c6a20bd6a0de5dbe4a345ffffd32c6a0602e0cdfe6691edaa7bd6648692efcf3",
+    "role": "instrumento",
+    "bodyHash": "3a4f694f10527e69262d73c22d56035b6dfc68fc425dfd2efdd14bb734ba75e4",
+    "expected": "03273207000128"
+  },
+  "7b5efa109f5f16deef30f795ac55b4026aa19b3362b1557c9c632fe13ad81993": {
+    "proof": "b9f1bfdf45b5307cb88ff112007ef0fcd5863918bf889503f1bc1f9b226d3523",
+    "role": "institucional",
+    "bodyHash": "c4e8d85b9b9f71bef1d723a72933404b7e597b107ba0500701e13c1a2b19da61",
+    "expected": "17420047000107"
+  },
+  "8936b2e8cfe0e11ca782ede808ee3a4465a0139ab3e2980b504cf66d70899874": {
+    "proof": "b53a7259dc0a46d441ce71b11a5d4f427473d558ca471648ced5df9a54151f05",
+    "role": "norma",
+    "bodyHash": "397e24e9d7f6d389ff88a06c5d96bc9c79d6eb275d12b25fbb00b84fa9cafb47",
+    "expected": "08061295000118"
+  },
+  "c60448fc9ee4c5d68a08b42e3feef6bbe4f25841cee0e3308ee5b36a05d79875": {
+    "proof": "f3c97b6afa5e0ff6a03462b288075f1d3c2ea3a4e739d53fd73e1642edcbd71c",
+    "role": "autorizacao",
+    "bodyHash": "b7d87d1bcff3e3e9bd84428654536492dab184b681f053ff2a7d1a14390d5494",
+    "expected": "19526155000194"
+  },
+  "5079c6b745d437445a0b3a15b65a3edd47c4157b16e7314bc9f73572f9b0ca94": {
+    "proof": "097d21ae308e46fef88f99fd5d95d1bf717ec94d1b9e91d11310047993e81cb9",
+    "role": "instrumento",
+    "bodyHash": "3e55a0f5052337152a017f0428c5e3054acf64331706de476c6102e8e9dd198e",
+    "expected": "03273207000128"
+  },
+  "7c98ef8afdec009fd823752452e2a3f2bcb655a8de3266f847e4831d2c7b7501": {
+    "proof": "5a2e49b4156515c722e824a2f811d0fc90fa857b0ade0a00c1ef0417e4a1aa91",
+    "role": "instrumento",
+    "bodyHash": "85a20bbae320485a934121761137ce04b6954033a4ccd3079d37a77a80b2de23",
+    "expected": "03273207000128"
+  },
+  "9ab82e5d25eec4184699fbd57ebd9f11ba27a88eeef2db5808e17f23f16d2a65": {
+    "proof": "0b87a1c6ca5f49e2965dbe276f534110716b0600dae8780afb32b1374153ad14",
+    "role": "institucional",
+    "bodyHash": "01ef91aefca0c0faa1bbc12f935a1c37c265a8caf2a7fa8b826ff1ad7c59a733",
+    "expected": "01336261000140"
+  },
+  "b16d3bc88636d0d78799085c4df20b95a4473ce78e1691a1aa0809a97cd1416d": {
+    "proof": "f4b55c3ee5f7349cd33ebee974d75a72ecd47bac277e57e9993dcb709e83f7e6",
+    "role": "norma",
+    "bodyHash": "15b93ab968e3eb25313c7ecddc049223314b9d096528050d552c7a14b579a23d",
+    "expected": "18151467000106"
+  },
+  "849ee993f519443d3448f5012b3c3c7c2e4b10518662e399e6e5bb282fd9b500": {
+    "proof": "08daccf39cce93615e25ff72f17510dc08c2c6f9ba56e28f1c25f7a21347bbf6",
+    "role": "norma",
+    "bodyHash": "e404731ac96bf0131fb716e9fde8faaaa92fe007da1c60c0e09a5420b7c3dcbb",
+    "expected": "08061295000118"
+  },
+  "1a1bb92451bbbea59f03f564a3eece7434f99a6e79c814b34238800aec3cfb0f": {
+    "proof": "0934a04890e94a2a457f52b4febdfe99cbe4cf0d4be7a086ad4b031e82fe9f15",
+    "role": "norma",
+    "bodyHash": "86cc4e55565b44ad97f9a583583abd733f7cde04e7fa4f8ef1ea33786f924297",
+    "expected": "08061295000118"
+  },
+  "7fe8c5feef0819f0eb0dfb10a4e237d7d3ed0b38d4f59425f888aabed2a77b92": {
+    "proof": "7bfe12e871837e9937925d1a15aad21d4f2bd26c18940ad6e56d46e550cd79d8",
+    "role": "subscricao",
+    "reason": "Obter registro do próprio CONCLIMA. O protocolo não prova a inscrição da entidade nacional.",
+    "check": "https://conclima.org.br/historia/",
+    "bodyHash": "ac37b9b0f61e5911c8ca8e4992257a27c9c6fe55d971c74f7375357c90d1db08"
+  },
+  "27d111172320318b88d3bcd796e2f16f6908706d549eb82d6820d2a14bcf0618": {
+    "proof": "18270195f492220615397bb1d615f87cfdee97431d4ad13675a5412ed1921d0c",
+    "role": "instrumento",
+    "bodyHash": "e3cdcd6f14a1fab6ee2529a3e9b8664bbca14f7beb4e84b9fb993f160ea413c7",
+    "expected": "03273207000128"
+  },
+  "6bc3630da64ecc2f5edf533ec3077f682fe28303ead607a6018365b4085db1b0": {
+    "proof": "73f8fa95df7330219ba9f96053b348b7f8999a7bb21b5bfb9e208a9a96e4fe27",
+    "role": "referencia",
+    "bodyHash": "49a584a61bc87bd8efceefb37e483a9f1915959bc89301bf702c8fd8a8ce38ea",
+    "expected": "37584276000174"
+  },
+  "7dfb67c96ae8bffdc35a55bc1ee73f0c0626d4c62b2bdbffaa9579bc752e0720": {
+    "proof": "494bf6f2fe3f6d7c9773af79e1a3a9af0e5ca938545baffc460a32a9eeeac0f7",
+    "role": "instrumento",
+    "bodyHash": "da2a6f38ecee045b2d98296b20a5bcf98803af5eef52a34bf206004e4c279bc8",
+    "expected": "03273207000128"
+  },
+  "18f9bd42582e26658ed3cb3b05e1d8dcacbb284b6ba53ab4cc654e6057271bd2": {
+    "proof": "00708c0f48fcb1af7f53dd46103745b4048874d04506bdafd1dc49ed8e0cebaa",
+    "role": "norma",
+    "bodyHash": "3a63d29d8c8c8a984ead0f7f395b48d5b7758cc09048692e975e2632f490206e",
+    "expected": "09235065000190"
+  },
+  "68036c384c64ba4152db3b299cae87984a8eafcacb313a32bb22235791858171": {
+    "proof": "a652feeb226bcfa1f39fe8fb59caf5df3536dfeb9f13246c959bddeaf227b4c1",
+    "role": "norma",
+    "bodyHash": "9b441cfb533152dbf69a772a087cced93d6352756fd586b640365f8613d8030f",
+    "expected": "09235065000190"
+  },
+  "2dd003745cc586a0c1c8a3726413e003c71e43e77bf4e09e5c4fa609156e2985": {
+    "proof": "298d5d09ec852c61f0d37fa6f29dd9f63d685eef0072dd40e2109ff6baa45d69",
+    "role": "rateio",
+    "bodyHash": "bfb822f539fb04a515a51a271b645660dde48dfaa35b0742674801e1220c2e1b",
+    "expected": "05238413000122"
+  },
+  "b71ae540862aeba248ac44e149171f2685e01094ca6a268cfd492b29b938da65": {
+    "proof": "a3302ba14cd7aaa1929aab40152366aa3bbf5787e97135a6e32368d369638ca5",
+    "role": "norma",
+    "bodyHash": "a66c217e3f52cee3ebaf11c743354ea5e251fedff1949cb468cbd9e8c06b4ae4",
+    "expected": "09235065000190"
+  },
+  "77b084ce5090d59be4697579c74f0d99146af93a82aa61a2e2ca7a3432b9bd25": {
+    "proof": "320a26384ee56956c3b8aaed1b034d74bd8f7b9902267f200cede20c900ae3c1",
+    "role": "norma",
+    "bodyHash": "ea56b19f7130d8e5bb3454d34a8ebe670361a298bd3022f0b3c372644cc8d833",
+    "expected": "08061295000118"
+  },
+  "95651f987a43ea09d963d12f73654e9130023ee7abb6312d6d898fd0abb078ba": {
+    "proof": "6c5dd093e046c45cf5bf0d57e46cc99d838fc0f1c4e1ea58db200f7181767761",
+    "role": "instrumento",
+    "bodyHash": "5f610dd0980504bcf1500f58b30f9cad92a2f0f97bba9f03bfb3c091562a217f",
+    "expected": "03111139000109"
+  },
+  "948ceaaf4053b226369005319896cdbef80079de0b89823dd0648bb347cd0e30": {
+    "proof": "26f1e13644c88e0147f7c081a982965fc581a7e6a6eef9654db6b3485e09fad3",
+    "role": "protocolo",
+    "reason": "Conferir inscrição e data de constituição do Geoparque em ato oficial. Só há cadastro secundário e leis de ratificação.",
+    "check": "https://casadosdados.com.br/solucao/cnpj/consorcio-publico-intermunicipal-geoparque-cariri-paraibano-70337059000155",
+    "bodyHash": "31421f39f4d95b8e590c7d000cf60f1b655f80317d4177f09fc0da511f2f0c5d"
+  },
+  "f49820956c4d5d0864056b1db3bff7691a3eaeedf3652f2892217ca53b597767": {
+    "proof": "37b32ed25623504bc7c189284519db57df25e70be23fce779bf792627042b959",
+    "role": "institucional",
+    "bodyHash": "db7c94a8989fc04d107645d22641cfa248999fa110c41ed752da880d72ec4315",
+    "expected": "07753868000101"
+  },
+  "5bd1b93b5c80f4c3c4b587ea7da6ce0568a43f10bfea5d3f35d14a29ab6002d6": {
+    "proof": "3e7f1812fdb14a767d36dc58dda8337dac7a5e04dc9b5b944106ac9f316c0f20",
+    "role": "norma",
+    "bodyHash": "63d4279fc5a0753eb729063fd88e2b5de4471222e0789d00db757b06a8f93c28",
+    "expected": "01990521000104"
+  },
+  "4a1aa44e36b039ac176ae09bcf2bd59bd89827447fb7efb00387e7af05a49ccc": {
+    "proof": "6d930a18344fc73cf02fff216b63f20bc8829c2892ce2ecd55cc397662488169",
+    "role": "rateio",
+    "bodyHash": "ba1f6a0b5efda219e268033d82cf7677c469504c5dac6abaa1d61ee5aa8043af",
+    "expected": "19526155000194"
+  },
+  "0d2a3796e7b4b2b53745be26b901616207209dfb0a33616e62077a46b3c0fd46": {
+    "proof": "a875760eb4365bb9a4aefc6ae7d9a8f4030b7927cd94eb0ec765bc4db9b84f12",
+    "role": "instrumento",
+    "bodyHash": "27ba5d9723f6c9b32ad2a085847a0f180f05f00333897fc40a7c9e3c65bc80b7",
+    "expected": "06346208000143"
+  },
+  "130726235c10032291c9960059cbd55cdac8f9c3531cc46a456399c991be7d11": {
+    "proof": "b5b6bda6897c30965778f7262b4eb961afec93cdb2ed0c6d0848028f033e6ad8",
+    "role": "instrumento",
+    "bodyHash": "af6bafac7ce42730419d678026fc50adbfdee1e60313238dbcc662268c27c207",
+    "expected": "11117243000120"
+  },
+  "b910e671334f42e189feabf07d2293d39e12da90e651df99ec7b08ce29688697": {
+    "proof": "2d82433e9007f59e1a561fa4694b4ec9316fb96ad8047916628e841ec0c43499",
+    "role": "norma",
+    "bodyHash": "96edb6dd5329fcf65d134b4ec14307dc4faeee132cb940c33d03dad9f9c1a73e",
+    "expected": "09235065000190"
+  },
+  "8f7704792a1b29ef2f1f567b53b8e37d7da66315ced7d1084d8cbc0f690bf15b": {
+    "proof": "6b14502b7c430ebf8aa11861e77e7003cab7c6e408fd618f63bb1c887c604c13",
+    "role": "protocolo",
+    "reason": "Obter registro do próprio CONCLIMA. O protocolo não prova a inscrição da entidade nacional.",
+    "check": "https://conclima.org.br/historia/",
+    "bodyHash": "074fe54507303e930e3d3cb48a864c5f29df356029401d4ec7b54f6c4fa38576"
+  },
+  "5102803d4387b23cb101932433715e402abf3e3c36c561b4907faf4e9d2e8ccc": {
+    "proof": "be7f5c2899805865ffd1fae5259fe0c82635a35c592818fee2f7a22c4c3b6ed2",
+    "role": "instrumento",
+    "bodyHash": "21fb4280064b4e841c73fc6f0cbcc86f5df88b646601ea0d457ef53aca1f42cc",
+    "expected": "03273207000128"
+  },
+  "b9195c61934ef6a857f02dd193ea54ca76374263a241ae5e9dde92c0da65a076": {
+    "proof": "e7faccc672cd24e09ecd7e34fc9d0463b60da1574bcd2cc3c90c443cb692c5c7",
+    "role": "instrumento",
+    "bodyHash": "54b9455bf4872a32213dcbae902d424e3d82be712b76a786489f7f03b0ad067c",
+    "expected": "03273207000128"
+  },
+  "f0ebe9e80e8efd5b9fb254ab3f1149905a7bd96217bf089b18a267fbae997da9": {
+    "proof": "7d17b31cf5df55d5820ab5e6716a6ba0b02bdf54f2db019976689e63f3d42201",
+    "role": "rateio",
+    "bodyHash": "2c8954100c47df5fd8f1e4e83c5c7f730393eaad802b7b57355be9051ce09d19",
+    "expected": "17989386000109"
+  },
+  "f9dc0575371b2b4a2819503ce738ae90c42426787dd69ab3be490a74d5b4a8d2": {
+    "proof": "579995855761792e8e9bfcaa779bb366c74a8a2c36e461506423a349fcdb8616",
+    "role": "referencia",
+    "bodyHash": "278a0706371817866f88c362434c02b6296aede578d0ceb17d4ea0d1b26d7862",
+    "expected": "11592737000167"
+  },
+  "c88116b26b1144ce3f713bcf209fd8fe873cb97f3e93901051c88f029274c001": {
+    "proof": "095b4b892e3a1535e303ab5a6585a056a8fcabb202ee94c9a66584069d3e07a9",
+    "role": "institucional",
+    "bodyHash": "f4dd3897e51058f6726614bef0ff6739c19a9fde87488aa31458eaecd3595f16",
+    "expected": "17420047000107"
+  },
+  "9f1a2c31aa853de1c84c6268f36dca32a5dc601f5c2df2089433c9bfab0e5f9d": {
+    "proof": "4135d8c971ce5fe5b7a0bec53a1daca46fde8374e9c106abbf947df03a15a8d3",
+    "role": "institucional",
+    "bodyHash": "ad28117ff0cea3cfa691277f1de7a6c8e875bb5567f3b7b554951d7c307db8df",
+    "expected": "07996239000102"
+  },
+  "3312e2b894975caefeaf4664f6902f8bb319fa6090d78c07d15853b9eabeae3a": {
+    "proof": "d56069aedb81b40cb5a3435ff0dc722567a4464e17ef55aada062af1fea61ad0",
+    "role": "institucional",
+    "bodyHash": "9267ed1bf23be63efbe0506742e83abbfa80b3ff11cd7d37f812f9ba055087ad",
+    "expected": "07996239000102"
+  },
+  "f4e68679929df94bf2913f193bb9c802b790144bc517b4690bc52247e77245f1": {
+    "proof": "a1e4bd959b500776993605d8889e46c2a5dd2e1cd81204f0969b330342e19e97",
+    "role": "institucional",
+    "bodyHash": "97cc0c25f17a227f7d40b7e2cc343e06f42300af8a9be3d30ce57551a9e504d0",
+    "expected": "07996239000102"
+  },
+  "26131488f6102c8738c2b8847c5684bf36be439f8b5a8ffa537a2084ec1c8c08": {
+    "proof": "8529d5265e8ad5f34298f27bb8cbc3473ea36f63ae99f9e6c5a98f569aa1ed19",
+    "role": "instrumento",
+    "bodyHash": "207a1ded21a34443b76d54d646084357872eb3ef148fcce1db6f35d6e978c0f6",
+    "expected": "03273207000128"
+  },
+  "3b838313c61cc4de0d5358a0bba01f57ce96f8a74ce9bb95dd5a95c67a635648": {
+    "proof": "5cfef8dc19b2dd0a15a1fc49895d74e70cb4ce3346073d00a3d78651c9209ac1",
+    "role": "instrumento",
+    "bodyHash": "30a6f5965aa584a9dfcc6b040fda8c4957ab2d84816dbfd01441e6a532266665",
+    "expected": "03273207000128"
+  },
+  "665e916f49be2bfa41d235074c5ce59e0577356ace636bdda7e3aaf1d8a450ee": {
+    "proof": "0fa125c2b81ee0b7f11b935f2c2a0befb21da9be9bb87f848c07de7631687b70",
+    "role": "instrumento",
+    "bodyHash": "4626115ce9dc211e029617232480cf6e72ca2d6229923b92a629f75ddc2d0492",
+    "expected": "03273207000128"
+  },
+  "73cab5e93da329c20df837c926b9577bfb28886918d76697c81b2dd40dbbfd86": {
+    "proof": "5a3ec0ec0baf4b0a8b2c3d70ab8da04b6f9f410fc2f45a46cf7d7990f6885ee9",
+    "role": "rateio",
+    "bodyHash": "0b786380688071fd4b2b3013b2dd88bee26bdee6d235caa65cbe663666b2f23a",
+    "expected": "19526155000194"
+  },
+  "cef0a6779f161b73575f90545b4d7a78db4adf726170735ff5c5247d89410d64": {
+    "proof": "b226ed7b47f133e3d14ec67af75c9333fcbc2ff14d9834164b15ab5242095c4a",
+    "role": "institucional",
+    "bodyHash": "f5325ca5610275cdb51d2d537de4c0afa3bad10f9ce5983cd1cc9692d1e9f0c9",
+    "expected": "17420047000107"
+  },
+  "fc2efbb3771fccacbfaa379179740f308525671dfc27882f4deb7f7f78a294a0": {
+    "proof": "a54576e10f52b5ca7c1bb0447d2a355a28aa7657f132692cad27f72c7dd7fc16",
+    "role": "institucional",
+    "bodyHash": "fbe28fac4f0f234dd57aebc9d0d58036bb3339f89cec4f54bf7285ce39b7905e",
+    "expected": "17420047000107"
+  },
+  "0798f7f040627e487e6e418237a823b28dfd960725b69abcd6bac8169e026a3d": {
+    "proof": "ed286a73f112425bc1befb8f20cb7eecf03d197eaf60b9a06fe19ff1114231df",
+    "role": "instrumento",
+    "bodyHash": "6683e509b254417c69a797c7b44ce377bb9a7fed0d43946a0991380f5dbe29fd",
+    "expected": "15185079000140"
+  },
+  "0ceee14d792c60dbd4c276d7e4763da4b7d8624a1713085911cf211c79ef5802": {
+    "proof": "5d0d4fd1e5e72db0071bfe71f8c716cdad40d66f3527014d061cca40a1525f42",
+    "role": "rateio",
+    "bodyHash": "cff150fb732f232d5f06e1a36418103ea4540b048bb3616661ac73e81f4cadbd",
+    "expected": "17420047000107"
+  },
+  "13c62b0c1e0ba25bfdba46f3daab47890e346ad331d99a9685fb28552af137f8": {
+    "proof": "fa07809034e30115f64e4cff6f050bd67b5758871245aafa7c696cab30aa0fdb",
+    "role": "rateio",
+    "bodyHash": "2a37ed7e4a5b77d8941588e6704ddd9aff23e874a0d526c74182f74a2ece75b8",
+    "expected": "15605955000140"
+  },
+  "258cdefe5a7e7864f424967fff3e1b19adefcb868c2400223ddc4b94f5c30d01": {
+    "proof": "54d1eb706236b418ca6f32ea4f13b659eaaf86316a0341030abc80f749f127b8",
+    "role": "palestra",
+    "bodyHash": "5d68ece0c3bcd7d0a5b48cba112b07b188c8c62254672404782b8384973444e8",
+    "expected": "00333678000196"
+  },
+  "418b9b6642bb3a4e82b975e9d05641d3ec28f424a12a8eef8cb7b3e4407bea08": {
+    "proof": "8f15833c58ca959fded7e4f30c07aa626466464553a3c4b648e3db7978d45538",
+    "role": "instrumento",
+    "bodyHash": "4e11320945204e53c2535515172eda206cd28e3e03132d56b61d8d692c9ac4ce",
+    "expected": "13791885000136"
+  },
+  "47b56f18902fda8cbe8cfef436f0f2fa77eb6a5c867265c4d709ca6ed8733e5a": {
+    "proof": "3a8279db874aa68448a2c767cddf7e04898eb0238ef35fb95a3df23996ee1b9a",
+    "role": "rateio",
+    "bodyHash": "345aee52eb6b17c6666fb8373fbd3fd810ee98648fb3e671c6d14b4cfa302e45",
+    "expected": "12397803000100"
+  },
+  "4b28ea8663d331107bb1cfc680724de7804950ed84cc0889d95ceae270684c04": {
+    "proof": "76254487399af10b4952c095a3173e8485584430b5c5a5d3dd2f8608de721331",
+    "role": "norma",
+    "bodyHash": "254a68652494324e876a830b6f4e9c06efe8ca196b83a79cf3cc8f426213f7ad",
+    "expected": "12397803000100"
+  },
+  "5279effada18b43fdbe45ec0d03a313dd04e5b64de59fafede5bceb672fd3017": {
+    "proof": "74a3fe7945c3fa365dd85fc1e5c18454d1566abf86a2d70f146e0004f6ce53df",
+    "role": "norma",
+    "bodyHash": "bdfb720981a41292843c5fa74fc24888a46394c11b78c409f74fbce0d2823d91",
+    "expected": "03040187000145"
+  },
+  "557fbc8e61539b92acc2f0b524f83b71db62db40f3ab93e60a87c71eba071ea3": {
+    "proof": "a297b3706e53a9541193ea9babe22d4a6991e2e0b6e0b5a3db833f716dd85783",
+    "role": "instrumento",
+    "bodyHash": "71e8caeb5c4e4f41f9025b517ce6b10729dfbb1966ea34ab0d8ed5baa53070d4",
+    "expected": "00445188000181"
+  },
+  "64f9340f2769f6b3d4b8a8dd2c3b0ca9fca09d2bf23e92ff40efe8c9557c4008": {
+    "proof": "fd377db530a230057c859df866ac3663d87c82f55236e0105e69912a3b62c9c0",
+    "role": "servico",
+    "bodyHash": "f686584a267d0a45230fa3a305c0b30f9b3e1f4300c61d67923af142f819928d",
+    "expected": "12120272000104"
+  },
+  "7f8fd2f373fcf765b1b1846a01d065d53ba05b813da639a82068d27da41fa9e7": {
+    "proof": "d5403e9a7c82e90dcdf5c987871a74b900a5c54e727282e5c62eb7d5187d8ecf",
+    "role": "rateio",
+    "bodyHash": "b542d328f3077de0a132ac676e60d41b631d83948061f41b0d98ed713961d640",
+    "expected": "15185079000140"
+  },
+  "8161d82a3a7f9b524b0d9cd27e3928de06fff8b2b4dadc88e2c0276e0c9ef0ce": {
+    "proof": "418ec8e86e74c15ff909d3d6894d82d162b4f891b0c0665cc48c2fe4d2c2ea78",
+    "role": "instrumento",
+    "bodyHash": "4e88c52d68e8ecc92697c9285c7ff2130e95eb86ce23a03e97c22ead54b5d41d",
+    "expected": "03273207000128"
+  },
+  "8938a3ddd4d8be15a4f25a12edec51529a411b76409d53fe6b9aac54699673b8": {
+    "proof": "24a3323a3e8dbe8bbe3444d73160871ef80cf3d32456c0a0faec12fcb0ef2729",
+    "role": "protocolo",
+    "reason": "Vincular a denominação do protocolo de junho de 2024 à inscrição posterior por contrato de constituição.",
+    "check": "https://www.diariomunicipal.com.br/amm-mg/download/edicao/8ED3C881#page=166"
+  },
+  "be869acbfb4068bcb2dafa70debab2df8455e6066a3ee198147d764bc9ff62d0": {
+    "proof": "c441c599011426718777642f56221e491e725c476c914ef6bf702b1c1145c156",
+    "role": "rateio",
+    "bodyHash": "25eaadfb6a08f39dd13cd91aa31ef993630db4b50e443582889069c75db3df32",
+    "expected": "01201427000110"
+  },
+  "dbe2ccdf2e598ddae41076275f43b4fdc95d3c2f9f7d7f80f68bde222ced7006": {
+    "proof": "c0f62423c76799ff22600a6bd633247ec231a909181d3b526f85479845fad121",
+    "role": "pagamento",
+    "bodyHash": "21cee5862d525b73be918aed9068fc6a8b7feeebaedd5936a0cb6882ab67e78d",
+    "expected": "15185079000140"
+  },
+  "f9d3dcdbd51123d245f6ce2e9c59810cea9f4f8c78c05fc52193ab62d4b73fd6": {
+    "proof": "2009e06c682ce2797abcd483ad103a68781a5b6c2a75fa25fd3109006b40ea4c",
+    "role": "participacao",
+    "bodyHash": "21243c08a7de0b427a63f51180c248dd8fd59b9d864f1a36cd08882fc0cc8bc2",
+    "expected": "18151467000106"
+  },
+  "60bc8640d02a5ddf299bf6af39450bdc103e3ef261f93163b7bc716e08be03df": {
+    "proof": "3a6fdb1316e54fa2b9d4783c46f30ed1fd767e4362d7307714c3a12b32d3b626",
+    "role": "institucional",
+    "bodyHash": "788cc5a57297a7bac5886aa4417f7576e83fd7d326c35f5f61e8529b69944b76",
+    "expected": "08920483000154"
+  },
+  "12fafb92abccb8b38baa2c0d8e5989e4cbf0b4ce115d45e466fa15515883b6bb": {
+    "proof": "ccfc7e3a9680faa5ca3f70d32588f7face90bf4caf9c20d39e461e781e008eb3",
+    "role": "autorizacao",
+    "bodyHash": "7c107553dfdc4a0e7fad3b2e9c1786573e88135848c5196e94712a7ef2158920",
+    "expected": "04823494000165"
+  },
+  "2dd7a9f66209da89f866b19b4784ce451330c6bd6d0cc89b39a044b6c8a54160": {
+    "proof": "e2e7feebb4a8a2b9f9736171821e71fe93e8684c18ab74b668d4fcea3bd21dfa",
+    "role": "dispensa",
+    "expected": "07242772000189"
+  },
+  "c24a8dce6c30929dfaf267752a6e5d49b7f7c78fe91941398f34692a0c7af5c6": {
+    "proof": "20623c94572483972c434309ac36ae5f593c1aba45a67a46214e84a6869366f5",
+    "role": "rateio",
+    "bodyHash": "90365683a871925176a41c4157a527df8704137b4df99745e2313e4153a479c1",
+    "expected": "30462323000168"
+  },
+  "14401a42b8eb8a5f65136bab83118cc024131133f26781af0fcc647e129cedb3": {
+    "proof": "4b592f6f213b58b3f0db61f864a97057192891856d54033938abc72b6d8dbb82",
+    "role": "projeto",
+    "bodyHash": "d2a9b9f23c11a51e039c50beb0ecb23b5b358afcccd25e4b2e9d49667a147dff",
+    "expected": "54771168000120"
+  },
+  "b06ea64f7373f51e47e1445b1ddb077a0ef2b3769987242d8ad06f469ab967b8": {
+    "proof": "7d0575a0d0a84abc5ec2974e5bb45709e8fa58cec0363c209af2b47b4694ec98",
+    "role": "protocolo",
+    "reason": "Ligar a lei de 2022 ao cadastro posterior do CISURG por ato constitutivo. Não usar os CNPJs dos signatários.",
+    "check": "https://www.cisurgmp.mg.gov.br/portal/servicos/1/cisurg-medio-piracicaba",
+    "bodyHash": "8615fa20ddded1a49668e3f0ca67c1c892393bd73ac5a3699d1f7c36f3bbfbe3"
+  },
+  "1370f1e153fb9b47b2073d95af08c69884b1500a004f2002b46b6a6607eb2056": {
+    "proof": "59709d4f568ccd95d3852f9b98fc0428ce0ce5cc205ce9ddfbbd6d3fa6ea743d",
+    "role": "rateio",
+    "bodyHash": "f35e7986b02e7d566b8a937cca2b740d6a9e86d55957163371e53aba0aabc6a9",
+    "expected": "23019551000100"
+  },
+  "4739a94035422ec3a71acd34d2716bbea562407f22bea3b74236cc403db62879": {
+    "proof": "8fb4d2bdf4b3871ce7c319969ac51bbee2f794ca71bf57a4609dc0b524f6f0c3",
+    "role": "norma",
+    "bodyHash": "40e446d9b91ecedb8ca862306d66c57dd9aeb6e23f4d56b710b9538c1904800a",
+    "expected": "08957566000118"
+  },
+  "ac59dad56e739c8513ae74f657b313155786cc66567fe7b2c4407bc586e15eef": {
+    "proof": "b6ec3079be3a99590749bdd07665305f64887b0acef4bc3993df83eff25a0d4c",
+    "role": "autorizacao",
+    "bodyHash": "1f0c3b8053ed2482bfb67366df83a53323ac3c5f39f539525413a965802926e3",
+    "expected": "09410164000161"
+  },
+  "d3c65b1520f89c334285362ffc772df6014fdf3fe03d03bc731eabab1c0c4410": {
+    "proof": "47c3d125052de54c51f81bac6462d320f5c8ba8c5699e8466a3ae929f944a2c0",
+    "role": "autorizacao",
+    "bodyHash": "aa28db044f9f2a369bb27fb04fbc02ff3750b1606a7d042a6670ed4c874d12a6",
+    "expected": "04805882000113"
+  },
+  "26f6e6e1a3c1f589d5301ae55960a2d81466fb5585567e592272139eee5921b4": {
+    "proof": "be0a75ff61e0d891a40e7c281037152dbf8ab01c037bf7dc45539906569b00d5",
+    "role": "tributario",
+    "bodyHash": "b11e7bf7a53fb3e92088e28c75bd9087508c5c52d72453e59e8576f4b629a270"
+  },
+  "1e4b6177ba30532940be127fc99fb32bf1d9ee3d3b7397e40a73d98383f637ce": {
+    "proof": "147fd2d77b225a698abec911fde8803a40b27924cb4701d9447a3553d7f01feb",
+    "role": "norma",
+    "bodyHash": "ee4c343ea18ddd8fb34cb19f7a071fa02124aee5a28a6ba7d54db9fa6cce3790",
+    "expected": "09235065000190"
+  },
+  "e0f4c638fd55f3bcc92d6befc56d67093d5be835218560888542bd16071e238f": {
+    "proof": "748c0da7e403100a6c36486effaa35ddc2eb986ede1bf8b10afbb511103507a3",
+    "role": "rateio",
+    "bodyHash": "a509b81711d3867f91cbd04496c4f1be01b00999a6c323a5630b989fbcebe875",
+    "expected": "08051612000115"
+  },
+  "a229b70e241ce005ae15cf54eda886a88511ea43380572272c9ca8fda75cfe70": {
+    "proof": "4d6172032cb99bc435ac155f33c124179320c27ae8758a828480e9e6ad47743c",
+    "role": "servico",
+    "bodyHash": "bd35106b23fba5c0f6fb37214bffc9ed0a6e50c312289481f9951398ab62b345",
+    "expected": "02575700000130"
+  },
+  "b1d740949df98a086e187c6b681ae88049132f8466027336a645ae0902da9e4a": {
+    "proof": "2e6140b99d866603946058f48342138dd90d94a50a4294a8c39fc76d467fcd04",
+    "role": "projeto",
+    "bodyHash": "9de990cf6a0b7895ee4ac613ab713d63faed66c8c3329b1cd8986e002255db1c",
+    "expected": "18236606000196"
+  },
+  "23016e5e997ca3d68b075261127a59b9d7b6458466fcb268dc94e6e181788211": {
+    "proof": "5bc7cc2cf878d32554fe12ae8c65f81b74201244b8fc49ac26fb3a22273e02e2",
+    "role": "rateio",
+    "expected": "12075748000132"
+  },
+  "f26e76db6169dd8497fa395f0cb1eab74a26877282ea4752cfc907a6c15eddb9": {
+    "proof": "2c43a0884a182332eb8cc000af139914932f0f3300e36ba27141fe007a10de9b",
+    "role": "institucional",
+    "bodyHash": "bb3f0d1ed2e0d19bec5a3ce0dc58ba1ed0aaf52e9fa63c6ec204b079527dc35d",
+    "expected": "08957566000118"
+  },
+  "d86bf9a8d91424c92d108fb68188d8cf05d3e821da4a6f1258cb1d4434b9b112": {
+    "proof": "129168a0ff70fb9c3f9754346ab4a1228aa0dbf7d2909074ad764fa9710954dc",
+    "role": "norma",
+    "bodyHash": "619e1609db0d512594f27ee6290032ea2c3a2915a74c81965f39962b5c70403a",
+    "expected": "05012725000113"
+  },
+  "c385fb9cc97e263c4007da88bb34e570b0b00d7e03b74ccf5cac33cc876ac76d": {
+    "proof": "f58edfc0cf33a4b185eb2068ebb5fe3d7c64560a1b6fbf92dd40121fc83d2f15",
+    "role": "norma",
+    "bodyHash": "4a39b193fe51f35d06de675a327106c40d20a7566277f34e3a45a45a80273ab5",
+    "expected": "02716554000115"
+  },
+  "07d6615fa4f00fb24b70fc0f5d0be5e586add910554be1774d3b112910a0e676": {
+    "proof": "669b65fa8ab78d2a8d08f680d8423073efd6c0b4d8f742f574852359041c92ff",
+    "role": "projeto",
+    "reason": "Obter registro do próprio CONCLIMA. A aprovação municipal não prova a inscrição da entidade nacional.",
+    "check": "https://conclima.org.br/historia/",
+    "bodyHash": "1ff12ada1bf8a0cee66c19e095506fe0e262ffcc80cdb61733b2755d52f8e969"
+  },
+  "65b2614df4b33fe6a567b0f6ad637066eedd70623167c1e6378b8afd6f20f79c": {
+    "proof": "9af595995aa08220cfbfda1de7bdf4dd756f2e568efb3686e02fa00c2b9d1f8e",
+    "role": "autorizacao",
+    "bodyHash": "f13dddf9efa16be1d9a2502bc8063e40a9cbde467e74c36bd30334251c014104",
+    "expected": "04823494000165"
+  },
+  "35799042ebfb761d05bf042e2b3feb2539b962a34b31a11181733f64d6aba80f": {
+    "proof": "9a7e62632c7c2b7ed430a0eec634a66bbfb37e91f4ac063dc0b1c7b60f8bfcf3",
+    "role": "rateio",
+    "bodyHash": "564fe0ac8c5964fc001cb5e62a761f273b2bb0ba92d8b4a7ba94a88eb4341b5f",
+    "expected": "07588711000178"
+  },
+  "49267d3d1ec94d99527c949846bdc815198b1985aa4f3f6c488738feca6d0fd8": {
+    "proof": "284568b81c34cfeafd5f0539e91cd307b089c6b0ba0efb507d1597953c9bc837",
+    "role": "institucional",
+    "bodyHash": "f5271e80ca4ee10df860639cbf1dee32035cd12486723f09067a0d957cf63e40",
+    "expected": "09237626000190"
+  },
+  "e8a5daf6927a35a7f1b6bf5d0fd48708eb1a2d704a1469655374c5080279162e": {
+    "proof": "043f593408a16b20a4ce2fb4d031b3b7f814e5f8e832ae9b0eed059f15e1099d",
+    "role": "institucional",
+    "bodyHash": "49f50bd112d2969b19329122b809eddb56256fcc304115fd0d2129c65f4fbfc3",
+    "expected": "03008926000111"
+  },
+  "0c2c9c6b97c7fbbba3229c5f0da590b9bc8f7a14a5274eaa360c9c68ac84f8e0": {
+    "proof": "40987e0010807b7dfb51d1f27ac9431be6acdde44e6737b7ed56fabb82b9805d",
+    "role": "composicao",
+    "reason": "Confirmar a razão social completa e o CNPJ no estatuto ou em extrato oficial do consórcio de acolhimento.",
+    "check": "https://monitorcnpj.com.br/cnpj/53276822000166/",
+    "bodyHash": "bc1c82bb92883c8336da9a8125abe85327f35b52896dd216d6a1ad4b5027da37"
+  },
+  "9e51dae987b55f1a6b4e95dc67cb5a9420e7ac8b4e0ba343589ffba1d49080d4": {
+    "proof": "5fcfb713f14ce1692c131a36e2b903fa08ae9285444bc9ad5bf7fa0f4467eb49",
+    "role": "controle",
+    "bodyHash": "eb56acf7d79d2bd1793f4ac569933fe8100b5ad0b7b819dbef26d8b625c24df3",
+    "expected": "02716554000115"
+  },
+  "e609d4dfb8ef105beeac7af5a22dcd4c7ce8765c37bc64b5390597b3b3f4624d": {
+    "proof": "2ea34a8d45fc2550c087460ce33bef4a759f00599fd48de54696c63b18cd4f31",
+    "role": "instrumento",
+    "expected": "95640322000101"
+  },
+  "aadee687a51a9f8cdc070b405f8879c0303ae4dfc68782b7b3209e100d2ceed6": {
+    "proof": "bcac3c455a33c6a531aa67bf87d51879356d37f775b3c1a40b52b6aa3d296c44",
+    "role": "projeto",
+    "bodyHash": "feb2469de8f3989776491195a028bbf9af3db733753e84812333e9fcf04b6d8f",
+    "expected": "41774599000106"
+  },
+  "78d0159cd6802a5e67cb64998c6a2c9c4542a08d01f979cc7884840059334a5d": {
+    "proof": "d5785aa1263edd745d254e4ec71bd5f0898ab43df39d4824bce2a4c53857e749",
+    "role": "instrumento",
+    "expected": "11636961000103"
+  },
+  "b940d09451244b1070878272f181eba9686128954f39b4717f43f19562e7d340": {
+    "proof": "8a3886690956b527966515db41345da36aa20a8442f48ae52e243e50235a46b4",
+    "role": "visita",
+    "bodyHash": "d56e9c2b19119325704cea6b4bdc25a26deedb076fa6dfec559ce335a33cd783",
+    "expected": "58151580000106"
+  },
+  "1806d33968e6c96ce4f595c75ab7f15a77f2aa0f704ab8a3d5a7854f8e093738": {
+    "proof": "13e411b7a6e7d1504f4a53cbeee0bc09254bf0359171ea2e44e2b8dee91efae4",
+    "role": "visita",
+    "bodyHash": "95ceec16392289c36899d60072e269dc81d41793f53774623b04796acdbf16ec",
+    "expected": "58151580000106"
+  },
+  "94f6bd413a3a578f882ce97c5375b2fb8e3105c2a8ff0d0de5ddb058d488ac6a": {
+    "proof": "ed6ba1dae431b8d8753184f64edd583d2e33f005732f2ce7650342ac7b925396",
+    "role": "autorizacao",
+    "bodyHash": "00664f68b111782ba5d272281a697fe881e5f0473d171bbac43134a6ba73db77",
+    "expected": "04823494000165"
+  },
+  "574658e37d4f5ffc237d816b22610cdb9355840f1cfff388bebc9ee932419d07": {
+    "proof": "ad84ba0f16d94e5a7f107c58a812bc2f05f4fec27a81873c171f342c91b661c8",
+    "role": "protocolo",
+    "reason": "Exigir contrato ou inscrição própria do CONVALE da Paraíba. Não associar por sigla a consórcios de outros estados.",
+    "check": "https://santaines.pb.leg.br/arquivos/100/LEI_MUNICIPAL_388_2026_0000001.pdf",
+    "bodyHash": "3508aeb57be62f4bd164208da5e14e78a161f978ee9e31163e19c46b56228cbc"
+  },
+  "530064fc2d70255f4f1b0ee400c031c573cfff7bb5dc4b967d00c24059cd72f8": {
+    "proof": "304c067bd2e275d57866ad674a67dd3df56cdd051c9e0bfcd03dd38831da3988",
+    "role": "norma",
+    "bodyHash": "cacf8254552d8725556cbf201ea3979dba0058b6664610d54ec24390372a670d",
+    "expected": "10393006000120"
+  },
+  "928d130d02ef622dba128e747b0562e4d2543fb3e5d49b3bbd2f30184d4b4e29": {
+    "proof": "5f84a33c8009656646970b62f327024af5ab6949c42798e56e4f213705941f0a",
+    "role": "autorizacao",
+    "bodyHash": "b9b65fe218e2b9e741ad4856dd7b1c8ad4aece3d82dbb14c8bbea4e3358f1a2f",
+    "expected": "09528346000131"
+  },
+  "5a25dc1cfd00591a315acfa0c5343288e0ce33757935a3740ae1f147dc98f4be": {
+    "proof": "f04df3b2f2e376020bb0eec4851d629460f8e5649517bbdd0af0dc62b3fbb91e",
+    "role": "autorizacao",
+    "expected": "19904298000192"
+  },
+  "fc422e98b3f8c8062884cfd86e4d1fa5ab5a11a2b233423e9c63ea76ba93b75a": {
+    "proof": "b4c62c1154d06e16d5d3849f75d3c7c3214c67099ad16b718f77512214088b7a",
+    "role": "autorizacao",
+    "expected": "19904298000192"
+  },
+  "b1b99550b696ba6016e447b55436cbb53ec48ce0df1ba56e33856a65e45aa579": {
+    "proof": "f2d0768f5660abe59851ef004b73c1d326a66a39c998be5ab7cfe4211f55d2fc",
+    "role": "autorizacao",
+    "expected": "19904298000192"
+  }
+}

@@ -9,6 +9,7 @@ import {refineMetadata} from '../src/lib/metadata-evidence.mjs';
 import { confirmedMetadata,identityIndex,recordedContractClause,applyDocumentCheck } from '../src/lib/confirmed-metadata.mjs';
 import documentChecks from '../config/confirmed-metadata-evidence.json' with {type:'json'};
 import { resolveGeography } from '../dashboard/src/geography-model.mjs';
+import { identityFor, historyCsv } from '../src/lib/consortium-history.mjs';
 import { compareNewestDiscovery, publicationBucket, reconcileAlert } from '../dashboard/src/triage-model.mjs';
 import {newsCsv,newsRecord} from '../dashboard/src/news-view.mjs';
 import { writeFlowDiagrams } from './build-flow-diagram.mjs';
@@ -554,7 +555,10 @@ export function buildDashboardData({ archive, events, consortia, links, pendingI
     if(validClause) item.metadata.partySource=stored.url_artigo;
     applyActParties(item,stored,{identityHold:identityHold || identityDecisions.get(item.id)==='pendente',redact:redactPublicValue});
   }
-  for (const item of items) reconcileAlert(item,decisions[item.id]);
+  for (const item of items) {
+    reconcileAlert(item,decisions[item.id]);
+    if (publicationBucket(item)==='accepted') item.metadata.identity=identityFor(item,articleTextById.get(item.id));
+  }
   const geographicTables = baseTables.map((table) => {
     if (table.id === 'arquivo') return { ...table, rows: table.rows.map(row => itemById.get(row.id)?.splitPublication
       ? { ...row, decisao_base: 'descartado', situacao_analise: itemById.get(row.id).reason } : row) };
@@ -723,6 +727,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     copyFile(path.join(root, 'dashboard', 'src', name), path.join(destination, name))));
   await writeFlowDiagrams(destination);
   await writeFile(path.join(destination,'noticias.csv'),newsCsv(outputData.items));
+  await writeFile(path.join(destination,'historico-consorcios.csv'),historyCsv());
   const {manifest,files}=partitionDashboard(outputData);
   await mkdir(path.join(destination,'parts'),{recursive:true});
   await Promise.all([...files].map(([name,content])=>writeFile(path.join(destination,name),content,'utf8')));
