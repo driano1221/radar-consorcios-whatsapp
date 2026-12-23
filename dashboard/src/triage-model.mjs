@@ -29,13 +29,17 @@ export function publicationBucket(item) {
 // A aprovação do fato permanece no histórico mesmo se o cadastro ou o
 // canal forem bloqueados. Um recibo real sempre tem precedência na exibição.
 export function reconcileAlert(item, decision) {
-  if (item.sentAt || item.baseDecision !== 'confirmado') return;
+  if (item.sentAt) return;
   const block = (code, reason) => {
     item.alertDecision = code;
     item.alertReason = reason;
     item.deliveryQueued = false;
   };
   if (item.alertDecision === 'historico') return;
+  if (triageBucket(item) === 'rejected' && (item.alertDecision === 'elegivel' || item.deliveryQueued)) {
+    return block('descartado', item.reason || 'Fato descartado na triagem.');
+  }
+  if (item.baseDecision !== 'confirmado') return;
   if (decision?.status === 'rejeitado') {
     return block('rejeitado', decision.reason || 'Rejeitado pela revisão automática de envio.');
   }

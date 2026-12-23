@@ -90,6 +90,17 @@ test('motivo da revisão prevalece na tela e CSV, preservando decisão e recibos
   }
 });
 
+test('o detalhe de um descarte não herda a elegibilidade da coleta',()=>{
+  const {record}=fixture();
+  record.baseDecision='descartado';
+  record.reason='Ato repetido';
+  reconcileAlert(record);
+  assert.equal(record.alertDecision,'descartado');
+  assert.equal(record.deliveryQueued,false);
+  assert.equal(newsRecord(record).whatsapp,'Não enviar');
+  assert.equal(newsRecord(record).alertReason,'Ato repetido');
+});
+
 test('CIDES exige nome comprovado, UF, sigla e CNPJ compatíveis mesmo com grafia colada',()=>{
   const name='Consórcio Público Intermunicipal de Desenvolvimento Sustentável do Triângulo Mineiro e Alto Paranaíba';
   const proof=' consorcio publico intermunicipal de desenvolvimento sustentavel do triangulo mineiro e alto paranaiba cides ';
