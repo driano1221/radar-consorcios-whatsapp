@@ -2,6 +2,17 @@
   "observed": "2026-12-23",
   "records": [
     {
+      "cnpj": "06081945000161",
+      "uf": "SC",
+      "name": "Consórcio Intermunicipal de Abrigo para Criança e Adolescente",
+      "acronym": "CIACA",
+      "source": "https://diariomunicipal.sc.gov.br/atos/8920086",
+      "documentId": "2b42b3933e0fcdcaae6763e1d76c58830f856e653a911914a71643ea3a3462dd",
+      "bodyHash": "43d27e4166d829d702a1298a13455f2a3772974f22605f43bf56cd752c72223a",
+      "published": "2026-11-16",
+      "observed": "2026-12-24"
+    },
+    {
       "cnpj": "11117243000120",
       "uf": "SC",
       "name": "Consórcio Intermunicipal de Desenvolvimento da Infraestrutura Rodoviária",

@@ -1,3 +1,4 @@
+import { qualifiedParties } from './qualified-parties.mjs';
 import { verifiedRateio } from './reviewed-rateios.mjs';
 import {resolveActScope,reviewedPdf} from './act-scope.mjs';
 import {createHash} from 'node:crypto';
@@ -94,10 +95,31 @@ function assign(item,entry) {
 }
 export function applyActParties(item,stored,{identityHold=false,redact=value=>value}={}) {
   const m=item.metadata;
-  if (!m || m.accepted || identityHold || m.warnings.length || item.baseDecision!=='confirmado' ||
+  if (!m || m.accepted || identityHold || item.baseDecision!=='confirmado' ||
       item.splitPublication || item.editorialReview?.facts?.identidade_nao_aplicavel) return;
   const facts=item.editorialReview?.facts || {};
   if (facts.consorcios?.length>1 || facts.municipios?.length>1 || (item.links||[]).some(l=>/conflito|divergente/i.test(l.status))) return;
+  const resolveCity=(city,uf,{punctuation=false}={})=>{
+    const exact=cities.get(norm(city))?.find(place=>place.uf===uf);
+    if(exact || !punctuation) return exact;
+    const alternatives=[...cities.entries()].filter(([name])=>name.replace(/-/g,' ')===norm(city))
+      .flatMap(([,list])=>list).filter(place=>place.uf===uf);
+    if(alternatives.length===1) return alternatives[0];
+  };
+  // Preservar a decisão já alcançada pelos leitores anteriores, inclusive
+  // grafia, território e prova. Só tentar outra leitura se o cadastro ficou aberto.
+  if (!m.warnings.length) existingParties(item,stored,resolveCity,redact);
+  if (m.accepted || checked.has(item.id)) return;
+  const qualified=qualifiedParties(item,stored,resolveCity);
+  if (qualified) {
+    m.warnings=[];
+    assign(item,qualified);
+  }
+}
+
+function existingParties(item,stored,resolveCity,redact) {
+  const m=item.metadata;
+  const facts=item.editorialReview?.facts || {};
   const verified=checked.get(item.id);
   const validText=stored?.texto && sha(stored.texto)===stored.texto_sha256;
   if (stored?.texto && !validText) return;
@@ -119,7 +141,6 @@ export function applyActParties(item,stored,{identityHold=false,redact=value=>va
         (verified.page && (Number(facts.pagina_pdf)!==verified.page || (stored?.pdf_sha256 && stored.pdf_sha256!==verified.pdfHash)))) return;
     assign(item,verified); return;
   }
-  const resolveCity=(city,uf)=>cities.get(norm(city))?.find(place=>place.uf===uf);
   // A split act can use its own reviewed process and page, never the whole parent's text.
   const pdf=reviewedPdf(item,resolveCity);
   if (pdf) { assign(item,pdf); return; }

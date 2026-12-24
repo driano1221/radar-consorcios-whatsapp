@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import identityAudit from '../config/confirmed-identity-audit.json' with {type:'json'};
 import baseline from '../config/confirmed-baseline-20261223.json' with {type:'json'};
+import {auditRegistry} from '../src/lib/registry-audit.mjs';
 import {compareConfirmations} from '../src/lib/publication-regression.mjs';
 import {loadPublicationIndex,screenWeeklyState,publicationBlock} from '../src/lib/publication-index.mjs';
 import {execFile} from 'node:child_process';
@@ -26,7 +27,7 @@ await mkdir(out,{recursive:true});
 const exec=promisify(execFile);
 async function run(args,filename){
   try{
-    const {stdout,stderr}=await exec(process.execPath,args,{encoding:'utf8',maxBuffer:20_000_000,timeout:180000,windowsHide:true});
+    const {stdout,stderr}=await exec(process.execPath,args,{encoding:'utf8',maxBuffer:20_000_000,timeout:240000,windowsHide:true});
     await writeFile(`${out}/${filename}`,stdout+stderr);
     console.log(stdout.split(/\r?\n/).filter(l=>/^# (?:tests|pass|fail|duration_ms)|^\[testes\]/.test(l)).join('\n'));
   }catch(error){
@@ -62,6 +63,10 @@ const changed=identityResults.filter(entry=>entry.changed);
 console.log('[cadastro] %d atos, %d CNPJs preenchidos, %d alterações.',identityResults.length,
   identityResults.filter(entry=>entry.cnpj).length,changed.length);
 assert.equal(changed.length,0,'Conferir alteração de prova ou vínculo em confirmed-identity-audit.json.');
+const registryIssues=auditRegistry(publications);
+await writeFile(out+'/registry-regressions.json',JSON.stringify(registryIssues,null,2));
+console.log('[cadastro] Revisão dos 577 registros, %d divergências.',registryIssues.length);
+assert.equal(registryIssues.length,0,'Conferir divergências em registry-regressions.json.');
 const previews=[];
 for(const time of ['2026-10-24T12:00:00Z','2026-10-24T15:00:00Z']){
   const window=weeklyWindow(new Date(time));

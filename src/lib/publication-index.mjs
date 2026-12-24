@@ -1,3 +1,4 @@
+import { historicalRegistration, historicalNotice } from './registry-audit.mjs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { buildDashboardData, readDashboardInputs } from '../../scripts/build-dashboard.mjs';
@@ -47,6 +48,7 @@ export function publicationBlock(index, item, channel) {
   const entry = index.get(documentId(item));
   if (!entry) return 'Sem decisão no catálogo.';
   const { record, verified, url, articleUrl } = entry;
+  if (historicalRegistration(record) || historicalRegistration(item)) return historicalNotice;
   if (![url, articleUrl].some(value => value && canonicalUrl(value) === canonicalUrl(item.url || '')))
     return 'URL divergente do documento.';
   if (publicationBucket(record) !== 'accepted') return 'Fato ou cadastro sem validação.';

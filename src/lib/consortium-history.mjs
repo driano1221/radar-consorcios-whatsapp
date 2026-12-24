@@ -33,7 +33,7 @@ export function historyRows() {
       source:c.source,kind:side==='before'?'Denominação anterior':'Nova denominação',
       published:c.published,validFrom:side==='after'?c.effectiveFrom:'',validTo:side==='before'?c.effectiveUntil:''});
   }
-  for(const entry of extra.records) rows.push({...entry,kind:'Variante documentada',observed:extra.observed});
+  for(const entry of extra.records) rows.push({...entry,kind:'Variante documentada',observed:entry.observed || extra.observed});
   for (const [cnpj,name] of Object.entries(extra.pncp)) {
     const ufs=new Set(rows.filter(row=>row.cnpj===cnpj).map(row=>row.uf));
     rows.push({cnpj,name,uf:ufs.size===1?[...ufs][0]:'',kind:'PNCP',observed:extra.observed,
@@ -108,6 +108,8 @@ export function identityFor(item,stored) {
   if(m.consortium.status==='não aplicável' || item.editorialReview?.facts?.identidade_nao_aplicavel)
     return {status:'não aplicável',role,reason:role || 'Documento sem entidade individual.'};
   if(record?.reason) return hold(record.reason, record.check);
+  if(m.parties?.taxCheck && !m.parties.cnpj)
+    return {...hold(m.parties.taxCheck,m.parties.source),acronym:m.parties.acronym};
   const facts=item.editorialReview?.facts || {};
   const uf=m.uf.value;
   const name=m.consortium.value;
@@ -148,7 +150,7 @@ export function identityFor(item,stored) {
   const direct=original || declarations.includes(cnpj);
   return {cnpj,role,status:original?'partes validadas':direct?'já registrado':'histórico por nome e UF',
     source:proof?.source || m.parties?.source || item.url, observed:proof?.observed || '',
-    registryUf:proof?.uf || '',
+    registryUf:proof?.uf || m.parties?.registryUf || '',
     names:[...(namesByCompany.get(cnpj)?.values() || [])],
     acronym:facts.sigla || m.parties?.acronym || proof?.acronym || compatible.find(s=>s.acronym)?.acronym || '',
     changeSource:change?.source, published:proof?.published || '',kind:proof?.kind || 'Instrumento'};

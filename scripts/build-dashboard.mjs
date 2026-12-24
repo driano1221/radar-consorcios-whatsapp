@@ -1,3 +1,4 @@
+import { historicalRegistration, historicalNotice } from '../src/lib/registry-audit.mjs';
 import { readArticleTexts } from '../src/lib/article-text-files.mjs';
 import { readFile, mkdir, copyFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -557,7 +558,16 @@ export function buildDashboardData({ archive, events, consortia, links, pendingI
   }
   for (const item of items) {
     reconcileAlert(item,decisions[item.id]);
-    if (publicationBucket(item)==='accepted') item.metadata.identity=identityFor(item,articleTextById.get(item.id));
+    if (publicationBucket(item)==='accepted') {
+      item.metadata.identity=identityFor(item,articleTextById.get(item.id));
+      if (!item.sentAt && historicalRegistration(item)) {
+        item.deliveryQueued=false;
+        if (item.alertDecision==='elegivel') {
+          item.alertDecision='historico';
+          item.alertReason=historicalNotice;
+        }
+      }
+    }
   }
   const geographicTables = baseTables.map((table) => {
     if (table.id === 'arquivo') return { ...table, rows: table.rows.map(row => itemById.get(row.id)?.splitPublication

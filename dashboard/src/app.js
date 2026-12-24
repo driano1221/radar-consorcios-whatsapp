@@ -482,7 +482,7 @@ function renderDetailedRecord(item, target) {
         if(party.territory?.[key]) technical.append(node('p','detail-copy',title+' · '+party.territory[key]));
       }
       if(party.municipalitySource) technical.append(link('Conferir o CNPJ do município',party.municipalitySource));
-      if(party.nameSource) technical.append(link('Documento da mudança de nome',party.nameSource));
+      if(party.nameSource) technical.append(link('Fonte do nome e da sigla',party.nameSource));
     }
     if(meta.partySource) technical.append(link('Ver partes no instrumento original',meta.partySource));
     for(const warning of meta.warnings) technical.append(node('p','detail-copy',warning));
