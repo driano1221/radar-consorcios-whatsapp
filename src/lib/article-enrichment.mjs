@@ -1,6 +1,7 @@
 import * as cheerio from 'cheerio';
 import googleNewsDecoder from 'google-news-url-decoder';
 import { fetchWithRetry } from './http.mjs';
+import {paymentRoute,readPayment,embeddedArticle} from './recovery-readers.mjs';
 import { normalizeWhitespace } from './text.mjs';
 import { classifyItem } from './classifier.mjs';
 import {readAmmPages} from './amm-pages.mjs';
@@ -148,7 +149,7 @@ async function fetchPublicHtml(url, fetchImpl) {
 
 export async function enrichArticle(item, { fetchImpl = fetch, decode = (url) => decoder.decode(url),
   readability = readWithReadability, trafilatura = readWithTrafilatura, onFailure = () => {},
-  onResolved = () => {}, requireOriginal = false } = {}) {
+  onResolved = () => {}, requireOriginal = false, readBatch, renderPublic } = {}) {
   if ((!requireOriginal && !lacksArticleText(item)) || item.kind === 'gazette') return item;
   let articleUrl = canonicalArticleUrl(item.url);
   if (!articleUrl) { onFailure(item, 'url_invalida'); return item; }
@@ -205,9 +206,14 @@ export async function enrichArticle(item, { fetchImpl = fetch, decode = (url) =>
   catch(error){if(error.code!=='HTML_LIMIT')throw error;onFailure(item,'pagina_grande_demais');return item;}
   if(parsedUrl.hostname==='amm.diariomunicipal.org' && /^\/publicacao\/\d+\/?$/.test(parsedUrl.pathname)) {
     try {
+      const batch=await readBatch?.(html,{...item,url:articleUrl},fetchImpl);
+      if(batch?.partial){onFailure(item,'paginas_em_andamento');return item;}
+      if(batch)return {...batch,url:item.url};
       const pages=await readAmmPages(html,{...item,url:articleUrl},{fetchImpl});
       if(pages) return {...pages,url:item.url};
     } catch(error) {
+      if(error.httpStatus){onFailure(item,'http_'+error.httpStatus);return item;}
+      if(error.code==='HOST_PAUSED'){onFailure(item,'recuo_servidor');return item;}
       // O título da página que contém as imagens não é a íntegra do ato.
       onFailure(item,/fora do limite de leitura|excede limite/.test(error.message)
         ? 'limite_paginas_svg' : 'falha_leitura_svg');
@@ -233,6 +239,12 @@ export async function enrichArticle(item, { fetchImpl = fetch, decode = (url) =>
       return {...read,url:item.url,articleUrl,sourcePublishedAt:published,extractionDisagreement:false};
     }catch{onFailure(item,'sigpub_corpo_ou_identidade_invalida');return item;}
   }
+  if(paymentRoute(articleUrl)){
+    const payment=readPayment(html,articleUrl);
+    if(!payment){onFailure(item,'pagamento_sem_identidade');return item;}
+    return {...item,articleUrl,rawText:payment,summary:payment.slice(0,1800),
+      articleReader:'pagamento_inertia_publico',contentProvenance:'pagina_original',extractionDisagreement:false};
+  }
   const publication = sourcePublicationDate(html);
   const tceText = new URL(articleUrl).hostname === 'www.tce.mg.gov.br' ? extractTceMgText(html) : '';
   const [readerResult, trafilaturaResult] = await Promise.allSettled([
@@ -247,7 +259,16 @@ export async function enrichArticle(item, { fetchImpl = fetch, decode = (url) =>
   const validTrafilatura = trafilaturaText.length >= 100;
   const text = tceText.length >= 100 ? tceText
     : validReader ? readerText : validTrafilatura ? trafilaturaText : extractArticleText(html);
-  if (text.length < 100) { onFailure(item, 'texto_ausente_ou_curto'); return item; }
+  if (text.length < 100) {
+    const embedded=embeddedArticle(html,articleUrl,item.title);
+    if(embedded)return {...item,articleUrl,rawText:embedded,summary:embedded.slice(0,1800),
+      articleReader:'artigo_jsonld',contentProvenance:'pagina_original',previewOnly:true};
+    if(renderPublic && !response.redirected && (!response.url||response.url===articleUrl)){
+      const rendered=await renderPublic({...item,url:articleUrl},html);
+      if(rendered)return {...rendered,url:item.url};
+    }
+    onFailure(item, 'texto_ausente_ou_curto'); return item;
+  }
   const readerCategory = validReader ? classifyItem({ ...item, summary: readerText.slice(0, 1800), rawText: readerText }).category : '';
   const trafilaturaCategory = validTrafilatura
     ? classifyItem({ ...item, summary: trafilaturaText.slice(0, 1800), rawText: trafilaturaText }).category : '';
@@ -282,6 +303,7 @@ export async function enrichArticles(items, { limit = 12, concurrency = 3, inclu
     while (next < selected.length) {
       if (Date.now() - startedAt >= maxDurationMs) break;
       const { item, index } = selected[next++];
+      if(deps.shouldDefer?.(item))continue;
       attempted += 1;
       deps.onAttempt?.(item);
       const recordMissing = (source, reason) => {

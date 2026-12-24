@@ -21,15 +21,15 @@ export function parseAmmSvg(svg) {
   return text.trim();
 }
 
-export function ammPageUrls(html, articleUrl) {
+export function ammPageUrls(html, articleUrl, maxPages=60) {
   const $ = load(html), id = new URL(articleUrl).pathname.match(/^\/publicacao\/(\d+)\/?$/)?.[1];
   const urls = $('#publication-text img[src],.publication-text img[src]').map((_, el) => $(el).attr('src')).get();
   if (!urls.length) return [];
-  if (!id || urls.length > 60) throw new Error('AMM-MT: páginas fora do limite de leitura');
+  if (!id || !Number.isInteger(maxPages) || urls.length > Math.min(180,maxPages)) throw new Error('AMM-MT: páginas fora do limite de leitura');
   const paths = urls.map(raw => {
     const url = new URL(raw, articleUrl);
     const match = url.pathname.match(/^\/publicacoes-pdf\/\d{4}\/\d{2}\/\d{2}\/\d+_(\d+)\/[a-f0-9-]+\/p-(\d+)\.svg$/i);
-    if (url.origin !== 'https://cdn-amm.diariomunicipal.org' || !match || match[1] !== id)
+    if (url.origin !== 'https://cdn-amm.diariomunicipal.org' || url.username || url.password || url.search || url.hash || !match || match[1] !== id)
       throw new Error('AMM-MT: página fora da publicação oficial');
     return { url: url.href, index: Number(match[2]), prefix: url.pathname.slice(0, url.pathname.lastIndexOf('/')) };
   });

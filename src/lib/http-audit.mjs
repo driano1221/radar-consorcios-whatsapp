@@ -1,8 +1,8 @@
 // Measure real HTTP starts, including retries. Never record URLs, cookies, bodies or raw headers.
-export function createHttpAudit(clock = Date.now) {
+export function createHttpAudit(clock = Date.now, gate) {
   const samples = [];
   function observe(source, transport = fetch) {
-    return async (input, options) => {
+    const measured = async (input, options) => {
       let host;
       try { host = new URL(input?.url || input).hostname; } catch { host = 'unknown'; }
       const sample = { host, source, start: clock(), status: 'network' };
@@ -23,6 +23,7 @@ export function createHttpAudit(clock = Date.now) {
         sample.end = clock();
       }
     };
+    return gate ? gate.protect(measured) : measured;
   }
 
   function report() {

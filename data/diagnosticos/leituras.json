@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "at": "2026-12-24T19:29:36.892Z",
-  "runId": "referencia",
+  "at": "2026-12-24T20:07:58.837Z",
+  "runId": "validacao-isolada-fase-6",
   "records": [
     {
       "id": "414f2825044768b6d274dcd36db20cddf4055a050c1f5c35ee5bea9e47550a75",
@@ -33,14 +33,19 @@
       "id": "76e39d36a7589159a7a6b3bd40825c950d378a66392fd8548f81a1657cf3e4bf",
       "firstSeenAt": "2026-12-24T17:50:53.553Z",
       "firstReason": "http_403",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
-      "reason": "http_403",
+      "status": "recuperado",
+      "decision": "descartado",
+      "closedAt": "2026-12-24T20:07:58.837Z",
+      "reason": "",
       "recoveryAttempts": 1,
       "attemptedAt": "2026-12-24T17:51:29.706Z",
-      "nextAttemptAt": "2026-12-24T19:51:29.706Z",
-      "reading": null
+      "nextAttemptAt": null,
+      "reading": {
+        "at": "2026-12-24T19:49:12.366614+00:00",
+        "sha256": "ea5397e53427ce507cef95177275f2ed1c65204b5905ff14851193bc39395358",
+        "reader": "pagamento_inertia_publico"
+      },
+      "elapsedMinutes": 119
     },
     {
       "id": "9a655e6e7d9fbf6192767d92e2be912208b3ac206999b6e31d8221c261a8ca78",
@@ -72,27 +77,32 @@
       "id": "ff318a6ef06e4839fefca496e185d5f419f1c47292308b5a500a3a694d88ec52",
       "firstSeenAt": "2026-12-24T01:32:49.682Z",
       "firstReason": "http_403",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
-      "reason": "http_403",
+      "status": "recuperado",
+      "decision": "confirmado",
+      "closedAt": "2026-12-24T20:07:58.837Z",
+      "reason": "",
       "recoveryAttempts": 2,
       "attemptedAt": "2026-12-24T17:51:28.981Z",
-      "nextAttemptAt": "2026-12-24T21:51:28.981Z",
-      "reading": null
+      "nextAttemptAt": null,
+      "reading": {
+        "at": "2026-12-24T19:49:12.491702+00:00",
+        "sha256": "fec49ba1b89f9a67870390148c3ce4cb465c6b0fafcc3342b0bf698292df21c6",
+        "reader": "readability"
+      },
+      "elapsedMinutes": 1097
     }
   ],
   "summary": {
     "newPending": 0,
     "priorWaiting": 6,
-    "recoveredSinceLast": 0,
+    "recoveredSinceLast": 2,
     "after429": 0,
     "integrityWarnings": 0,
-    "waiting": 6,
+    "waiting": 4,
     "older24": 1,
     "older48": 0,
     "barriers": 0,
-    "recovered": 0,
+    "recovered": 2,
     "windows": [
       {
         "hours": 24,

@@ -42,6 +42,10 @@ export function decideSimpleTriage(item) {
     status: item.catalogDecision === 'confirmado' ? 'confirmado' : item.catalogDecision === 'descartado' ? 'descartado' : 'revisao',
     reason: item.alternativeDecision.reason || 'Decisão por fonte alternativa preservada.', method: 'fonte_alternativa' };
   if (body.length < 100 && item.readingAdmission) return admissionTriage(base, item.readingAdmission);
+  const paid = /^Detalhes do pagamento \| (Data do pagamento: (\d{4}-\d\d-\d\d)) \| Exercício: \d{4} \| Empenho: /i.exec(body);
+  if (paid && /\/despesas\/pagamento\/\d{4}\/\d+\/\d+\/\d+\/?$/.test(base.sourceUrl) &&
+      Date.parse(item.publishedAt)-Date.parse(paid[2])>365*86400000)
+    return reject('Pagamento de exercício anterior reapareceu no índice. Não comprova novo contrato de rateio.',paid[1],'filtro_de_data');
   if (/\/(?:category|categoria|tag)\/|\/(?:noticias|news)\/?(?:[?#]|$)/i.test(base.sourceUrl))
     return reject('Página de listagem usada apenas para descoberta; as notícias individuais têm decisão própria.', base.sourceUrl, 'filtro_de_listagem');
   if (item.duplicatePublication) return processing('Comparar automaticamente a publicação com a versão já arquivada.', 'conferir_duplicata');
@@ -68,7 +72,7 @@ export function decideSimpleTriage(item) {
   // A published rule or operative legal ratification is itself the fact. A
   // generic older AI interpretation must not turn it into accession/control,
   // or require human rereading solely because the regulation is lengthy.
-  if (literalRule && ['published_inspection_rule','published_governance_rule','ratified_protocol','documentary_exclusion',
+  if (literalRule && ['published_contribution','published_inspection_rule','published_governance_rule','ratified_protocol','documentary_exclusion',
     'legal_entry_authorization','approved_legislative_project','public_service_agreement','authorized_public_cooperation','court_notice','consortium_budget_act','recorded_receipt',
     'documented_rateio','performed_institutional_activity','reported_ongoing_work','reported_institutional_dispute','initiated_inspection','signed_cooperation','signed_municipal_protocol','documented_composition','court_decision','ratified_statute'].includes(rule.proofKind))
     return { ...base, status: rule.category==='GERAL'?'descartado':'confirmado', evidence:literalRule,

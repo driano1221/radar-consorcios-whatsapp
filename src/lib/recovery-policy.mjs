@@ -39,12 +39,12 @@ export function pdfRecoveryDue(row,{requestedIds=[],hasText=false,reviewed=false
     now-Date.parse(previous.tentado_em||0)>=recoveryDelayMs(previous.tentativas,pending);
 }
 
-export function recoveryAttempt(row, { now, reason = '', resolvedUrl = '' }) {
+export function recoveryAttempt(row, { now, reason = '', resolvedUrl = '', waitUntil=0 }) {
   const attempts = Number(row.article_attempts || 0) + 1;
   return { ...row, article_attempted_at: now, article_attempts: attempts,
     article_recovery_reason: reason,
     article_recovery_status: reason ? 'aguardando_recuperacao' : 'recuperado',
-    article_next_attempt_at: reason ? new Date(Date.parse(now) + recoveryDelayMs(attempts,row.triagem_automatica?.status==='processando')).toISOString() : '',
+    article_next_attempt_at: reason ? new Date(Math.max(waitUntil,Date.parse(now) + recoveryDelayMs(attempts,row.triagem_automatica?.status==='processando'))).toISOString() : '',
     ...(resolvedUrl ? { article_resolved_url: resolvedUrl } : {}) };
 }
 

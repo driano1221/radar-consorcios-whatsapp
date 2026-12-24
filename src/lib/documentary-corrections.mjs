@@ -14,6 +14,11 @@ export function documentaryCorrection(title, text, sourceUrl = '') {
   if (draftHeading && /\bparticipar do cons[oó]rcio\b/i.test(draftHeading[0]) && /\bjustificativa\b/i.test(text))
     return reject('projeto do Executivo com justificativa de participação',
       'a proposta não comprova lei sancionada nem ingresso',draftHeading);
+  // A published contribution is a financial act, not proof of signature or payment.
+  const contribution=/^[\p{L}][\p{L} '-]{1,65} fixou em R\$\s*[\d.]+,\d{2} a contribui[cç][aã]o ao Cons[oó]rcio Intermunicipal [^.!?]{5,130} para o contrato de rateio de 20\d{2}\.\s+O Decreto n[º°.]?\s*[\d.]+\/20\d\d,\s*publicado [^.!?]{0,80}no Di[aá]rio Oficial do Munic[ií]pio/iu.exec(head);
+  if (contribution && !/\b(?:n[aã]o|hip[oó]tese|projeto|minuta|revogad[oa]|suspens[oa]|anulad[oa]|retifica[cç][aã]o|desmente|falso|revogou|seria|poderia|caso|se|cogita)\b/i.test(title+' '+text.replace(/\bn[aã]o representa cobran[cç]a direta\b/gi,'')))
+    return result('FINANÇAS','published_contribution','contribuição municipal fixada por decreto para rateio futuro, sem comprovação de assinatura ou pagamento',
+      'valor, consórcio destinatário, exercício e decreto publicado identificados no texto',contribution);
   // Decide the operative act before scoring words in annexes and legal recitals.
   const court = /\bTribunal de Contas[^.!?]{0,100}?\b(?:confirmou|determinou|manteve) a suspens[aã]o\b[^.!?]{0,300}/i.exec(text);
   if (court && /\b(?:cons[oó]rcio|CIM[A-Z]*)\b/i.test(court[0]) && /cons[oó]rcio (?:p[uú]blico|intermunicipal|interfederativo)/i.test(title + ' ' + text.slice(0,700)) &&

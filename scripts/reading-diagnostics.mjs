@@ -41,6 +41,11 @@ const lines = ['### Diagnóstico de leitura',
   'Aguardando leitura: '+s.waiting+' · há 24 h ou mais: '+s.older24+' · há 48 h ou mais: '+s.older48,
   'Íntegras verificadas: '+s.recovered+' · barreiras técnicas: '+s.barriers];
 for (const w of s.windows) lines.push('- Em '+w.hours+' h: '+(w.due ? w.recovered+'/'+w.due+' ('+w.percent+'%)' : 'sem janela completa')+' · ainda em observação: '+w.tooEarly);
+const progress=JSON.parse(await optional('data/catalogo/recuperacao-inteligente.json','{}'));
+for(const [id,b] of Object.entries(progress.pages||{}))
+  lines.push('- Anexo '+id.slice(0,8)+' · '+b.pages.length+'/'+b.total+' páginas guardadas. Leitura parcial, sem decisão.');
+for(const [id,leads] of Object.entries(progress.leads||{}))
+  lines.push('- Documento '+id.slice(0,8)+' · possíveis fontes no acervo, sem equivalência automática: '+leads.map(x=>x.slice(0,8)).join(', '));
 const collection = JSON.parse(await optional(path.join(output,'http-collection.json'),'[]'));
 const batches = (await optional(path.join(output,'http-recovery.ndjson'),'')).trim().split('\n').filter(Boolean).map(JSON.parse);
 for (const host of [collection,...batches].flat()) {

@@ -2,7 +2,11 @@ import { createHttpAudit } from '../src/lib/http-audit.mjs';
 import { mkdir, appendFile } from 'node:fs/promises';
 import { planRecovery } from '../src/lib/recovery-queue.mjs';
 import { readArticleTexts, writeArticleTexts } from '../src/lib/article-text-files.mjs';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile, rename } from 'node:fs/promises';
+import {readAmmBatch,cdnPermission} from '../src/lib/amm-batches.mjs';
+import {hostRecovery} from '../src/lib/host-recovery.mjs';
+import {browserReader} from '../src/lib/public-render.mjs';
+import {archiveOptions} from '../src/lib/recovery-readers.mjs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -59,7 +63,17 @@ const eligible = [...records.values()].filter((row) => !textById.has(row.id) &&
     /^https:\/\/news\.google\.com\//.test(row.url) && contentQuality(row.titulo, row.trecho) !== 'trecho_disponivel')) &&
   ((requestedId || requestedIds.length) ||
     pendingTriage || titleOnlyGoogle || isRecoveryLead(row)));
-const queue = planRecovery(eligible, {limit,alternateById,pendingTriage});
+const progressFile=path.join(directory,'recuperacao-inteligente.json');
+let progress={pages:{},pauses:{},leads:{}};
+try{progress=JSON.parse(await readFile(progressFile,'utf8'));}
+catch(error){if(error.code!=='ENOENT')throw error;}
+const before=JSON.stringify(progress);
+for(const [host,end] of Object.entries(state.readingPauses||{}))
+  progress.pauses[host]=Math.max(progress.pauses[host]||0,end);
+const gate=hostRecovery(progress.pauses);
+const cdn='https://cdn-amm.diariomunicipal.org/';
+const pause=url=>gate.until(url) || (url.startsWith('https://amm.diariomunicipal.org/publicacao/')&&gate.until(cdn));
+const queue = planRecovery(eligible, {limit,alternateById,pendingTriage,interleave:pendingTriage,paused:pause});
 const candidates = queue.selected
   .map((row) => ({ kind: 'news', title: row.titulo,
     url: alternateById.get(row.id) || row.article_resolved_url || row.article_url || row.url, source: row.fonte,
@@ -68,13 +82,38 @@ const candidates = queue.selected
 const failureReasons = new Map();
 const resolvedUrls = new Map();
 const attemptedIds = new Map();
-const httpAudit = createHttpAudit();
+const httpAudit = createHttpAudit(Date.now,gate);
+const copies=new Map();
+for(const item of candidates){
+  const row=records.get(item.catalogId);
+  if(row.decisao_base!=='processando'||row.enviado_em)continue;
+  const {copy,leads}=archiveOptions(row,records,textById);
+  if(leads.length)progress.leads[row.id]=leads;
+  if(copy&&!reviewed.has(row.id)&&copy.url_artigo===item.url)copies.set(row.id,copy);
+}
+const started=Date.now(),checkAccess=cdnPermission();
+const skip=item=>{
+  if(copies.has(item.catalogId))return true;
+  if(!pause(item.url))return false;
+  queue.deferred.set(item.catalogId,'leitura adiada por recuo do servidor');
+  return true;
+};
 const result = await enrichArticles(candidates, { fetchImpl: httpAudit.observe('recuperação'), limit, concurrency: 1, maxDurationMs: 90000,
+  shouldDefer:skip,
+  renderPublic:pendingTriage&&apply&&process.env.GITHUB_ACTIONS==='true'&&process.env.GITHUB_EVENT_NAME==='schedule'?
+    browserReader():undefined,
+  readBatch:(html,item,fetchImpl)=>records.get(item.catalogId)?.decisao_base==='processando'?
+    readAmmBatch(html,item,{cache:progress.pages,fetchImpl,checkAccess,deadline:Math.min(started+88000,Date.now()+16000)}):null,
   // Selection already checks relevance or previous recovery attempts above.
   includeUnsignaled: true, requireOriginal: pendingTriage, preserveOrder: pendingTriage,
   onAttempt: (item) => attemptedIds.set(item.catalogId,new Date().toISOString()),
   onResolved: (item, url) => resolvedUrls.set(item.catalogId, url),
   onFailure: (item, reason) => failureReasons.set(item.catalogId, reason) });
+for(const item of result.items){
+  const copy=copies.get(item.catalogId);
+  if(copy)Object.assign(item,{articleUrl:copy.url_artigo,articleReader:copy.leitor,rawText:copy.texto,
+    summary:copy.texto.slice(0,1800),contentProvenance:'pagina_original'});
+}
 if (apply && process.env.RADAR_READ_METRICS === 'true') {
   const out = path.join(root,'output');
   try {
@@ -84,16 +123,26 @@ if (apply && process.env.RADAR_READ_METRICS === 'true') {
 }
 if(pendingTriage && apply){
   for(const row of eligible){
-    const reason=attemptedIds.has(row.id)?'tentativa realizada':queue.deferred.get(row.id) || 'limite de tempo da rodada';
+    const reason=copies.has(row.id)?'íntegra conferida no acervo':
+      attemptedIds.has(row.id)?'tentativa realizada':queue.deferred.get(row.id) || 'limite de tempo da rodada';
     row.article_queue_observation={at:attemptedAt,reason,runId:process.env.GITHUB_RUN_ID || ''};
   }
 }
 let changed = 0; let newCandidates = 0;
 for (const item of result.items) {
-  if (!attemptedIds.has(item.catalogId)) continue;
+  if (!attemptedIds.has(item.catalogId)&&!copies.has(item.catalogId)) continue;
   const row = records.get(item.catalogId);
-  records.set(row.id, recoveryAttempt(row, { now: attemptedIds.get(item.catalogId),
-    reason: failureReasons.get(row.id) || '', resolvedUrl: resolvedUrls.get(row.id) }));
+  const reason=failureReasons.get(row.id)||'';
+  if(reason==='paginas_em_andamento'||reason==='recuo_servidor'){
+    const partial=progress.pages[row.id];
+    row.article_queue_observation={at:attemptedAt,reason:partial?
+      'páginas verificadas: '+partial.pages.length+'/'+partial.total:'leitura adiada por recuo do servidor'};
+    console.log('[recuperação]',row.id.slice(0,8),row.article_queue_observation.reason);
+    continue;
+  }
+  if(!copies.has(row.id))records.set(row.id, recoveryAttempt(row, { now: attemptedIds.get(item.catalogId),
+    reason, waitUntil:pause(resolvedUrls.get(row.id)||item.url)||0, resolvedUrl: resolvedUrls.get(row.id) }));
+  else records.set(row.id,attachRecoveredText(row,copies.get(row.id)));
   if(apply&&process.env.PERSIST_STATE==='true'&&checkpointRecoveryFailure(state,records.get(row.id),{runId:process.env.GITHUB_RUN_ID||''}))
     await saveState(path.join(root,'state/news-state.json'),state);
   console.log(`[retroativo:acesso] ${row.id.slice(0, 8)} ${failureReasons.get(row.id) || 'texto recuperado'}`);
@@ -101,7 +150,7 @@ for (const item of result.items) {
   const fullText = redactPublicText(item.rawText || item.summary || '');
   const textHash = createHash('sha256').update(fullText).digest('hex');
   textById.set(row.id, { documento_id: row.id, url_original: row.url,
-    url_artigo: item.articleUrl, recuperado_em: attemptedAt,
+    url_artigo: item.articleUrl, recuperado_em: new Date().toISOString(),
     leitor: item.articleReader || '', texto_sha256: textHash, texto: fullText });
   if (reviewed.has(row.id) || row.enviado_em) {
     records.set(row.id, attachRecoveredText(records.get(row.id), textById.get(row.id)));
@@ -139,6 +188,15 @@ for (const item of result.items) {
   changed += 1;
 }
 console.log(`[retroativo] ${candidates.length} selecionado(s), ${result.attempted} tentativa(s), ${changed} texto(s) recuperado(s), ${newCandidates} sugestão(ões) para revisão${includeSent ? '; envios antigos incluídos, sem reenviar' : ''}.`);
+for(const bucket of [progress.pages,progress.leads])for(const id of Object.keys(bucket)){
+  const row=records.get(id);
+  if(!row||textById.has(id)||row.decisao_base!=='processando')delete bucket[id];
+}
+if(apply&&JSON.stringify(progress)!==before){
+  const tmp=progressFile+'.'+process.pid+'.tmp';
+  await writeFile(tmp,JSON.stringify(progress)+'\n');
+  await rename(tmp,progressFile);
+}
 if (apply && candidates.length) {
   await writeArticleTexts(directory, [...textById.values()]
     .sort((a, b) => a.documento_id.localeCompare(b.documento_id)));

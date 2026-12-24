@@ -1,6 +1,7 @@
 import { createHttpAudit } from './lib/http-audit.mjs';
+import {hostRecovery} from './lib/host-recovery.mjs';
 import {sourceWindow,planCoverage} from './lib/collection-window.mjs';
-import { mkdir, writeFile, appendFile } from 'node:fs/promises';
+import { mkdir, writeFile, appendFile, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { loadPublicationIndex, canAlert } from './lib/publication-index.mjs';
 import { reviewedPending, isReviewedPending } from './lib/queued-review.mjs';
@@ -75,7 +76,12 @@ async function main() {
   pruneState(state, config.stateRetentionDays, config.pendingRetentionDays);
 
   console.log('Consultando janelas por fonte, com sobreposição.');
-  const httpAudit = createHttpAudit();
+  const pauses=state.readingPauses ||= {};
+  try{
+    const prior=JSON.parse(await readFile('data/catalogo/recuperacao-inteligente.json','utf8'));
+    for(const [host,end] of Object.entries(prior.pauses||{}))pauses[host]=Math.max(pauses[host]||0,end);
+  }catch(error){if(error.code!=='ENOENT')console.warn('[recuperação] Recuos anteriores indisponíveis.');}
+  const httpAudit = createHttpAudit(Date.now,hostRecovery(pauses));
   const sourceRequests = [
     ['Google News', () => fetchGoogleNews(config.googleNews, sinceFor('Google News'))],
     ['Querido Diário', () => fetchQueridoDiario(config.queridoDiario, sinceFor('Querido Diário'))],

@@ -1,4 +1,6 @@
 import {createHash} from 'node:crypto';
+import {historyRows,validCompanyId} from './consortium-history.mjs';
+import {documentaryCorrection} from './documentary-corrections.mjs';
 import places from '../../config/municipios-ibge.json' with {type:'json'};
 const norm=s=>String(s||'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ').trim();
 const units={'11':'RO','12':'AC','13':'AM','14':'RR','15':'PA','16':'AP','17':'TO','21':'MA','22':'PI','23':'CE','24':'RN','25':'PB','26':'PE','27':'AL','28':'SE','29':'BA','31':'MG','32':'ES','33':'RJ','35':'SP','41':'PR','42':'SC','43':'RS','50':'MS','51':'MT','52':'GO','53':'DF'};
@@ -64,6 +66,30 @@ export function refineMetadata(item,stored,{identityHold=false}={}){
   const uf=m.uf.value, original=supportedBody(item,stored);
   const reviewed=item.editorialReview?.facts || {};
   if ((reviewed.consorcios?.length || 0)>1 || (reviewed.municipios?.length || 0)>1) return;
+  // The grammatical subject fixed the contribution. A headquarters address,
+  // the state of the consortium or the reporter's location cannot supply it.
+  if(original && !item.editorialReview && !m.warnings.length && stored.documento_id===item.id &&
+    [item.articleUrl,item.url].includes(stored.url_artigo) &&
+    documentaryCorrection(item.title||'',stored.texto)?.proofKind==='published_contribution'){
+    const parties=/^([a-z '-]{2,65}) fixou em r\$\s*[\d.]+,\d{2} a contribuicao ao (consorcio intermunicipal [^()]{5,130}) \(([a-z0-9-]+)\) para o contrato de rateio/.exec(original);
+    if(parties){
+      const [,place,entity,acronym]=parties;
+      const cities=[...byUF].filter(([,towns])=>towns.has(place));
+      const orgs=historyRows().filter(r=>norm(r.name)===entity && norm(r.acronym)===acronym && validCompanyId(r.cnpj));
+      const org=orgs[0],state=cities[0]?.[0];
+      if(cities.length===1 && org && orgs.every(r=>r.cnpj===org.cnpj && r.uf===state) &&
+        !m.names.some(n=>norm(n)!==entity) && (!uf||uf===state) &&
+        (!m.municipality.value||norm(m.municipality.value)===place) &&
+        !(item.links||[]).some(l=>l.taxId&&String(l.taxId).replace(/\D/g,'')!==org.cnpj)){
+        const source=stored.url_artigo;
+        m.names=[org.name];m.consortium=field(org.name,source);
+        m.uf=field(state,'Município único na base do IBGE · '+source);
+        m.municipality=field(cities[0][1].get(place),source);
+        m.parties={role:'Município fixou a contribuição ao consórcio por decreto. Assinatura e pagamento não demonstrados.',source};
+        m.accepted=true;return;
+      }
+    }
+  }
   const lead=original.slice(0,2200);
   const excerpt=norm(item.evidence);
   const page=reviewed.pagina_pdf || reviewed.pagina;

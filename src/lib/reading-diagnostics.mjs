@@ -19,6 +19,7 @@ export function verifiedReading(row, body, now) {
 export function normalizedFailure(message='') {
   const code = message.match(/\bhttp[ _](\d{3})\b/i);
   if (code) return 'http_'+code[1];
+  if (/páginas verificadas/i.test(message)) return 'leitura_parcial';
   if (/timeout|timed out|sem_resposta|aborted/i.test(message)) return 'sem_resposta';
   if (/adiada|limite por fonte|limite de tempo|limite da rodada/i.test(message)) return 'adiado';
   if (/excede|limite_paginas|grande_demais|limite_pdf/i.test(message)) return 'limite_documento';
@@ -80,7 +81,7 @@ export function updateReadings({previous=[], observations, now, runId}) {
     }
     const barrier = method==='barreira_de_leitura';
     const attempts = Number(row.article_attempts || 0);
-    const reason = normalizedFailure(portalError || row.article_recovery_reason ||
+    const reason = normalizedFailure((row.article_queue_observation?.reason?.startsWith('páginas verificadas') && row.article_queue_observation.reason) || portalError || row.article_recovery_reason ||
       (row.article_queue_observation?.reason!=='tentativa realizada' && row.article_queue_observation?.reason || ''));
     const status = reading ? 'recuperado' : barrier ? 'barreira' :
       decision==='processando' || portalError ? 'aguardando' : 'encerrado_sem_integra';

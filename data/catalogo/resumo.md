@@ -1,8 +1,8 @@
 # Panorama da base histórica
 
 - 16031 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
-- 625 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
-- 156 identidades candidatas de consórcios; 387 vínculos documentais, dos quais 87 apoiados em fonte complementar conferida. A identidade e os eventos ainda exigem validação independente.
+- 626 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
+- 157 identidades candidatas de consórcios; 388 vínculos documentais, dos quais 88 apoiados em fonte complementar conferida. A identidade e os eventos ainda exigem validação independente.
 - 292 documentos relevantes sem identidade segura, listados em `identidade-pendente.csv`.
 
 ## Registros por tema
@@ -12,7 +12,7 @@
 | ATUAÇÃO | 181 |
 | RATEIO | 173 |
 | GOVERNANÇA | 101 |
-| FINANÇAS | 39 |
+| FINANÇAS | 40 |
 | ADESÃO AUTORIZADA | 35 |
 | CONTROLE | 34 |
 | PROTOCOLO | 26 |
@@ -36,6 +36,7 @@
 | 2026-12-24 | RATEIO — aditivo de rateio formalizado; pagamento e novo ingresso não comprovados | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [1º TERMO ADITIVO CONTRATO DE RATEIO Nº 88/2026](https://www.diariomunicipal.com.br/amp/materia/C5337804) |
 | 2026-12-24 | PROTOCOLO — ratificação legal do protocolo; ingresso homologado, constituição e rateio assinado não comprovados | confirmado pela triagem — dispositivo legal ratifica protocolo; não inferir efeitos posteriores | [LEI Nº 2.203, DE 14 DE DEZEMBRO DE 2026](https://www.diariomunicipal.com.br/amupe/materia/A19C1583) |
 | 2026-12-24 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRATO DE RATEIO 02/2027 - MATINHOS](https://www.diariomunicipal.com.br/amp/materia/7DA4AD81) |
+| 2026-12-23 | FINANÇAS — contribuição municipal fixada por decreto para rateio futuro, sem comprovação de assinatura ou pagamento | confirmado pela triagem — valor, consórcio destinatário, exercício e decreto publicado identificados no texto | [PG fixa repasse de R$ 12 milhões ao CimSaúde em 2027 - Jornal Ponta Grossa](https://news.google.com/rss/articles/CBMipgFBVV95cUxPZ055TVFOSnBlN2pQdDdNamxYSklHM3phVzJTNkFMZnVkeEVWRmtuV1RwZzk1cFpkbldab3A4VS1MOU5iTWt4b2t6N3l2aUZIZ2t0UUg1MWo4OFl5UFVNYWxSamZ1Z3FFSGl2bUZ4Q09pMXlWMjlVQTVRZGxtb05qQlAwTDA4QWRESHZqTEplRkZFU1JHcFRlWklTS29TZjBXWVljMDFR?oc=5) |
 | 2026-12-23 | ATUAÇÃO — instrumento município–consórcio publicado; execução, pagamento e novo ingresso não inferidos | confirmado pela triagem — partes públicas e objeto do instrumento identificados; fornecedor privado não é o fato aceito | [TERMO ADITIVO AO CONVÊNIO Nº 111/2026 QUE ENTRE SI CELEBRAM O MUNICÍPIO DE FÊNIX E O CONSÓRCIO INTERGESTORES PARANÁ SAÚDE, COM VISTAS A OPERACIONALIZAÇÃO DAS AÇÕES DE ASSISTÊNCIA FARMACÊUTICA DO SUS NO MUNICÍPIO.](https://www.diariomunicipal.com.br/amp/materia/9CF5075D) |
 | 2026-12-23 | ATUAÇÃO — instrumento município–consórcio publicado; execução, pagamento e novo ingresso não inferidos | confirmado pela triagem — partes públicas e objeto do instrumento identificados; fornecedor privado não é o fato aceito | [EXTRATO DE CONTRATO ADMINISTRATIVO Nº 116/2026](https://amm.diariomunicipal.org/publicacao/1969833/) |
 | 2026-12-23 | ADESÃO — relato — conferir documento original | descartado pela triagem — Regra e segunda leitura rejeitam o conteúdo examinado. | [Legislação Federal - Senado Federal](https://news.google.com/rss/articles/CBMiVEFVX3lxTFBKRmdyWFdGT1pXYnFCT0NJcTgwRnp0ajdfbVVUekp1QlA1R2FxaEp4STY3aUk3bUI5UzltbE9uRUJocVhfMzl0T2pDaThpaGlaMHVPQQ?oc=5) |
@@ -45,6 +46,5 @@
 | 2026-12-23 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRATO DE RATEIO N° 24/2027](https://diariomunicipal.sc.gov.br/atos/9171610) |
 | 2026-12-23 | GOVERNANÇA — ratificação de alteração contratual/protocolo publicada; não é novo ingresso nem novo rateio | confirmado pela triagem — dispositivo inicial ratifica alteração de instrumento já existente; cláusulas do anexo não são fatos ocorridos | [Lei Ordinária Nº 3318, de 12 de novembro de 2026 - Câmara Municipal de Viçosa](https://news.google.com/rss/articles/CBMibkFVX3lxTE5DTEdIMWFtR0JlLXZRVmtYSXk4Y3NNZVBrN1pvLVMySTRNS0QtTERRYVYzbmFnLUhzV1BJaDRURU1oeHBGUG9LQ0JSX2dlMXVFNFRrVG5OOUlyRVFFN1BOUnJfbVVBWnlwdVlyRERR?oc=5) |
 | 2026-12-22 | GOVERNANÇA — ratificação de alteração contratual/protocolo publicada; não é novo ingresso nem novo rateio | confirmado pela triagem — dispositivo inicial ratifica alteração de instrumento já existente; cláusulas do anexo não são fatos ocorridos | [Lei Ordinária nº 1.807/2026, 21 de dezembro de 2026](https://amm.diariomunicipal.org/publicacao/1968909/) |
-| 2026-12-22 | GOVERNANÇA — ratificação de alteração contratual/protocolo publicada; não é novo ingresso nem novo rateio | confirmado pela triagem — dispositivo inicial ratifica alteração de instrumento já existente; cláusulas do anexo não são fatos ocorridos | [LEI MUNICIPAL Nº 1786 DE 21 DE DEZEMBRO DE 2026](https://www.diariomunicipal.com.br/amm-mg/materia/5F5F8CE7) |
 
 Veja todos os registros em `eventos.csv`. Classificação automática, publicação pelo radar e autorização legal não comprovam sozinhas a composição de um consórcio.
