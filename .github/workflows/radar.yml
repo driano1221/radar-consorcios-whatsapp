@@ -39,6 +39,7 @@ jobs:
     outputs:
       state_changed: ${{ steps.persist.outputs.changed }}
     env:
+      RADAR_READ_METRICS: 'true'
       BOT_STATE_PASSWORD: ${{ secrets.BOT_STATE_PASSWORD }}
       DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
       AI_REVIEW_ENABLED: ${{ vars.AI_REVIEW_ENABLED || 'true' }}
@@ -133,6 +134,11 @@ jobs:
         if: always() && steps.restore_session.outcome == 'success'
         run: npm run session:encrypt
 
+      - name: Medir bloqueios e recuperação em 24 e 48 horas
+        id: reading_audit
+        if: always() && steps.validate_catalog.outcome == 'success' && env.PERSIST_STATE == 'true' && env.PENDING_DELIVERY_IDS == ''
+        run: node scripts/reading-diagnostics.mjs --collection --apply
+
       - name: Persistir sessão e notícias enviadas
         id: persist
         if: always() && (steps.collect.outcome == 'success' || steps.collect.outcome == 'failure') && env.PERSIST_STATE == 'true'
@@ -156,6 +162,9 @@ jobs:
           persist_staged "chore: salvar recibos e estado do radar"
           if [ "${{ steps.validate_catalog.outcome }}" = "success" ]; then
             git add -- data/catalogo
+            if [ "${{ steps.reading_audit.outcome }}" = "success" ]; then
+              git add -- data/diagnosticos/leituras.json
+            fi
             persist_staged "chore: salvar acervo validado do radar"
             if [ -z "$PENDING_DELIVERY_IDS" ]; then
               node scripts/commit-gazette-cursors.mjs
@@ -173,6 +182,9 @@ jobs:
           path: |
             output/*preview.txt
             output/source-health.json
+            output/http-collection.json
+            output/http-recovery.ndjson
+            output/reading-audit.json
             output/article-enrichment-audit.json
             output/source-funnel.json
             output/classification-audit.json

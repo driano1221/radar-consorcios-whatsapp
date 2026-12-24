@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "at": "2026-12-24T19:29:36.892Z",
+  "runId": "referencia",
+  "records": [
+    {
+      "id": "414f2825044768b6d274dcd36db20cddf4055a050c1f5c35ee5bea9e47550a75",
+      "firstSeenAt": "2026-12-24T01:32:49.682Z",
+      "firstReason": "sem_resposta",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "sem_resposta",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-24T17:51:27.436Z",
+      "nextAttemptAt": "2026-12-24T21:51:27.436Z",
+      "reading": null
+    },
+    {
+      "id": "4c10ead178f966a9f949ea54280e014d3655720f620f69b1d984e02046c9947d",
+      "firstSeenAt": "2026-12-23T12:22:39.201Z",
+      "firstReason": "http_429",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "http_429",
+      "recoveryAttempts": 3,
+      "attemptedAt": "2026-12-24T10:22:18.516Z",
+      "nextAttemptAt": "2026-12-24T18:22:18.516Z",
+      "reading": null
+    },
+    {
+      "id": "76e39d36a7589159a7a6b3bd40825c950d378a66392fd8548f81a1657cf3e4bf",
+      "firstSeenAt": "2026-12-24T17:50:53.553Z",
+      "firstReason": "http_403",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "http_403",
+      "recoveryAttempts": 1,
+      "attemptedAt": "2026-12-24T17:51:29.706Z",
+      "nextAttemptAt": "2026-12-24T19:51:29.706Z",
+      "reading": null
+    },
+    {
+      "id": "9a655e6e7d9fbf6192767d92e2be912208b3ac206999b6e31d8221c261a8ca78",
+      "firstSeenAt": "2026-12-24T17:50:53.553Z",
+      "firstReason": "adiado",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "adiado",
+      "recoveryAttempts": 0,
+      "attemptedAt": null,
+      "nextAttemptAt": null,
+      "reading": null
+    },
+    {
+      "id": "d9bb1a80dfad5e951dd80f741090caacdd13d3b4ecefbdbd27006d0158e28cc2",
+      "firstSeenAt": "2026-12-24T17:50:53.553Z",
+      "firstReason": "adiado",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "adiado",
+      "recoveryAttempts": 0,
+      "attemptedAt": null,
+      "nextAttemptAt": null,
+      "reading": null
+    },
+    {
+      "id": "ff318a6ef06e4839fefca496e185d5f419f1c47292308b5a500a3a694d88ec52",
+      "firstSeenAt": "2026-12-24T01:32:49.682Z",
+      "firstReason": "http_403",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "http_403",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-24T17:51:28.981Z",
+      "nextAttemptAt": "2026-12-24T21:51:28.981Z",
+      "reading": null
+    }
+  ],
+  "summary": {
+    "newPending": 0,
+    "priorWaiting": 6,
+    "recoveredSinceLast": 0,
+    "after429": 0,
+    "integrityWarnings": 0,
+    "waiting": 6,
+    "older24": 1,
+    "older48": 0,
+    "barriers": 0,
+    "recovered": 0,
+    "windows": [
+      {
+        "hours": 24,
+        "due": 1,
+        "recovered": 0,
+        "outside": 1,
+        "tooEarly": 5,
+        "percent": 0
+      },
+      {
+        "hours": 48,
+        "due": 0,
+        "recovered": 0,
+        "outside": 0,
+        "tooEarly": 6,
+        "percent": null
+      }
+    ]
+  }
+}

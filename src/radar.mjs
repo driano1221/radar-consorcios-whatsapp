@@ -1,3 +1,4 @@
+import { createHttpAudit } from './lib/http-audit.mjs';
 import {sourceWindow,planCoverage} from './lib/collection-window.mjs';
 import { mkdir, writeFile, appendFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -74,11 +75,12 @@ async function main() {
   pruneState(state, config.stateRetentionDays, config.pendingRetentionDays);
 
   console.log('Consultando janelas por fonte, com sobreposição.');
+  const httpAudit = createHttpAudit();
   const sourceRequests = [
     ['Google News', () => fetchGoogleNews(config.googleNews, sinceFor('Google News'))],
     ['Querido Diário', () => fetchQueridoDiario(config.queridoDiario, sinceFor('Querido Diário'))],
     ['Feeds RSS', () => fetchRssFeeds(config.rssFeeds, sinceFor('Feeds RSS'))],
-    ['Scrapers web', () => fetchWebScrapers({ ...config.webScrapers, sinceFor, gazetteState: state }, sinceFor('Scrapers web'))],
+    ['Scrapers web', () => fetchWebScrapers({ ...config.webScrapers, httpAudit, sinceFor, gazetteState: state }, sinceFor('Scrapers web'))],
     ['SAPL', () => fetchSapl(config.sapl, sinceFor('SAPL'))],
     ['CIGA', () => fetchCiga(config.ciga, sinceFor('CIGA'))],
   ];
@@ -124,7 +126,9 @@ async function main() {
   }
   if (config.persistState) await writeFile(cursorPlan, JSON.stringify({...gazetteCursors,collectionThrough:planCoverage(sourceHealth,started,webNames)}, null, 2) + '\n', 'utf8');
   const cached = await reuseArticleTexts(catalogDirectory, collected);
-  const articleResult = await enrichArticles(cached.items);
+  const articleResult = await enrichArticles(cached.items, { fetchImpl: httpAudit.observe('artigos') });
+  if (config.persistState) await writeFile(path.join(config.outputDir,'http-collection.json'),
+    JSON.stringify(httpAudit.report(),null,2)+'\n','utf8').catch(()=>console.warn('[diagnóstico] Não foi possível gravar as métricas HTTP da coleta.'));
   console.log(`[texto] ${cached.reused} leitura(s) integral(is) preservada(s) reutilizada(s).`);
   if (config.persistState) {
     const stored = await persistArticleTexts(catalogDirectory, articleResult.items);

@@ -1,3 +1,5 @@
+import { createHttpAudit } from '../src/lib/http-audit.mjs';
+import { mkdir, appendFile } from 'node:fs/promises';
 import { planRecovery } from '../src/lib/recovery-queue.mjs';
 import { readArticleTexts, writeArticleTexts } from '../src/lib/article-text-files.mjs';
 import { readFile } from 'node:fs/promises';
@@ -66,12 +68,20 @@ const candidates = queue.selected
 const failureReasons = new Map();
 const resolvedUrls = new Map();
 const attemptedIds = new Map();
-const result = await enrichArticles(candidates, { limit, concurrency: 1, maxDurationMs: 90000,
+const httpAudit = createHttpAudit();
+const result = await enrichArticles(candidates, { fetchImpl: httpAudit.observe('recuperação'), limit, concurrency: 1, maxDurationMs: 90000,
   // Selection already checks relevance or previous recovery attempts above.
   includeUnsignaled: true, requireOriginal: pendingTriage, preserveOrder: pendingTriage,
   onAttempt: (item) => attemptedIds.set(item.catalogId,new Date().toISOString()),
   onResolved: (item, url) => resolvedUrls.set(item.catalogId, url),
   onFailure: (item, reason) => failureReasons.set(item.catalogId, reason) });
+if (apply && process.env.RADAR_READ_METRICS === 'true') {
+  const out = path.join(root,'output');
+  try {
+    await mkdir(out,{recursive:true});
+    await appendFile(path.join(out,'http-recovery.ndjson'),JSON.stringify(httpAudit.report())+'\n');
+  } catch { console.warn('[diagnóstico] Não foi possível gravar as métricas HTTP de recuperação.'); }
+}
 if(pendingTriage && apply){
   for(const row of eligible){
     const reason=attemptedIds.has(row.id)?'tentativa realizada':queue.deferred.get(row.id) || 'limite de tempo da rodada';

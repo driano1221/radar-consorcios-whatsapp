@@ -367,7 +367,8 @@ export async function fetchWebScrapers(config, since, fetchImpl = fetch) {
   }
   const activeSites = config.sites.filter((site) => site.enabled !== false);
   const settled = await Promise.allSettled(
-    activeSites.map((site) => fetchSite(site, config.sinceFor?.(site.name) || since, config, fetchImpl)),
+    activeSites.map((site) => fetchSite(site, config.sinceFor?.(site.name) || since, config,
+      config.httpAudit?.observe(site.name,fetchImpl) ?? fetchImpl)),
   );
   const items = [];
   const diagnostics = config.sites
