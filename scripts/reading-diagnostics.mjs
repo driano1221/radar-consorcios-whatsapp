@@ -1,7 +1,7 @@
 import { readFile, mkdir, writeFile, rename, appendFile } from 'node:fs/promises';
 import path from 'node:path';
 import { buildDashboardData, readDashboardInputs } from './build-dashboard.mjs';
-import { updateReadings } from '../src/lib/reading-diagnostics.mjs';
+import { updateReadings, followReadings } from '../src/lib/reading-diagnostics.mjs';
 
 const output = path.resolve(process.env.OUTPUT_DIR || 'output');
 const file = 'data/diagnosticos/leituras.json';
@@ -32,6 +32,7 @@ const observations = archive.flatMap(row=>{
 });
 const report = updateReadings({previous:previous.records,observations,now:Date.now(),
   runId:process.env.GITHUB_RUN_ID || 'referencia'});
+report.followUp = followReadings(previous,report);
 const {summary:s} = report;
 const lines = ['### Diagnóstico de leitura',
   'Contagem HTTP por servidor e etapa, incluindo repetições. Uma resposta 2xx por si só não comprova leitura.',
@@ -49,6 +50,17 @@ for (const host of [collection,...batches].flat()) {
   lines.push('- '+name+' · '+host.attempts+' solicitações · 403: '+(host.responses[403]||0)+' · 429: '+(host.responses[429]||0)+
     ' · primeira restrição na solicitação '+b.requestNumber+' após '+b.prior2xx+' respostas 2xx · intervalo anterior (ms): '+(b.gapMs??'—')+
     ' · espera indicada (ms): '+(b.retryAfterMs??'ausente')+' · novas solicitações após a restrição: '+b.startsAfterBlock);
+}
+for (const b of report.followUp?.balances || []) {
+  if (previous.followUp.balances.some(old=>old.hours===b.hours)) continue;
+  const br = t => new Date(t).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'});
+  lines.push('### Grupo inicial · '+b.hours+' h · corte em '+br(b.cutoff)+' (Brasília)',
+    'Leituras comprovadas até o corte: '+b.recovered+'/'+b.items.length+'. Sem verificação de integridade: '+b.uncertain+'.',
+    'Situação e tentativas observadas em '+br(b.observedAt)+' (Brasília).',
+    ['Documento | Leitura até o corte | Tentativas | Situação | Decisão | Motivo',
+      '---|---|---:|---|---|---',...b.items.map(i=>[i.name,i.readByCutoff===null ? 'incerta' :
+        i.readByCutoff ? 'sim' : i.readingAt ? 'após o corte' : 'sem prova',
+        i.observedAttempts ?? '—',i.observedStatus,i.observedDecision || '—',i.observedReason || '—'].join(' | '))].join('\n'));
 }
 const message = lines.join('\n\n')+'\n';
 console.log(message);

@@ -34,6 +34,33 @@ export function measureReadings(records, now, hours) {
     tooEarly: records.length-due.length, percent: due.length ? Math.round(1000*recovered/due.length)/10 : null };
 }
 
+// The one-off follow-up uses a common start, independent of each document's age.
+// A delayed job can prove an earlier reading by timestamp, but cannot backdate
+// the current editorial decision. Keep each published balance immutable.
+export function followReadings(previous, report) {
+  const watch = previous.followUp;
+  if (!watch) return;
+  const balances = [...watch.balances];
+  const byId = new Map(report.records.map(r=>[r.id,r]));
+  for (const hours of [24,48]) {
+    const cutoff = ms(watch.startedAt)+hours*hour;
+    if (ms(report.at)<cutoff || balances.some(b=>b.hours===hours)) continue;
+    const items = watch.documents.map(({id,name})=>{
+      const r = byId.get(id);
+      const reliable = r && !r.integrityWarning;
+      const readByCutoff = reliable ? !!r.reading && ms(r.reading.at)<=cutoff : null;
+      return {id,name,readByCutoff,readingAt:r?.reading?.at ?? null,
+        observedStatus:reliable ? r.status : 'verificar_integridade',
+        observedDecision:r?.decision ?? null, observedReason:r?.reason ?? null,
+        observedAttempts:r?.recoveryAttempts ?? null};
+    });
+    balances.push({hours,cutoff:new Date(cutoff).toISOString(),observedAt:report.at,runId:report.runId,
+      recovered:items.filter(i=>i.readByCutoff).length,
+      uncertain:items.filter(i=>i.readByCutoff===null).length,items});
+  }
+  return {...watch,balances};
+}
+
 // Start at discovery, not the most recent retry. Keep unresolved entries across
 // skipped runs and missing archive rows. Closing by barrier is never recovery.
 export function updateReadings({previous=[], observations, now, runId}) {

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createHash } from 'node:crypto';
 import { createHttpAudit } from '../src/lib/http-audit.mjs';
-import { updateReadings, verifiedReading, normalizedFailure } from '../src/lib/reading-diagnostics.mjs';
+import { updateReadings, verifiedReading, normalizedFailure, followReadings } from '../src/lib/reading-diagnostics.mjs';
 
 const hour=3600000, start=Date.parse('2026-12-24T01:00:00Z');
 const at=h=>new Date(start+h*hour).toISOString();
@@ -14,6 +14,25 @@ const waiting={row,decision:'processando'};
 function snapshot(hours, previous, ...observations) {
   return updateReadings({now:start+hours*hour,runId:'1',previous:previous?.records,observations});
 }
+test('o grupo fixo exclui entradas posteriores e conserva o primeiro balanço',()=>{
+  const first={followUp:{startedAt:at(4),documents:[{id:row.id,name:'A'}],balances:[]}};
+  const before={at:at(27),records:[]};
+  assert.deepEqual(followReadings(first,before),first.followUp);
+  const records=[{id:row.id,reading:{at:at(29)},status:'recuperado'},{id:'outro',reading:{at:at(6)}}];
+  const one=followReadings(first,{at:at(31),records,runId:'r1'});
+  assert.deepEqual(one.balances.map(b=>[b.hours,b.items.length,b.recovered]),[[24,1,0]]);
+  const two=followReadings({followUp:one},{at:at(52),records,runId:'r2'});
+  assert.deepEqual(two.balances.map(b=>[b.runId,b.recovered]),[['r1',0],['r2',1]]);
+  assert.deepEqual(followReadings({followUp:two},{at:at(90),records:[]}),two);
+  assert.equal(first.followUp.balances.length,0);
+});
+test('primeira execução após os dois cortes conserva prova no limite e sinaliza ausência e divergência',()=>{
+  const first={followUp:{startedAt:at(0),documents:[{id:'a'},{id:'b'},{id:'c'}],balances:[]}};
+  const records=[{id:'a',reading:{at:at(24)}},{id:'b',reading:{at:at(3)},integrityWarning:true}];
+  const both=followReadings(first,{at:at(55),records});
+  assert.deepEqual(both.balances.map(b=>[b.recovered,b.uncertain]),[[1,2],[1,2]]);
+  assert.equal(followReadings({},{}),undefined);
+});
 test('uma consulta não registra URL, cookies nem resposta privada e não repete pedidos',async()=>{
   let time=1000, calls=0;
   const audit=createHttpAudit(()=>time);

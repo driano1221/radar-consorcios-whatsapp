@@ -111,5 +111,35 @@
         "percent": null
       }
     ]
+  },
+  "followUp": {
+    "startedAt": "2026-12-24T19:18:13.000Z",
+    "documents": [
+      {
+        "id": "414f2825044768b6d274dcd36db20cddf4055a050c1f5c35ee5bea9e47550a75",
+        "name": "CIS Ivaiporã"
+      },
+      {
+        "id": "4c10ead178f966a9f949ea54280e014d3655720f620f69b1d984e02046c9947d",
+        "name": "CISMAS/MG"
+      },
+      {
+        "id": "76e39d36a7589159a7a6b3bd40825c950d378a66392fd8548f81a1657cf3e4bf",
+        "name": "Governador Jorge Teixeira/RO"
+      },
+      {
+        "id": "9a655e6e7d9fbf6192767d92e2be912208b3ac206999b6e31d8221c261a8ca78",
+        "name": "Vila Rica/MT"
+      },
+      {
+        "id": "d9bb1a80dfad5e951dd80f741090caacdd13d3b4ecefbdbd27006d0158e28cc2",
+        "name": "Curvelândia/MT"
+      },
+      {
+        "id": "ff318a6ef06e4839fefca496e185d5f419f1c47292308b5a500a3a694d88ec52",
+        "name": "Ponta Grossa e CimSaúde"
+      }
+    ],
+    "balances": []
   }
 }
