@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "at": "2026-12-24T20:07:58.837Z",
-  "runId": "validacao-isolada-fase-6",
+  "at": "2026-12-24T23:37:27.629Z",
+  "runId": "51686213032",
   "records": [
     {
       "id": "414f2825044768b6d274dcd36db20cddf4055a050c1f5c35ee5bea9e47550a75",
@@ -11,9 +11,9 @@
       "decision": "processando",
       "closedAt": null,
       "reason": "sem_resposta",
-      "recoveryAttempts": 2,
-      "attemptedAt": "2026-12-24T17:51:27.436Z",
-      "nextAttemptAt": "2026-12-24T21:51:27.436Z",
+      "recoveryAttempts": 3,
+      "attemptedAt": "2026-12-24T23:34:24.682Z",
+      "nextAttemptAt": "2026-12-25T07:34:24.682Z",
       "reading": null
     },
     {
@@ -24,9 +24,9 @@
       "decision": "processando",
       "closedAt": null,
       "reason": "http_429",
-      "recoveryAttempts": 3,
-      "attemptedAt": "2026-12-24T10:22:18.516Z",
-      "nextAttemptAt": "2026-12-24T18:22:18.516Z",
+      "recoveryAttempts": 4,
+      "attemptedAt": "2026-12-24T23:34:24.589Z",
+      "nextAttemptAt": "2026-12-25T15:34:24.589Z",
       "reading": null
     },
     {
@@ -54,10 +54,10 @@
       "status": "aguardando",
       "decision": "processando",
       "closedAt": null,
-      "reason": "adiado",
-      "recoveryAttempts": 0,
-      "attemptedAt": null,
-      "nextAttemptAt": null,
+      "reason": "http_403",
+      "recoveryAttempts": 1,
+      "attemptedAt": "2026-12-24T23:34:23.688Z",
+      "nextAttemptAt": "2026-12-25T01:34:23.688Z",
       "reading": null
     },
     {
@@ -67,10 +67,10 @@
       "status": "aguardando",
       "decision": "processando",
       "closedAt": null,
-      "reason": "adiado",
-      "recoveryAttempts": 0,
-      "attemptedAt": null,
-      "nextAttemptAt": null,
+      "reason": "http_403",
+      "recoveryAttempts": 1,
+      "attemptedAt": "2026-12-24T23:34:26.067Z",
+      "nextAttemptAt": "2026-12-25T01:34:26.067Z",
       "reading": null
     },
     {
@@ -94,8 +94,8 @@
   ],
   "summary": {
     "newPending": 0,
-    "priorWaiting": 6,
-    "recoveredSinceLast": 2,
+    "priorWaiting": 4,
+    "recoveredSinceLast": 0,
     "after429": 0,
     "integrityWarnings": 0,
     "waiting": 4,
