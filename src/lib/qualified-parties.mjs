@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {historyRows,validCompanyId} from './consortium-history.mjs';
 import {redactPublicText} from './article-text-store.mjs';
+import recovered from '../../config/recovered-acts.json' with {type:'json'};
 import reviews from '../../config/act-scope-reviews.json' with {type:'json'};
 
 const hash = s => createHash('sha256').update(s).digest('hex');
@@ -125,11 +126,35 @@ export function proofKey(item) {
     item.actPage,item.documentParentId,item.pdfEvidence,item.editorialReview?.facts]));
 }
 
+function identifiesSharedAcronym(entry,item,stored,facts) {
+  if(!entry?.cnpj) return false;
+  if([facts.cnpj,facts.cnpj_consorcio,...(item.links||[]).map(l=>l.taxId)].some(id=>id && digits(id)===entry.cnpj)) return true;
+  const names=byTax.get(entry.cnpj) || [];
+  if(!names.some(n=>n.uf===entry.uf && norm(n.name)===norm(entry.name))) return false;
+  if(norm(item.evidence+' '+(stored?.texto || '')).includes(norm(entry.name))) return true;
+  if(entry.qualification && entry.pdfHash && entry.pageHash &&
+    norm(entry.qualification)===norm(entry.name+' – '+entry.acronym)) return true;
+  const companion=recovered[entry.samePublisher];
+  return Boolean(companion?.htmlHash && entry.htmlHash && companion.cnpj===entry.cnpj &&
+    companion.name===entry.name && companion.pageSource===entry.nameSource &&
+    new URL(item.url).origin===new URL(companion.pageSource).origin &&
+    norm(item.evidence).includes(norm(entry.acronym)));
+}
+
 export function qualifiedParties(item,stored,resolveCity) {
   const m=item.metadata, facts=item.editorialReview?.facts || {};
-  const review=reviews[item.id];
+  const recoveredAct=recovered[item.id];
+  const review=reviews[item.id] || recoveredAct;
+  if(recoveredAct) {
+    // Dois processos podem iniciar na mesma página da mesma edição. Nunca
+    // transferir uma qualificação por URL, cidade do portal ou sigla.
+    if(recoveredAct.process && recoveredAct.process!==facts.processo) return;
+    if(recoveredAct.regional && (facts.municipio || ['documentado','revisado'].includes(m.municipality.status))) return;
+  }
   if(!item.url || !item.id || item.sourceDivergence || facts.identidade_nao_aplicavel || !item.evidence ||
-    m.warnings.some(w=>!/^(Município cadastrado diverge|Verificar vínculos múltiplos|Conferir as entidades|Mesmo nome ou sigla)/.test(w))) return;
+    m.warnings.some(w=>!(recoveredAct?.cnpj && w.startsWith('Sigla compartilhada por cadastros distintos') &&
+      identifiesSharedAcronym(recoveredAct,item,stored,facts)) &&
+      !/^(Município cadastrado diverge|Verificar vínculos múltiplos|Conferir as entidades|Mesmo nome ou sigla)/.test(w))) return;
   if(stored && (stored.documento_id!==item.id || !stored.texto || hash(stored.texto)!==stored.texto_sha256 ||
     ![stored.url_artigo,stored.url_original].includes(item.url))) return;
   const uf=m.uf.value;

@@ -114,7 +114,7 @@ jobs:
         run: |
           if [ -z "$PENDING_DELIVERY_IDS" ]; then
             npm run catalog:update
-            node scripts/backfill-article-text.mjs --pending-triage --limit=5 --apply
+            node scripts/backfill-article-text.mjs --pending-triage --limit=12 --apply
           fi
           npm run catalog:update
 

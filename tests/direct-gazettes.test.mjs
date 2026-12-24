@@ -577,3 +577,46 @@ test('RNCP bloqueia HTML de desafio e itens sem íntegra pelo limite de leitura'
   assert.equal(result.items.length,2); assert.ok(result.items.every(i=>i.previewOnly&&i.extractionError));
   assert.equal(result.diagnostics[0].status,'degraded');
 });
+
+test('a falha que já está salva não retém as páginas seguintes nem desaparece',async()=>{
+  const state=resumeState({nextPage:9}),calls=[];
+  const fail={badCode:codeFor(9),last:16};
+  const collect=async(opts)=>fetchDirectGazette(resumeSite,since,{...config,gazetteState:state},pageFixture(calls,opts));
+  const first=await collect(fail);
+  assert.equal(first.checkpoint.nextPage,9);
+  state.gazetteCursors[site.url]=first.checkpoint;
+  const next=await collect(fail);
+  assert.equal(next.checkpoint.nextPage,12);
+  assert.equal(next.checkpoint.pending[0].gazetteCode,codeFor(9));
+  assert.equal(next.diagnostic.status,'degraded');
+  state.gazetteCursors[site.url]=next.checkpoint;
+  const recovered=await collect({last:16});
+  assert.equal(recovered.checkpoint.pending.length,0);
+  assert.equal(recovered.items.filter(i=>i.gazetteCode===codeFor(9)&&i.rawText).length,1);
+  assert.equal(recovered.checkpoint.nextPage,15);
+});
+
+test('retomada não corta o intervalo quando a última data salva está antes da janela móvel',async()=>{
+  const state=resumeState({complete:true,nextPage:15,from:'2026-09-01',to:'2026-09-10'});
+  const calls=[];
+  const result=await fetchDirectGazette(resumeSite,since,{...config,gazetteState:state},pageFixture(calls,{last:1}));
+  assert.equal(result.checkpoint.from,'2026-09-10');
+  assert.equal(result.checkpoint.to,'2026-10-19');
+  assert.equal(result.items.length,1);
+});
+
+test('só a matéria salva por excesso de 8 MB ganha uma tentativa ampliada',async()=>{
+  const state=resumeState();
+  const large=article(codeFor(5))+' '.repeat(8_000_001);
+  const fixture=pageFixture([]);
+  const fake=url=>String(url).endsWith(codeFor(5))?response(large):fixture(url);
+  const options={...config,gazetteState:state};
+  const first=await fetchDirectGazette(resumeSite,since,options,fake);
+  assert.equal(first.checkpoint.pending.length,1);
+  assert.match(first.checkpoint.pending[0].extractionError,/excede 8 MB/);
+  state.gazetteCursors[site.url]=first.checkpoint;
+  const second=await fetchDirectGazette(resumeSite,since,options,fake);
+  assert.equal(second.checkpoint.pending.length,0);
+  assert.equal(second.items.find(i=>i.gazetteCode===codeFor(5)).rawText,proof);
+  assert.equal(second.checkpoint.nextPage,8);
+});

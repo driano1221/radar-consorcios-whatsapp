@@ -5,7 +5,7 @@ const sha = value => createHash('sha256').update(JSON.stringify(value)).digest('
 const persistentFailure = /^(?:http_(?:400|401|403|404|410)|bloqueio_antibot|url_invalida|destino_nao_html)$/;
 // Invalid addresses and unsupported responses are not scheduled again by the
 // HTML reader. Do not promise retries that that reader will never execute.
-const immediateFailure=failure=>['url_invalida','destino_nao_html','limite_pdf','pagina_grande_demais'].includes(failure);
+const immediateFailure=failure=>['url_invalida','destino_nao_html','limite_pdf','pagina_grande_demais','limite_paginas_svg'].includes(failure);
 const requiredAttempts = failure => immediateFailure(failure)?1:persistentFailure.test(failure)?READING_ATTEMPT_LIMIT:5;
 // Unknown reader errors also consume a finite technical budget. A PDF handoff
 // is not a failed PDF reading and must reach its applicable reader first.

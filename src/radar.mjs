@@ -1,3 +1,4 @@
+import {sourceWindow,planCoverage} from './lib/collection-window.mjs';
 import { mkdir, writeFile, appendFile } from 'node:fs/promises';
 import path from 'node:path';
 import { loadPublicationIndex, canAlert } from './lib/publication-index.mjs';
@@ -50,8 +51,15 @@ async function main() {
   if ((config.sendEnabled || config.aiPreview) && config.aiReviewEnabled && !process.env.DEEPSEEK_API_KEY) {
     throw new Error('DEEPSEEK_API_KEY ausente; envio e prévia com IA suspensos para não mostrar itens sem revisão.');
   }
-  const since = new Date(Date.now() - config.lookbackHours * 60 * 60 * 1000);
+  const started=new Date();
+
   const state = await loadState(config.stateFile);
+  const sinceFor=name=>{
+    const {since,uncoveredMs}=sourceWindow(state,name,started,config.lookbackHours);
+    if(uncoveredMs>0) console.warn('[cobertura] %s com %d min fora da janela',name,Math.ceil(uncoveredMs/60000));
+    return since;
+  };
+  const webNames=config.webScrapers.sites.map(s=>s.name);
   const cursorPlan = path.join(config.outputDir, 'gazette-cursors.json');
   if (config.persistState) {
     await mkdir(config.outputDir, { recursive: true });
@@ -65,14 +73,14 @@ async function main() {
   console.log(`[episódios] ${confirmedEvents.size} atos formais com identidade confirmada no catálogo.`);
   pruneState(state, config.stateRetentionDays, config.pendingRetentionDays);
 
-  console.log(`Coletando publicações desde ${since.toISOString()}...`);
+  console.log('Consultando janelas por fonte, com sobreposição.');
   const sourceRequests = [
-    ['Google News', () => fetchGoogleNews(config.googleNews, since)],
-    ['Querido Diário', () => fetchQueridoDiario(config.queridoDiario, since)],
-    ['Feeds RSS', () => fetchRssFeeds(config.rssFeeds, since)],
-    ['Scrapers web', () => fetchWebScrapers({ ...config.webScrapers, gazetteState: state }, since)],
-    ['SAPL', () => fetchSapl(config.sapl, since)],
-    ['CIGA', () => fetchCiga(config.ciga, since)],
+    ['Google News', () => fetchGoogleNews(config.googleNews, sinceFor('Google News'))],
+    ['Querido Diário', () => fetchQueridoDiario(config.queridoDiario, sinceFor('Querido Diário'))],
+    ['Feeds RSS', () => fetchRssFeeds(config.rssFeeds, sinceFor('Feeds RSS'))],
+    ['Scrapers web', () => fetchWebScrapers({ ...config.webScrapers, sinceFor, gazetteState: state }, sinceFor('Scrapers web'))],
+    ['SAPL', () => fetchSapl(config.sapl, sinceFor('SAPL'))],
+    ['CIGA', () => fetchCiga(config.ciga, sinceFor('CIGA'))],
   ];
   const results = await Promise.allSettled(
     sourceRequests.map(async ([name, request]) => {
@@ -114,7 +122,7 @@ async function main() {
       console.warn(`[fonte] ${sourceRequests[index][0]}: ${result.reason.message}`);
     }
   }
-  if (config.persistState) await writeFile(cursorPlan, JSON.stringify(gazetteCursors, null, 2) + '\n', 'utf8');
+  if (config.persistState) await writeFile(cursorPlan, JSON.stringify({...gazetteCursors,collectionThrough:planCoverage(sourceHealth,started,webNames)}, null, 2) + '\n', 'utf8');
   const cached = await reuseArticleTexts(catalogDirectory, collected);
   const articleResult = await enrichArticles(cached.items);
   console.log(`[texto] ${cached.reused} leitura(s) integral(is) preservada(s) reutilizada(s).`);

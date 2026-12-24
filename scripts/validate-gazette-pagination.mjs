@@ -11,7 +11,7 @@ const config=JSON.parse(await readFile('config/default.json','utf8'));
 const state=JSON.parse(await readFile('state/news-state.json','utf8'));
 const before=JSON.stringify(state);
 const sites=config.webScrapers.sites.filter(s=>s.resumePagination);
-assert.deepEqual(sites.map(s=>s.stateCode).sort(),['MG','PE']);
+assert.deepEqual(sites.map(s=>s.stateCode).sort(),['MG','PE','PR','RN']);
 const since=new Date(Date.now()-config.lookbackHours*3600000);
 const report={startedAt:new Date().toISOString(),rounds:[],whatsappSends:0,aiCalls:0,stateUntouched:false};
 const directory=await mkdtemp(path.join(tmpdir(),'sigpub-pagination-'));

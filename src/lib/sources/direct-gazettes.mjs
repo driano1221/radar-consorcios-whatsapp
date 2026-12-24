@@ -137,11 +137,14 @@ async function request(url, config, fetchImpl) {
   } catch (error) { throw new Error(`SIGPub: cabeçalhos HTTP: ${error.message}`, { cause: error }); }
   if (!response.ok) throw new Error(`SIGPub HTTP ${response.status}`);
   if (!/text\/html/i.test(response.headers.get('content-type') || '')) throw new Error('SIGPub: resposta não HTML');
+  // Uma matéria oficial já retida pelo tamanho recebe uma única leitura
+  // ampliada por portal. O índice e as outras matérias continuam com 8 MB.
+  const maxMB=config.largeMatterUrl===url ? 20 : 8;
   let size = 0; const chunks = [];
   try {
     for await (const chunk of response.body) {
       size += chunk.length;
-      if (size > 8_000_000) throw new Error('SIGPub: HTML excede 8 MB');
+      if (size > maxMB*1_000_000) throw new Error(`SIGPub: HTML excede ${maxMB} MB`);
       chunks.push(Buffer.from(chunk));
     }
   } catch (error) {
@@ -170,12 +173,13 @@ async function resumedPages(site, since, now, config, fetchImpl, started, budget
       typeof saved.complete !== 'boolean' || !Array.isArray(saved.pending))) throw new Error('SIGPub: marcador de paginação inválido');
   let checkpoint = saved ? { ...saved } : { query, ...current, nextPage: 1, complete: false, pending: [] };
   if (checkpoint.complete && checkpoint.to < current.to) {
-    checkpoint = { ...checkpoint, from: checkpoint.to > current.from ? checkpoint.to : current.from,
+    checkpoint = { ...checkpoint, from: checkpoint.to,
       to: current.to, nextPage: 1, complete: false };
   }
   const known = new Set(Object.values(config.gazetteState?.observations || {})
     .map(o => o.item).filter(i => i?.sourceUrl === site.url).map(i => i.url));
   if (Array.isArray(checkpoint.headUrls)) { known.clear(); for (const url of checkpoint.headUrls) known.add(url); }
+  const carried=new Set(checkpoint.pending.map(row=>row.url));
   const byUrl = new Map(), pageByUrl = new Map(), fetched = new Map();
   const errors = [], freshPages = [], resumePages = [];
   let pages = 0, freshIncomplete = false, freshError = false, headUrls = [];
@@ -229,7 +233,7 @@ async function resumedPages(site, since, now, config, fetchImpl, started, budget
     if (!byUrl.has(item.url)) byUrl.set(item.url, { ...item, rawText: '', previewOnly: true,
       contentProvenance: 'resumo_listagem', extractionError: undefined });
   }
-  return { byUrl, pageByUrl, pages, errors, checkpoint, freshPages, resumePages,
+  return { byUrl, carried, pageByUrl, pages, errors, checkpoint, freshPages, resumePages,
     hasNext: !checkpoint.complete || freshIncomplete };
 }
 
@@ -270,6 +274,11 @@ export async function fetchDirectGazette(site, since, config = {}, fetchImpl = f
   // Structural acts get their full reading first; all remaining index entries stay explicit previews.
   rows.sort((a, b) => Number(/rateio|protocolo|estatuto|ratifica|assembleia|ingresso|ades[aã]o|extin[cç][aã]o/i.test(b.title)) -
     Number(/rateio|protocolo|estatuto|ratifica|assembleia|ingresso|ades[aã]o|extin[cç][aã]o/i.test(a.title)));
+  if(pagination) {
+    const large=pagination.checkpoint.pending.find(p=>p.extractionError?.includes('HTML excede 8 MB'));
+    if(large) options.largeMatterUrl=large.url;
+    rows.sort((a,b)=>Number(pagination.carried.has(b.url))-Number(pagination.carried.has(a.url)));
+  }
   const items = new Array(rows.length); let nextRow = 0;
   // Overlap two responses while request() still spaces every start on the shared host.
   const readNext = async () => {
@@ -289,8 +298,10 @@ export async function fetchDirectGazette(site, since, config = {}, fetchImpl = f
   await Promise.all(Array.from({ length: Math.min(2, rows.length) }, readNext));
   if (pagination) {
     pagination.checkpoint.pending = items.filter(i => i.extractionError).map(i => ({ ...i, rawText: '', summary: '' }));
-    const failedPages = items.filter(i => i.extractionError).map(i => pagination.pageByUrl.get(i.url)).filter(Boolean);
-    if (failedPages.length) {
+    // Na primeira falha reler a página. Depois de salvar a matéria com URL
+    // verificada em pending, insistir no documento sem paralisar o índice.
+    const failedPages = items.filter(i => i.extractionError && !pagination.carried.has(i.url)).map(i => pagination.pageByUrl.get(i.url)).filter(Boolean);
+    if (failedPages.length > 0) {
       pagination.checkpoint.nextPage = Math.min(pagination.checkpoint.nextPage, ...failedPages);
       pagination.checkpoint.complete = false; hasNext = true;
     }

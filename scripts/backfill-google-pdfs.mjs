@@ -75,8 +75,11 @@ async function fetchPdf(url) {
 const selected = [...records.values()].filter(row=>pdfRecoveryDue(row,{requestedIds,hasText:fullTextIds.has(row.id),
   reviewed:reviewedIds.has(row.id),previous:existing.get(row.id),retryFailed}))
   .sort((a,b)=>Number(b.decisao_base==='processando')-Number(a.decisao_base==='processando')||
-    (existing.get(a.id)?.tentado_em||'').localeCompare(existing.get(b.id)?.tentado_em||''))
+    (a.article_next_attempt_at||existing.get(a.id)?.tentado_em||a.primeira_coleta||'')
+      .localeCompare(b.article_next_attempt_at||existing.get(b.id)?.tentado_em||b.primeira_coleta||''))
   .slice(0, limit);
+import {autoOcr} from '../src/lib/collection-window.mjs';
+let remainingPages=20;
 const results = [];
 for (const [index, row] of selected.entries()) {
   const result = { documento_id: row.id, url: row.url, url_pdf: '',
@@ -98,7 +101,8 @@ for (const [index, row] of selected.entries()) {
     let {texto_integral, ...pageEvidence} = JSON.parse(stdout);
     Object.assign(result, pageEvidence);
     let reader='pdf_integral_por_pagina';
-    if(requestedIds.length&&result.paginas_ocr_pendente.length) {
+    if(autoOcr(row,requestedIds.length,result.paginas_ocr_pendente,remainingPages)) {
+      remainingPages-=result.paginas_ocr_pendente.length;
       const {stdout:ocrOutput}=await execFileAsync('python',[path.join(root,'scripts/extract-public-pdf.py'),pdfFile,'--ocr','--large',
         '--force-ocr-pages='+result.paginas_ocr_pendente.join(',')],{cwd:root,timeout:180000,maxBuffer:8*1024*1024});
       const ocr=JSON.parse(ocrOutput);
@@ -107,6 +111,13 @@ for (const [index, row] of selected.entries()) {
       if(ocr.completo&&!ocr.paginas_pendentes.length) {
         texto_integral=redactPublicText(ocr.paginas.map(p=>`[Página ${p.pagina}]\n${p.texto}`).join('\n\n'));
         reader='pdf_paginas_ocr_seletivo';
+        // Trechos da camada de texto original não incluem as páginas digitalizadas.
+        for(const p of ocr.paginas) {
+          if(p.leitor!=='tesseract_por') continue;
+          const text=redactPublicText(p.texto);
+          const at=text.search(/cons[oó]rci|rateio|protocolo de inten/i);
+          if(at>=0) result.trechos.push({pagina:p.pagina,coluna:'OCR',texto:text.slice(Math.max(0,at-100),at+230)});
+        }
       }
     }
     if (apply && texto_integral) await persistArticleTexts(directory, [{url:row.url,articleUrl:pdf.url,

@@ -1,3 +1,4 @@
+import {pdfInput} from './collection-window.mjs';
 import { readingAdmission } from './reading-admission.mjs';
 
 // Recovery state is independent of the editorial decision. Pending inputs have
@@ -16,7 +17,7 @@ export function recoveryDelayMs(attempts, pendingTriage = false) {
 export function recoveryDue(row, { now = Date.now(), force = false } = {}) {
   if (force) return true;
   if (row.triagem_automatica?.method === 'barreira_de_leitura' || readingAdmission(row)) return false;
-  if (['url_invalida', 'destino_pdf', 'destino_nao_html'].includes(row.article_recovery_reason)) return false;
+  if (pdfInput(row) || ['url_invalida', 'destino_nao_html'].includes(row.article_recovery_reason)) return false;
   const last = Date.parse(row.article_attempted_at || '');
   const next = Date.parse(row.article_next_attempt_at || '');
   return Number.isFinite(next) ? now >= next
@@ -25,14 +26,17 @@ export function recoveryDue(row, { now = Date.now(), force = false } = {}) {
 
 export function pdfRecoveryDue(row,{requestedIds=[],hasText=false,reviewed=false,previous,retryFailed=false,now=Date.now()}={}) {
   if(hasText||reviewed)return false;
-  const pdf=/\.pdf(?:[?#]|$)/i.test(row.article_resolved_url||row.article_url||row.url)||row.article_recovery_reason==='destino_pdf';
+  const pdf=pdfInput(row);
   if(!pdf&&!['destino_pdf','destino_nao_html'].includes(row.article_recovery_reason)&&
     !(retryFailed&&row.article_recovery_reason?.startsWith('falha:')))return false;
   if(requestedIds.length)return requestedIds.includes(row.id);
   if(row.triagem_automatica?.method==='barreira_de_leitura'||readingAdmission(row))return false;
   if(!/^https:\/\/news\.google\.com\//.test(row.url)&&!pdf)return false;
-  return !previous||retryFailed&&(previous.situacao?.startsWith('falha:')||row.triagem_automatica?.status==='processando')&&
-    now-Date.parse(previous.tentado_em||0)>=recoveryDelayMs(previous.tentativas,row.triagem_automatica?.status==='processando');
+  const next=Date.parse(row.article_next_attempt_at);
+  if(Number.isFinite(next) && now<next) return false;
+  const pending=row.triagem_automatica?.status==='processando' || row.decisao_base==='processando';
+  return !previous||retryFailed&&(previous.situacao?.startsWith('falha:')||pending)&&
+    now-Date.parse(previous.tentado_em||0)>=recoveryDelayMs(previous.tentativas,pending);
 }
 
 export function recoveryAttempt(row, { now, reason = '', resolvedUrl = '' }) {

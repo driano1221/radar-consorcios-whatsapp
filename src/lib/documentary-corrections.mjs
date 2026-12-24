@@ -6,6 +6,14 @@ export function documentaryCorrection(title, text, sourceUrl = '') {
   const result = (category, proofKind, stage, reason, match) => match && ({ category, proofKind,
     stage, reason, evidenceText: match[0], evidenceOffset: match.index });
   const reject = (stage, reason, match) => result('GERAL', 'documentary_exclusion', stage, `rejeitado: ${reason}`, match);
+  const model=/\bprojeto de lei\b.{0,160}\b(?:ratifica|autoriza)\b.{0,140}/i.exec(head);
+  if (model && /\bmunic[ií]pio de X{4,}\b/i.test(text) && /\bXX de \w+ de 20\d\d\b/i.test(head))
+    return reject('modelo de projeto com município e data por preencher',
+      'o modelo anexo não documenta ratificação por um ente identificado',model);
+  const draftHeading=/\bgabinete do prefeito\s+projeto de lei\b.{0,210}\bautoriza o munic[ií]pio\b.{0,160}/i.exec(head);
+  if (draftHeading && /\bparticipar do cons[oó]rcio\b/i.test(draftHeading[0]) && /\bjustificativa\b/i.test(text))
+    return reject('projeto do Executivo com justificativa de participação',
+      'a proposta não comprova lei sancionada nem ingresso',draftHeading);
   // Decide the operative act before scoring words in annexes and legal recitals.
   const court = /\bTribunal de Contas[^.!?]{0,100}?\b(?:confirmou|determinou|manteve) a suspens[aã]o\b[^.!?]{0,300}/i.exec(text);
   if (court && /\b(?:cons[oó]rcio|CIM[A-Z]*)\b/i.test(court[0]) && /cons[oó]rcio (?:p[uú]blico|intermunicipal|interfederativo)/i.test(title + ' ' + text.slice(0,700)) &&

@@ -1,9 +1,9 @@
 # Panorama da base histórica
 
 - 15754 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
-- 620 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
+- 621 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
 - 154 identidades candidatas de consórcios; 382 vínculos documentais, dos quais 87 apoiados em fonte complementar conferida. A identidade e os eventos ainda exigem validação independente.
-- 291 documentos relevantes sem identidade segura, listados em `identidade-pendente.csv`.
+- 292 documentos relevantes sem identidade segura, listados em `identidade-pendente.csv`.
 
 ## Registros por tema
 
@@ -11,7 +11,7 @@
 |---|---:|
 | ATUAÇÃO | 181 |
 | RATEIO | 169 |
-| GOVERNANÇA | 102 |
+| GOVERNANÇA | 103 |
 | FINANÇAS | 39 |
 | ADESÃO AUTORIZADA | 35 |
 | CONTROLE | 34 |
@@ -37,6 +37,7 @@
 | 2026-12-23 | ATUAÇÃO — instrumento município–consórcio publicado; execução, pagamento e novo ingresso não inferidos | confirmado pela triagem — partes públicas e objeto do instrumento identificados; fornecedor privado não é o fato aceito | [CONTRATO 455/2026 - PMP](https://diariomunicipal.sc.gov.br/atos/9173219) |
 | 2026-12-23 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRATO INTERADMINISTRATIVO DE RATEIO Nº 24/2026/FMS IBICARE (EXERCICIO 2027](https://diariomunicipal.sc.gov.br/atos/9172460) |
 | 2026-12-23 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRATO DE RATEIO N° 24/2027](https://diariomunicipal.sc.gov.br/atos/9171610) |
+| 2026-12-23 | GOVERNANÇA — ratificação de alteração contratual/protocolo publicada; não é novo ingresso nem novo rateio | confirmado pela triagem — dispositivo inicial ratifica alteração de instrumento já existente; cláusulas do anexo não são fatos ocorridos | [Lei Ordinária Nº 3318, de 12 de novembro de 2026 - Câmara Municipal de Viçosa](https://news.google.com/rss/articles/CBMibkFVX3lxTE5DTEdIMWFtR0JlLXZRVmtYSXk4Y3NNZVBrN1pvLVMySTRNS0QtTERRYVYzbmFnLUhzV1BJaDRURU1oeHBGUG9LQ0JSX2dlMXVFNFRrVG5OOUlyRVFFN1BOUnJfbVVBWnlwdVlyRERR?oc=5) |
 | 2026-12-22 | GOVERNANÇA — ratificação de alteração contratual/protocolo publicada; não é novo ingresso nem novo rateio | confirmado pela triagem — dispositivo inicial ratifica alteração de instrumento já existente; cláusulas do anexo não são fatos ocorridos | [Lei Ordinária nº 1.807/2026, 21 de dezembro de 2026](https://amm.diariomunicipal.org/publicacao/1968909/) |
 | 2026-12-22 | GOVERNANÇA — ratificação de alteração contratual/protocolo publicada; não é novo ingresso nem novo rateio | confirmado pela triagem — dispositivo inicial ratifica alteração de instrumento já existente; cláusulas do anexo não são fatos ocorridos | [LEI MUNICIPAL Nº 1786 DE 21 DE DEZEMBRO DE 2026](https://www.diariomunicipal.com.br/amm-mg/materia/5F5F8CE7) |
 | 2026-12-22 | GOVERNANÇA — relato — conferir documento original | descartado pela triagem — Regra e segunda leitura rejeitam o conteúdo examinado. | [Despacho - Rec. do Ofício GAB nº 298/26, Enc. Asses. Jur. Con de 16/10/2026 por - sapl.piumhi.mg.leg.br](https://news.google.com/rss/articles/CBMib0FVX3lxTE1zT2ZDUTQ0aWJyaV9PRC1vcEdIc2dQcGZMU3ZaN3hvYnV5Q3N1NW9Tbm9GMlNMQUprS05Vb2xaVExfR1FmOW04Rng3bTJYQ1g3Y2VzN1N6Zks2eUNsRUNxWVd5U3pfTkxRYkh3UE5wbw?oc=5) |
@@ -45,6 +46,5 @@
 | 2026-12-21 | ATUAÇÃO — instrumento município–consórcio publicado; execução, pagamento e novo ingresso não inferidos | confirmado pela triagem — partes públicas e objeto do instrumento identificados; fornecedor privado não é o fato aceito | [EXTRATO DE PUBLICAÇÃO DO CONTRATO Nº 176/2026](https://www.diariomunicipal.com.br/amp/materia/06A317FD) |
 | 2026-12-21 | GOVERNANÇA — ratificação de alteração contratual/protocolo publicada; não é novo ingresso nem novo rateio | confirmado pela triagem — dispositivo inicial ratifica alteração de instrumento já existente; cláusulas do anexo não são fatos ocorridos | [LEI MUNICIPAL Nº 2.874/2026.](https://www.diariomunicipal.com.br/amm-mg/materia/BECEDC75) |
 | 2026-12-21 | ATUAÇÃO — instrumento município–consórcio publicado; execução, pagamento e novo ingresso não inferidos | confirmado pela triagem — partes públicas e objeto do instrumento identificados; fornecedor privado não é o fato aceito | [EXTRATO DE AVISO DE ADITIVO DE CONTRATO DE PROGRAMA Nº 01/2026 MUNICÍPIO DE LAGAMAR](https://www.diariomunicipal.com.br/amm-mg/materia/1A37237C) |
-| 2026-12-21 | GOVERNANÇA — ratificação de alteração contratual/protocolo publicada; não é novo ingresso nem novo rateio | confirmado pela triagem — dispositivo inicial ratifica alteração de instrumento já existente; cláusulas do anexo não são fatos ocorridos | [LEI MUNICIPAL N.º 1.531/2026](https://www.diariomunicipal.com.br/amp/materia/3AB150FF) |
 
 Veja todos os registros em `eventos.csv`. Classificação automática, publicação pelo radar e autorização legal não comprovam sozinhas a composição de um consórcio.

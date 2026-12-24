@@ -3,6 +3,7 @@ import googleNewsDecoder from 'google-news-url-decoder';
 import { fetchWithRetry } from './http.mjs';
 import { normalizeWhitespace } from './text.mjs';
 import { classifyItem } from './classifier.mjs';
+import {readAmmPages} from './amm-pages.mjs';
 import { parseCnmArticle } from './cnm-reader.mjs';
 import { readWithReadability, readWithTrafilatura } from './article-readers.mjs';
 import { sourcePublicationDate } from './publication-date.mjs';
@@ -202,6 +203,17 @@ export async function enrichArticle(item, { fetchImpl = fetch, decode = (url) =>
   let html=variantHtml;
   try {html ||= await readHtmlResponse(response,maxBytes);}
   catch(error){if(error.code!=='HTML_LIMIT')throw error;onFailure(item,'pagina_grande_demais');return item;}
+  if(parsedUrl.hostname==='amm.diariomunicipal.org' && /^\/publicacao\/\d+\/?$/.test(parsedUrl.pathname)) {
+    try {
+      const pages=await readAmmPages(html,{...item,url:articleUrl},{fetchImpl});
+      if(pages) return {...pages,url:item.url};
+    } catch(error) {
+      // O título da página que contém as imagens não é a íntegra do ato.
+      onFailure(item,/fora do limite de leitura|excede limite/.test(error.message)
+        ? 'limite_paginas_svg' : 'falha_leitura_svg');
+      return item;
+    }
+  }
   const cnm = parseCnmArticle(html, articleUrl);
   if (cnm) return { ...item, articleUrl, rawText: cnm.text, summary: cnm.text.slice(0,1800),
     sourceTitle: cnm.title, sourcePublishedAt: cnm.date, contentProvenance: 'pagina_original',
