@@ -1,22 +1,22 @@
 # Panorama da base histórica
 
-- 15986 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
-- 626 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
+- 16031 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
+- 625 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
 - 156 identidades candidatas de consórcios; 387 vínculos documentais, dos quais 87 apoiados em fonte complementar conferida. A identidade e os eventos ainda exigem validação independente.
-- 293 documentos relevantes sem identidade segura, listados em `identidade-pendente.csv`.
+- 292 documentos relevantes sem identidade segura, listados em `identidade-pendente.csv`.
 
 ## Registros por tema
 
 | Tema | Registros |
 |---|---:|
 | ATUAÇÃO | 181 |
-| RATEIO | 174 |
-| GOVERNANÇA | 102 |
+| RATEIO | 173 |
+| GOVERNANÇA | 101 |
 | FINANÇAS | 39 |
 | ADESÃO AUTORIZADA | 35 |
 | CONTROLE | 34 |
 | PROTOCOLO | 26 |
-| ADESÃO | 11 |
+| ADESÃO | 12 |
 | CRISE | 6 |
 | RATEIO EM TRAMITAÇÃO | 6 |
 | CRIAÇÃO | 3 |
@@ -35,10 +35,10 @@
 | 2026-12-24 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRATO DE RATEIO 01/2027 - PONTAL DO PARANÁ](https://www.diariomunicipal.com.br/amp/materia/6253A9D4) |
 | 2026-12-24 | RATEIO — aditivo de rateio formalizado; pagamento e novo ingresso não comprovados | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [1º TERMO ADITIVO CONTRATO DE RATEIO Nº 88/2026](https://www.diariomunicipal.com.br/amp/materia/C5337804) |
 | 2026-12-24 | PROTOCOLO — ratificação legal do protocolo; ingresso homologado, constituição e rateio assinado não comprovados | confirmado pela triagem — dispositivo legal ratifica protocolo; não inferir efeitos posteriores | [LEI Nº 2.203, DE 14 DE DEZEMBRO DE 2026](https://www.diariomunicipal.com.br/amupe/materia/A19C1583) |
-| 2026-12-24 | RATEIO — contrato de rateio citado; celebração a conferir | processando pela triagem — Obter o texto original antes de decidir; falha de leitura não é dúvida para revisão humana. | [LEI Nº 2.920, DE 22 DE DEZEMBRO DE 2026-ANEXO II – DESPESAS SEGUNDO A CATEGORIA ECONÔMIC](https://www.diariomunicipal.com.br/amp/materia/9F73F64E) |
 | 2026-12-24 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRATO DE RATEIO 02/2027 - MATINHOS](https://www.diariomunicipal.com.br/amp/materia/7DA4AD81) |
 | 2026-12-23 | ATUAÇÃO — instrumento município–consórcio publicado; execução, pagamento e novo ingresso não inferidos | confirmado pela triagem — partes públicas e objeto do instrumento identificados; fornecedor privado não é o fato aceito | [TERMO ADITIVO AO CONVÊNIO Nº 111/2026 QUE ENTRE SI CELEBRAM O MUNICÍPIO DE FÊNIX E O CONSÓRCIO INTERGESTORES PARANÁ SAÚDE, COM VISTAS A OPERACIONALIZAÇÃO DAS AÇÕES DE ASSISTÊNCIA FARMACÊUTICA DO SUS NO MUNICÍPIO.](https://www.diariomunicipal.com.br/amp/materia/9CF5075D) |
 | 2026-12-23 | ATUAÇÃO — instrumento município–consórcio publicado; execução, pagamento e novo ingresso não inferidos | confirmado pela triagem — partes públicas e objeto do instrumento identificados; fornecedor privado não é o fato aceito | [EXTRATO DE CONTRATO ADMINISTRATIVO Nº 116/2026](https://amm.diariomunicipal.org/publicacao/1969833/) |
+| 2026-12-23 | ADESÃO — relato — conferir documento original | descartado pela triagem — Regra e segunda leitura rejeitam o conteúdo examinado. | [Legislação Federal - Senado Federal](https://news.google.com/rss/articles/CBMiVEFVX3lxTFBKRmdyWFdGT1pXYnFCT0NJcTgwRnp0ajdfbVVUekp1QlA1R2FxaEp4STY3aUk3bUI5UzltbE9uRUJocVhfMzl0T2pDaThpaGlaMHVPQQ?oc=5) |
 | 2026-12-23 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRATO DE RATEIO Nº 15/2026 - CISAMERIOS/SC - FMS](https://diariomunicipal.sc.gov.br/atos/9173997) |
 | 2026-12-23 | ATUAÇÃO — instrumento município–consórcio publicado; execução, pagamento e novo ingresso não inferidos | confirmado pela triagem — partes públicas e objeto do instrumento identificados; fornecedor privado não é o fato aceito | [CONTRATO 455/2026 - PMP](https://diariomunicipal.sc.gov.br/atos/9173219) |
 | 2026-12-23 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRATO INTERADMINISTRATIVO DE RATEIO Nº 24/2026/FMS IBICARE (EXERCICIO 2027](https://diariomunicipal.sc.gov.br/atos/9172460) |
