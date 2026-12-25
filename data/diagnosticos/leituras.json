@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "at": "2026-12-25T16:43:14.245Z",
-  "runId": "51815034567",
+  "at": "2026-12-25T22:04:47.533Z",
+  "runId": "51853811168",
   "records": [
     {
       "id": "414f2825044768b6d274dcd36db20cddf4055a050c1f5c35ee5bea9e47550a75",
@@ -86,9 +86,9 @@
       "decision": "processando",
       "closedAt": null,
       "reason": "antibot",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-25T16:39:17.361Z",
-      "nextAttemptAt": "2026-12-25T18:39:17.361Z",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-25T22:02:08.273Z",
+      "nextAttemptAt": "2026-12-26T02:02:08.273Z",
       "reading": null
     },
     {
@@ -99,9 +99,9 @@
       "decision": "processando",
       "closedAt": null,
       "reason": "http_403",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-25T16:39:18.873Z",
-      "nextAttemptAt": "2026-12-25T18:39:18.873Z",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-25T22:02:09.845Z",
+      "nextAttemptAt": "2026-12-26T02:02:09.845Z",
       "reading": null
     },
     {
@@ -115,6 +115,19 @@
       "recoveryAttempts": 3,
       "attemptedAt": "2026-12-25T14:17:30.377Z",
       "nextAttemptAt": null,
+      "reading": null
+    },
+    {
+      "id": "da5567ac956784ddc80521c6095c1ffcc456bef63c6781a17f64c3fb23af531d",
+      "firstSeenAt": "2026-12-25T22:01:43.648Z",
+      "firstReason": "outra_falha",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "outra_falha",
+      "recoveryAttempts": 1,
+      "attemptedAt": "2026-12-25T22:02:12.487Z",
+      "nextAttemptAt": "2026-12-26T00:02:12.487Z",
       "reading": null
     },
     {
@@ -137,12 +150,12 @@
     }
   ],
   "summary": {
-    "newPending": 2,
-    "priorWaiting": 2,
+    "newPending": 1,
+    "priorWaiting": 3,
     "recoveredSinceLast": 0,
     "after429": 0,
     "integrityWarnings": 0,
-    "waiting": 3,
+    "waiting": 4,
     "older24": 1,
     "older48": 0,
     "barriers": 3,
@@ -150,10 +163,10 @@
     "windows": [
       {
         "hours": 24,
-        "due": 3,
-        "recovered": 1,
-        "outside": 2,
-        "tooEarly": 6,
+        "due": 6,
+        "recovered": 2,
+        "outside": 4,
+        "tooEarly": 4,
         "percent": 33.3
       },
       {
@@ -161,7 +174,7 @@
         "due": 1,
         "recovered": 0,
         "outside": 1,
-        "tooEarly": 8,
+        "tooEarly": 9,
         "percent": 0
       }
     ]
@@ -194,6 +207,77 @@
         "name": "Ponta Grossa e CimSaúde"
       }
     ],
-    "balances": []
+    "balances": [
+      {
+        "hours": 24,
+        "cutoff": "2026-12-25T19:18:13.000Z",
+        "observedAt": "2026-12-25T22:04:47.533Z",
+        "runId": "51853811168",
+        "recovered": 2,
+        "uncertain": 0,
+        "items": [
+          {
+            "id": "414f2825044768b6d274dcd36db20cddf4055a050c1f5c35ee5bea9e47550a75",
+            "name": "CIS Ivaiporã",
+            "readByCutoff": false,
+            "readingAt": null,
+            "observedStatus": "aguardando",
+            "observedDecision": "processando",
+            "observedReason": "sem_resposta",
+            "observedAttempts": 4
+          },
+          {
+            "id": "4c10ead178f966a9f949ea54280e014d3655720f620f69b1d984e02046c9947d",
+            "name": "CISMAS/MG",
+            "readByCutoff": false,
+            "readingAt": null,
+            "observedStatus": "barreira",
+            "observedDecision": "descartado",
+            "observedReason": "http_429",
+            "observedAttempts": 5
+          },
+          {
+            "id": "76e39d36a7589159a7a6b3bd40825c950d378a66392fd8548f81a1657cf3e4bf",
+            "name": "Governador Jorge Teixeira/RO",
+            "readByCutoff": true,
+            "readingAt": "2026-12-24T19:49:12.366614+00:00",
+            "observedStatus": "recuperado",
+            "observedDecision": "descartado",
+            "observedReason": "",
+            "observedAttempts": 1
+          },
+          {
+            "id": "9a655e6e7d9fbf6192767d92e2be912208b3ac206999b6e31d8221c261a8ca78",
+            "name": "Vila Rica/MT",
+            "readByCutoff": false,
+            "readingAt": null,
+            "observedStatus": "barreira",
+            "observedDecision": "descartado",
+            "observedReason": "http_403",
+            "observedAttempts": 3
+          },
+          {
+            "id": "d9bb1a80dfad5e951dd80f741090caacdd13d3b4ecefbdbd27006d0158e28cc2",
+            "name": "Curvelândia/MT",
+            "readByCutoff": false,
+            "readingAt": null,
+            "observedStatus": "barreira",
+            "observedDecision": "descartado",
+            "observedReason": "http_403",
+            "observedAttempts": 3
+          },
+          {
+            "id": "ff318a6ef06e4839fefca496e185d5f419f1c47292308b5a500a3a694d88ec52",
+            "name": "Ponta Grossa e CimSaúde",
+            "readByCutoff": true,
+            "readingAt": "2026-12-24T19:49:12.491702+00:00",
+            "observedStatus": "recuperado",
+            "observedDecision": "confirmado",
+            "observedReason": "",
+            "observedAttempts": 2
+          }
+        ]
+      }
+    ]
   }
 }
