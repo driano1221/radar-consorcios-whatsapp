@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "at": "2026-12-24T23:37:27.629Z",
-  "runId": "51686213032",
+  "at": "2026-12-25T07:51:14.105Z",
+  "runId": "51748868443",
   "records": [
     {
       "id": "414f2825044768b6d274dcd36db20cddf4055a050c1f5c35ee5bea9e47550a75",
@@ -11,9 +11,22 @@
       "decision": "processando",
       "closedAt": null,
       "reason": "sem_resposta",
-      "recoveryAttempts": 3,
-      "attemptedAt": "2026-12-24T23:34:24.682Z",
-      "nextAttemptAt": "2026-12-25T07:34:24.682Z",
+      "recoveryAttempts": 4,
+      "attemptedAt": "2026-12-25T07:47:27.256Z",
+      "nextAttemptAt": "2026-12-25T23:47:27.256Z",
+      "reading": null
+    },
+    {
+      "id": "4566dfd67dc705bc4a234b0ba3e238d9b0b770e7b3b4f6e2fb901798d714d43a",
+      "firstSeenAt": "2026-12-25T07:46:51.044Z",
+      "firstReason": "outra_falha",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "outra_falha",
+      "recoveryAttempts": 1,
+      "attemptedAt": "2026-12-25T07:47:28.239Z",
+      "nextAttemptAt": "2026-12-25T09:47:28.239Z",
       "reading": null
     },
     {
@@ -55,9 +68,9 @@
       "decision": "processando",
       "closedAt": null,
       "reason": "http_403",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-24T23:34:23.688Z",
-      "nextAttemptAt": "2026-12-25T01:34:23.688Z",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-25T07:47:26.855Z",
+      "nextAttemptAt": "2026-12-25T11:47:26.855Z",
       "reading": null
     },
     {
@@ -68,9 +81,9 @@
       "decision": "processando",
       "closedAt": null,
       "reason": "http_403",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-24T23:34:26.067Z",
-      "nextAttemptAt": "2026-12-25T01:34:26.067Z",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-25T07:47:32.252Z",
+      "nextAttemptAt": "2026-12-25T11:47:32.252Z",
       "reading": null
     },
     {
@@ -93,31 +106,31 @@
     }
   ],
   "summary": {
-    "newPending": 0,
+    "newPending": 1,
     "priorWaiting": 4,
     "recoveredSinceLast": 0,
     "after429": 0,
     "integrityWarnings": 0,
-    "waiting": 4,
-    "older24": 1,
+    "waiting": 5,
+    "older24": 2,
     "older48": 0,
     "barriers": 0,
     "recovered": 2,
     "windows": [
       {
         "hours": 24,
-        "due": 1,
-        "recovered": 0,
-        "outside": 1,
-        "tooEarly": 5,
-        "percent": 0
+        "due": 3,
+        "recovered": 1,
+        "outside": 2,
+        "tooEarly": 4,
+        "percent": 33.3
       },
       {
         "hours": 48,
         "due": 0,
         "recovered": 0,
         "outside": 0,
-        "tooEarly": 6,
+        "tooEarly": 7,
         "percent": null
       }
     ]
