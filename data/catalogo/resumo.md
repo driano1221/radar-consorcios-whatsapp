@@ -1,8 +1,8 @@
 # Panorama da base histórica
 
-- 16123 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
-- 626 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
-- 157 identidades candidatas de consórcios; 388 vínculos documentais, dos quais 88 apoiados em fonte complementar conferida. A identidade e os eventos ainda exigem validação independente.
+- 16148 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
+- 627 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
+- 158 identidades candidatas de consórcios; 389 vínculos documentais, dos quais 88 apoiados em fonte complementar conferida. A identidade e os eventos ainda exigem validação independente.
 - 292 documentos relevantes sem identidade segura, listados em `identidade-pendente.csv`.
 
 ## Registros por tema
@@ -11,7 +11,7 @@
 |---|---:|
 | ATUAÇÃO | 181 |
 | RATEIO | 173 |
-| GOVERNANÇA | 102 |
+| GOVERNANÇA | 103 |
 | FINANÇAS | 40 |
 | ADESÃO AUTORIZADA | 35 |
 | CONTROLE | 34 |
@@ -31,6 +31,7 @@
 
 | Publicação | Tema e etapa | Situação | Documento |
 |---|---|---|---|
+| 2026-12-25 | GOVERNANÇA — relato — conferir documento original | descartado pela triagem — Regra e segunda leitura rejeitam o conteúdo examinado. | [SAPL - CÂMARA MUNICIPAL DE PIUMHI - MG - sapl.piumhi.mg.leg.br](https://news.google.com/rss/articles/CBMiU0FVX3lxTE5URS12RjdmeTVqelZGblE4TUxZVURhLVVBdlRlSkwzRExfM1RoR253cE11VkQ0NlJvSm9Eb2ZPalBhT1V3alA1S3NLOEktdzMyZnAw?oc=5) |
 | 2026-12-24 | RATEIO — aditivo de rateio formalizado; pagamento e novo ingresso não comprovados | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [AMVAP SAÚDE - 2º TERMO ADITIVO AO CONTRATO DE RATEIO Nº 019/2026 QUE ENTRE SI CELEBRAM O CONSÓRCIO PÚBLICO INTERMUNICIPAL DE SAÚDE DO TRIÂNGULO MINEIRO – AMVAP SAÚDE E O MUNICÍPIO DE CENTRALINA - MG.](https://www.diariomunicipal.com.br/amm-mg/materia/2E4B5DE4) |
 | 2026-12-24 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRATO DE RATEIO 01/2027 - PONTAL DO PARANÁ](https://www.diariomunicipal.com.br/amp/materia/6253A9D4) |
 | 2026-12-24 | RATEIO — aditivo de rateio formalizado; pagamento e novo ingresso não comprovados | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [1º TERMO ADITIVO CONTRATO DE RATEIO Nº 88/2026](https://www.diariomunicipal.com.br/amp/materia/C5337804) |
@@ -45,6 +46,5 @@
 | 2026-12-23 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRATO INTERADMINISTRATIVO DE RATEIO Nº 24/2026/FMS IBICARE (EXERCICIO 2027](https://diariomunicipal.sc.gov.br/atos/9172460) |
 | 2026-12-23 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRATO DE RATEIO N° 24/2027](https://diariomunicipal.sc.gov.br/atos/9171610) |
 | 2026-12-23 | GOVERNANÇA — ratificação de alteração contratual/protocolo publicada; não é novo ingresso nem novo rateio | confirmado pela triagem — dispositivo inicial ratifica alteração de instrumento já existente; cláusulas do anexo não são fatos ocorridos | [Lei Ordinária Nº 3318, de 12 de novembro de 2026 - Câmara Municipal de Viçosa](https://news.google.com/rss/articles/CBMibkFVX3lxTE5DTEdIMWFtR0JlLXZRVmtYSXk4Y3NNZVBrN1pvLVMySTRNS0QtTERRYVYzbmFnLUhzV1BJaDRURU1oeHBGUG9LQ0JSX2dlMXVFNFRrVG5OOUlyRVFFN1BOUnJfbVVBWnlwdVlyRERR?oc=5) |
-| 2026-12-22 | GOVERNANÇA — ratificação de alteração contratual/protocolo publicada; não é novo ingresso nem novo rateio | confirmado pela triagem — dispositivo inicial ratifica alteração de instrumento já existente; cláusulas do anexo não são fatos ocorridos | [Lei Ordinária nº 1.807/2026, 21 de dezembro de 2026](https://amm.diariomunicipal.org/publicacao/1968909/) |
 
 Veja todos os registros em `eventos.csv`. Classificação automática, publicação pelo radar e autorização legal não comprovam sozinhas a composição de um consórcio.
