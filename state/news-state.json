@@ -945084,7 +945084,7 @@
       "query": "consórcio",
       "from": "2026-12-01",
       "to": "2026-12-25",
-      "nextPage": 7,
+      "nextPage": 10,
       "complete": false,
       "pending": [],
       "headUrls": [
@@ -945154,8 +945154,8 @@
       "query": "consórcio",
       "from": "2026-12-17",
       "to": "2026-12-24",
-      "nextPage": 14,
-      "complete": false,
+      "nextPage": 16,
+      "complete": true,
       "pending": [],
       "headUrls": [
         "https://www.diariomunicipal.com.br/amp/materia/D82925DD",
@@ -946574,23 +946574,24 @@
     }
   },
   "collectionThrough": {
-    "Google News": "2026-12-26T03:00:24.575Z",
-    "Feeds RSS": "2026-12-26T03:00:24.575Z",
-    "SAPL": "2026-12-26T03:00:24.575Z",
-    "CIGA": "2026-12-26T03:00:24.575Z",
-    "Semana 7 (RSS público)": "2026-12-26T03:00:24.575Z",
-    "Guanhães Prefeitura (PortalTP)": "2026-12-26T03:00:24.575Z",
-    "TCE-MG": "2026-12-26T03:00:24.575Z",
-    "TCE-SP": "2026-12-26T03:00:24.575Z",
-    "TCE-PR (manchetes)": "2026-12-26T03:00:24.575Z",
+    "Google News": "2026-12-26T09:55:58.626Z",
+    "Feeds RSS": "2026-12-26T09:55:58.626Z",
+    "SAPL": "2026-12-26T09:55:58.626Z",
+    "CIGA": "2026-12-26T09:55:58.626Z",
+    "Semana 7 (RSS público)": "2026-12-26T09:55:58.626Z",
+    "Guanhães Prefeitura (PortalTP)": "2026-12-26T09:55:58.626Z",
+    "TCE-MG": "2026-12-26T09:55:58.626Z",
+    "TCE-SP": "2026-12-26T09:55:58.626Z",
+    "TCE-PR (manchetes)": "2026-12-26T09:55:58.626Z",
     "Jornal Oficial AMM-MT": "2026-12-24T10:19:30.202Z",
-    "Diário Municipal SC (CIGA Dados Abertos)": "2026-12-26T03:00:24.575Z",
-    "Diário Municipal AMA-AL": "2026-12-26T03:00:24.575Z",
-    "Diário Municipal APRECE-CE": "2026-12-26T03:00:24.575Z",
-    "Diário Municipal AMUPE-PE": "2026-12-26T03:00:24.575Z",
+    "Diário Municipal SC (CIGA Dados Abertos)": "2026-12-26T09:55:58.626Z",
+    "Diário Municipal AMA-AL": "2026-12-26T09:55:58.626Z",
+    "Diário Municipal APRECE-CE": "2026-12-26T09:55:58.626Z",
+    "Diário Municipal AMUPE-PE": "2026-12-26T09:55:58.626Z",
     "Querido Diário": "2026-12-25T16:37:10.829Z",
     "Diário Municipal AMM-MG": "2026-12-25T16:37:10.829Z",
-    "Diário Municipal FEMURN-RN": "2026-12-26T03:00:24.575Z"
+    "Diário Municipal FEMURN-RN": "2026-12-26T09:55:58.626Z",
+    "Diário Municipal AMP-PR": "2026-12-26T09:55:58.626Z"
   },
   "readingPauses": {}
 }
