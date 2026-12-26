@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "at": "2026-12-26T10:02:20.607Z",
-  "runId": "51930667560",
+  "at": "2026-12-26T13:53:40.671Z",
+  "runId": "51955489900",
   "records": [
     {
       "id": "414f2825044768b6d274dcd36db20cddf4055a050c1f5c35ee5bea9e47550a75",
@@ -20,14 +20,19 @@
       "id": "44ea10ad229031acae6fceb2370fce5c9e13e51610f4adb293b33f33ac68d45f",
       "firstSeenAt": "2026-12-26T09:59:16.391Z",
       "firstReason": "outra_falha",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
-      "reason": "outra_falha",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-26T09:59:40.924Z",
-      "nextAttemptAt": "2026-12-26T11:59:40.924Z",
-      "reading": null
+      "status": "recuperado",
+      "decision": "descartado",
+      "closedAt": "2026-12-26T13:53:40.671Z",
+      "reason": "",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-26T13:46:18.262Z",
+      "nextAttemptAt": null,
+      "reading": {
+        "at": "2026-12-26T13:46:20.188Z",
+        "sha256": "6ca96bb2c5e3963054959fc403814e875a2b4b2f5d62287b1c807695b79874d2",
+        "reader": "pdf_integral_por_pagina"
+      },
+      "elapsedMinutes": 228
     },
     {
       "id": "4566dfd67dc705bc4a234b0ba3e238d9b0b770e7b3b4f6e2fb901798d714d43a",
@@ -108,14 +113,19 @@
       "id": "ce2d084ccd1ee82b30396f5ed1aebf57ea87502656c7828e69726290d367f1c8",
       "firstSeenAt": "2026-12-26T03:03:45.789Z",
       "firstReason": "outra_falha",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
-      "reason": "outra_falha",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-26T03:04:12.516Z",
-      "nextAttemptAt": "2026-12-26T05:04:12.516Z",
-      "reading": null
+      "status": "recuperado",
+      "decision": "descartado",
+      "closedAt": "2026-12-26T13:53:40.671Z",
+      "reason": "",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-26T13:44:29.925Z",
+      "nextAttemptAt": null,
+      "reading": {
+        "at": "2026-12-26T13:46:13.906Z",
+        "sha256": "c7929c06c0d1116a446df0228a3a4335eda4e1b66b1ed5ab14dabd4cd090b233",
+        "reader": "pdf_integral_por_pagina"
+      },
+      "elapsedMinutes": 643
     },
     {
       "id": "d3c79a54d5443c6fc125352407094c2c25ed538d325c4c1061e3ef030ef8b494",
@@ -151,9 +161,9 @@
       "decision": "processando",
       "closedAt": null,
       "reason": "outra_falha",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-25T22:02:12.487Z",
-      "nextAttemptAt": "2026-12-26T00:02:12.487Z",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-26T13:44:27.926Z",
+      "nextAttemptAt": "2026-12-26T17:44:27.926Z",
       "reading": null
     },
     {
@@ -176,16 +186,16 @@
     }
   ],
   "summary": {
-    "newPending": 1,
-    "priorWaiting": 2,
-    "recoveredSinceLast": 0,
+    "newPending": 0,
+    "priorWaiting": 3,
+    "recoveredSinceLast": 2,
     "after429": 0,
     "integrityWarnings": 0,
-    "waiting": 3,
+    "waiting": 1,
     "older24": 0,
     "older48": 0,
     "barriers": 6,
-    "recovered": 3,
+    "recovered": 5,
     "windows": [
       {
         "hours": 24,
