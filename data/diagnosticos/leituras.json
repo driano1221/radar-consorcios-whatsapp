@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "at": "2026-12-26T21:00:49.968Z",
-  "runId": "52006764056",
+  "at": "2026-12-27T00:53:20.633Z",
+  "runId": "52033033808",
   "records": [
     {
       "id": "414f2825044768b6d274dcd36db20cddf4055a050c1f5c35ee5bea9e47550a75",
@@ -192,18 +192,18 @@
     "after429": 0,
     "integrityWarnings": 0,
     "waiting": 1,
-    "older24": 0,
+    "older24": 1,
     "older48": 0,
     "barriers": 6,
     "recovered": 5,
     "windows": [
       {
         "hours": 24,
-        "due": 9,
+        "due": 10,
         "recovered": 3,
-        "outside": 6,
-        "tooEarly": 3,
-        "percent": 33.3
+        "outside": 7,
+        "tooEarly": 2,
+        "percent": 30
       },
       {
         "hours": 48,
