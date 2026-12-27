@@ -1,8 +1,21 @@
 {
   "version": 1,
-  "at": "2026-12-27T00:53:20.633Z",
-  "runId": "52033033808",
+  "at": "2026-12-27T07:21:16.018Z",
+  "runId": "52073091037",
   "records": [
+    {
+      "id": "2e078a14997cecd1f0c2663529b5f9a65f67d5a6cc378019a166ab385d73f42f",
+      "firstSeenAt": "2026-12-27T07:17:08.220Z",
+      "firstReason": "http_403",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "http_403",
+      "recoveryAttempts": 1,
+      "attemptedAt": "2026-12-27T07:17:41.989Z",
+      "nextAttemptAt": "2026-12-27T09:17:41.989Z",
+      "reading": null
+    },
     {
       "id": "414f2825044768b6d274dcd36db20cddf4055a050c1f5c35ee5bea9e47550a75",
       "firstSeenAt": "2026-12-24T01:32:49.682Z",
@@ -186,12 +199,12 @@
     }
   ],
   "summary": {
-    "newPending": 0,
+    "newPending": 1,
     "priorWaiting": 1,
     "recoveredSinceLast": 0,
     "after429": 0,
     "integrityWarnings": 0,
-    "waiting": 1,
+    "waiting": 2,
     "older24": 1,
     "older48": 0,
     "barriers": 6,
@@ -199,18 +212,18 @@
     "windows": [
       {
         "hours": 24,
-        "due": 10,
-        "recovered": 3,
+        "due": 11,
+        "recovered": 4,
         "outside": 7,
         "tooEarly": 2,
-        "percent": 30
+        "percent": 36.4
       },
       {
         "hours": 48,
         "due": 6,
         "recovered": 2,
         "outside": 4,
-        "tooEarly": 6,
+        "tooEarly": 7,
         "percent": 33.3
       }
     ]
