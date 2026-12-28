@@ -925307,7 +925307,7 @@
       "query": "consórcio",
       "from": "2026-12-01",
       "to": "2026-12-25",
-      "nextPage": 28,
+      "nextPage": 31,
       "complete": false,
       "pending": [],
       "headUrls": [
@@ -926842,24 +926842,24 @@
     }
   },
   "collectionThrough": {
-    "Google News": "2026-12-27T19:46:12.643Z",
-    "Feeds RSS": "2026-12-27T19:46:12.643Z",
-    "SAPL": "2026-12-27T14:35:01.451Z",
-    "CIGA": "2026-12-27T19:46:12.643Z",
-    "Semana 7 (RSS público)": "2026-12-27T19:46:12.643Z",
-    "Guanhães Prefeitura (PortalTP)": "2026-12-27T19:46:12.643Z",
-    "TCE-MG": "2026-12-27T19:46:12.643Z",
-    "TCE-SP": "2026-12-27T14:35:01.451Z",
-    "TCE-PR (manchetes)": "2026-12-27T14:35:01.451Z",
+    "Google News": "2026-12-28T01:05:09.448Z",
+    "Feeds RSS": "2026-12-28T01:05:09.448Z",
+    "SAPL": "2026-12-28T01:05:09.448Z",
+    "CIGA": "2026-12-28T01:05:09.448Z",
+    "Semana 7 (RSS público)": "2026-12-28T01:05:09.448Z",
+    "Guanhães Prefeitura (PortalTP)": "2026-12-28T01:05:09.448Z",
+    "TCE-MG": "2026-12-28T01:05:09.448Z",
+    "TCE-SP": "2026-12-28T01:05:09.448Z",
+    "TCE-PR (manchetes)": "2026-12-28T01:05:09.448Z",
     "Jornal Oficial AMM-MT": "2026-12-24T10:19:30.202Z",
-    "Diário Municipal SC (CIGA Dados Abertos)": "2026-12-27T19:46:12.643Z",
-    "Diário Municipal AMA-AL": "2026-12-27T19:46:12.643Z",
-    "Diário Municipal APRECE-CE": "2026-12-27T19:46:12.643Z",
-    "Diário Municipal AMUPE-PE": "2026-12-27T19:46:12.643Z",
+    "Diário Municipal SC (CIGA Dados Abertos)": "2026-12-28T01:05:09.448Z",
+    "Diário Municipal AMA-AL": "2026-12-28T01:05:09.448Z",
+    "Diário Municipal APRECE-CE": "2026-12-28T01:05:09.448Z",
+    "Diário Municipal AMUPE-PE": "2026-12-28T01:05:09.448Z",
     "Querido Diário": "2026-12-27T14:35:01.451Z",
     "Diário Municipal AMM-MG": "2026-12-25T16:37:10.829Z",
-    "Diário Municipal FEMURN-RN": "2026-12-27T19:46:12.643Z",
-    "Diário Municipal AMP-PR": "2026-12-27T19:46:12.643Z"
+    "Diário Municipal FEMURN-RN": "2026-12-28T01:05:09.448Z",
+    "Diário Municipal AMP-PR": "2026-12-28T01:05:09.448Z"
   },
   "readingPauses": {}
 }
