@@ -1,19 +1,58 @@
 {
   "version": 1,
-  "at": "2026-12-28T17:25:15.418Z",
-  "runId": "52344356224",
+  "at": "2026-12-28T20:10:55.999Z",
+  "runId": "52374015585",
   "records": [
     {
       "id": "0352c6bab60c90906988a323438e44ff6061462c0f5464d30e5e905725a88add",
       "firstSeenAt": "2026-12-28T01:06:57.996Z",
       "firstReason": "http_403",
+      "status": "barreira",
+      "decision": "descartado",
+      "closedAt": "2026-12-28T20:10:55.999Z",
+      "reason": "http_403",
+      "recoveryAttempts": 3,
+      "attemptedAt": "2026-12-28T20:06:46.494Z",
+      "nextAttemptAt": null,
+      "reading": null
+    },
+    {
+      "id": "0519c98a81c70b4035f4eeab0afdd270c8493957e108cb9f4a613808ef30c316",
+      "firstSeenAt": "2026-12-28T20:06:01.924Z",
+      "firstReason": "outra_falha",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "outra_falha",
+      "recoveryAttempts": 1,
+      "attemptedAt": "2026-12-28T20:06:46.552Z",
+      "nextAttemptAt": "2026-12-28T22:06:46.552Z",
+      "reading": null
+    },
+    {
+      "id": "24ac57752e42eb2a26260d5e25806cfbd8efd5158127188da34b65ed64479f8a",
+      "firstSeenAt": "2026-12-28T20:06:01.924Z",
+      "firstReason": "http_403",
       "status": "aguardando",
       "decision": "processando",
       "closedAt": null,
       "reason": "http_403",
-      "recoveryAttempts": 2,
-      "attemptedAt": "2026-12-28T08:11:14.280Z",
-      "nextAttemptAt": "2026-12-28T12:11:14.280Z",
+      "recoveryAttempts": 1,
+      "attemptedAt": "2026-12-28T20:06:48.143Z",
+      "nextAttemptAt": "2026-12-28T22:06:48.143Z",
+      "reading": null
+    },
+    {
+      "id": "2e02b005f5ba0b76a40ea4b7ab37112d02a6eeff0267760f50dd27942968aa22",
+      "firstSeenAt": "2026-12-28T20:06:01.924Z",
+      "firstReason": "http_403",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "http_403",
+      "recoveryAttempts": 1,
+      "attemptedAt": "2026-12-28T20:06:51.815Z",
+      "nextAttemptAt": "2026-12-28T22:06:51.815Z",
       "reading": null
     },
     {
@@ -159,6 +198,19 @@
       "elapsedMinutes": 119
     },
     {
+      "id": "911e2b2060694ba429a75fb65f1c7cf5833572bbd26e3d347b792e7c163bd6d6",
+      "firstSeenAt": "2026-12-28T20:06:01.924Z",
+      "firstReason": "outra_falha",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "outra_falha",
+      "recoveryAttempts": 1,
+      "attemptedAt": "2026-12-28T20:06:50.157Z",
+      "nextAttemptAt": "2026-12-28T22:06:50.157Z",
+      "reading": null
+    },
+    {
       "id": "9a655e6e7d9fbf6192767d92e2be912208b3ac206999b6e31d8221c261a8ca78",
       "firstSeenAt": "2026-12-24T17:50:53.553Z",
       "firstReason": "adiado",
@@ -168,6 +220,19 @@
       "reason": "http_403",
       "recoveryAttempts": 3,
       "attemptedAt": "2026-12-25T14:17:29.975Z",
+      "nextAttemptAt": null,
+      "reading": null
+    },
+    {
+      "id": "bea5303e5b8fb16fc2570c5357ec8fbc33d4ea8ac4561805bd2615729d227cf6",
+      "firstSeenAt": "2026-12-28T20:06:01.924Z",
+      "firstReason": "adiado",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "adiado",
+      "recoveryAttempts": 0,
+      "attemptedAt": null,
       "nextAttemptAt": null,
       "reading": null
     },
@@ -261,31 +326,31 @@
     }
   ],
   "summary": {
-    "newPending": 0,
-    "priorWaiting": 4,
-    "recoveredSinceLast": 1,
+    "newPending": 5,
+    "priorWaiting": 3,
+    "recoveredSinceLast": 0,
     "after429": 0,
     "integrityWarnings": 0,
-    "waiting": 3,
+    "waiting": 7,
     "older24": 1,
     "older48": 1,
-    "barriers": 7,
+    "barriers": 8,
     "recovered": 7,
     "windows": [
       {
         "hours": 24,
-        "due": 13,
-        "recovered": 5,
+        "due": 14,
+        "recovered": 6,
         "outside": 8,
-        "tooEarly": 4,
-        "percent": 38.5
+        "tooEarly": 8,
+        "percent": 42.9
       },
       {
         "hours": 48,
         "due": 12,
         "recovered": 5,
         "outside": 7,
-        "tooEarly": 5,
+        "tooEarly": 10,
         "percent": 41.7
       }
     ]
