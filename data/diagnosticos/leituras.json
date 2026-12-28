@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "at": "2026-12-28T08:14:21.224Z",
-  "runId": "52253029606",
+  "at": "2026-12-28T17:25:15.418Z",
+  "runId": "52344356224",
   "records": [
     {
       "id": "0352c6bab60c90906988a323438e44ff6061462c0f5464d30e5e905725a88add",
@@ -33,14 +33,19 @@
       "id": "3616ea1c734cb083213c13cadfb99e23cc678f7f7ee625d5b6ed3f3b0148e053",
       "firstSeenAt": "2026-12-28T01:06:57.996Z",
       "firstReason": "outra_falha",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
-      "reason": "outra_falha",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-28T01:07:25.422Z",
-      "nextAttemptAt": "2026-12-28T03:07:25.422Z",
-      "reading": null
+      "status": "recuperado",
+      "decision": "descartado",
+      "closedAt": "2026-12-28T17:25:15.418Z",
+      "reason": "",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-28T17:17:46.183Z",
+      "nextAttemptAt": null,
+      "reading": {
+        "at": "2026-12-28T17:17:47.922Z",
+        "sha256": "522f347e2f3df353ec85d14e232fe1061aaf5898e8f4fc28e21df65eb8cbed82",
+        "reader": "pdf_integral_por_pagina"
+      },
+      "elapsedMinutes": 971
     },
     {
       "id": "414f2825044768b6d274dcd36db20cddf4055a050c1f5c35ee5bea9e47550a75",
@@ -112,9 +117,9 @@
       "decision": "processando",
       "closedAt": null,
       "reason": "outra_falha",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-28T01:07:25.579Z",
-      "nextAttemptAt": "2026-12-28T03:07:25.579Z",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-28T17:17:51.268Z",
+      "nextAttemptAt": "2026-12-28T21:17:51.268Z",
       "reading": null
     },
     {
@@ -231,9 +236,9 @@
       "decision": "processando",
       "closedAt": null,
       "reason": "outra_falha",
-      "recoveryAttempts": 3,
-      "attemptedAt": "2026-12-27T13:58:18.297Z",
-      "nextAttemptAt": "2026-12-27T21:58:18.297Z",
+      "recoveryAttempts": 4,
+      "attemptedAt": "2026-12-28T17:17:35.677Z",
+      "nextAttemptAt": "2026-12-29T09:17:35.677Z",
       "reading": null
     },
     {
@@ -258,14 +263,14 @@
   "summary": {
     "newPending": 0,
     "priorWaiting": 4,
-    "recoveredSinceLast": 0,
+    "recoveredSinceLast": 1,
     "after429": 0,
     "integrityWarnings": 0,
-    "waiting": 4,
+    "waiting": 3,
     "older24": 1,
     "older48": 1,
     "barriers": 7,
-    "recovered": 6,
+    "recovered": 7,
     "windows": [
       {
         "hours": 24,
@@ -277,11 +282,11 @@
       },
       {
         "hours": 48,
-        "due": 11,
-        "recovered": 4,
+        "due": 12,
+        "recovered": 5,
         "outside": 7,
-        "tooEarly": 6,
-        "percent": 36.4
+        "tooEarly": 5,
+        "percent": 41.7
       }
     ]
   },
