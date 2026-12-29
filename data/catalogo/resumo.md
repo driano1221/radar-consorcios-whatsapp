@@ -1,16 +1,16 @@
 # Panorama da base histórica
 
-- 16357 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
-- 631 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
+- 16544 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
+- 632 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
 - 158 identidades candidatas de consórcios; 392 vínculos documentais, dos quais 88 apoiados em fonte complementar conferida. A identidade e os eventos ainda exigem validação independente.
-- 293 documentos relevantes sem identidade segura, listados em `identidade-pendente.csv`.
+- 294 documentos relevantes sem identidade segura, listados em `identidade-pendente.csv`.
 
 ## Registros por tema
 
 | Tema | Registros |
 |---|---:|
 | ATUAÇÃO | 183 |
-| RATEIO | 176 |
+| RATEIO | 177 |
 | GOVERNANÇA | 102 |
 | FINANÇAS | 40 |
 | ADESÃO AUTORIZADA | 35 |
@@ -31,6 +31,7 @@
 
 | Publicação | Tema e etapa | Situação | Documento |
 |---|---|---|---|
+| 2026-12-29 | RATEIO — rateio firmado em extrato publicado; não comprova pagamento ou novo ingresso | confirmado pela triagem — extrato de rateio com partes públicas e assinatura ou declaração expressa de celebração | [EXTRATO DO CONTRATO DE RATEIO Nº 030/2027.](https://www.diariomunicipal.com.br/amm-mg/materia/A04EE261) |
 | 2026-12-28 | ATUAÇÃO — instrumento município–consórcio publicado; execução, pagamento e novo ingresso não inferidos | confirmado pela triagem — partes públicas e objeto do instrumento identificados; fornecedor privado não é o fato aceito | [CONTRATO ADMINISTRATIVO 207/2026](https://diariomunicipal.sc.gov.br/atos/9177338) |
 | 2026-12-28 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRTAO DE RATEIO 12/2027](https://diariomunicipal.sc.gov.br/atos/9177285) |
 | 2026-12-28 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRATO DE RATEIO 52/2027](https://diariomunicipal.sc.gov.br/atos/9177272) |
@@ -45,6 +46,5 @@
 | 2026-12-23 | ATUAÇÃO — instrumento município–consórcio publicado; execução, pagamento e novo ingresso não inferidos | confirmado pela triagem — partes públicas e objeto do instrumento identificados; fornecedor privado não é o fato aceito | [TERMO ADITIVO AO CONVÊNIO Nº 111/2026 QUE ENTRE SI CELEBRAM O MUNICÍPIO DE FÊNIX E O CONSÓRCIO INTERGESTORES PARANÁ SAÚDE, COM VISTAS A OPERACIONALIZAÇÃO DAS AÇÕES DE ASSISTÊNCIA FARMACÊUTICA DO SUS NO MUNICÍPIO.](https://www.diariomunicipal.com.br/amp/materia/9CF5075D) |
 | 2026-12-23 | ATUAÇÃO — instrumento município–consórcio publicado; execução, pagamento e novo ingresso não inferidos | confirmado pela triagem — partes públicas e objeto do instrumento identificados; fornecedor privado não é o fato aceito | [EXTRATO DE CONTRATO ADMINISTRATIVO Nº 116/2026](https://amm.diariomunicipal.org/publicacao/1969833/) |
 | 2026-12-23 | RATEIO — rateio publicado com partes e assinantes; pagamento não comprovado | confirmado pela triagem — texto identifica município, consórcio e celebração/assinantes do instrumento | [CONTRATO DE RATEIO Nº 15/2026 - CISAMERIOS/SC - FMS](https://diariomunicipal.sc.gov.br/atos/9173997) |
-| 2026-12-23 | ATUAÇÃO — instrumento município–consórcio publicado; execução, pagamento e novo ingresso não inferidos | confirmado pela triagem — partes públicas e objeto do instrumento identificados; fornecedor privado não é o fato aceito | [CONTRATO 455/2026 - PMP](https://diariomunicipal.sc.gov.br/atos/9173219) |
 
 Veja todos os registros em `eventos.csv`. Classificação automática, publicação pelo radar e autorização legal não comprovam sozinhas a composição de um consórcio.
