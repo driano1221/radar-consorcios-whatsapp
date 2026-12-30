@@ -1,20 +1,25 @@
 {
   "version": 1,
-  "at": "2026-12-30T12:59:21.607Z",
-  "runId": "52753037376",
+  "at": "2026-12-30T14:51:23.006Z",
+  "runId": "52772051112",
   "records": [
     {
       "id": "028cbc41dc5325b47ad60309dca833d1d18a0af6f9736f05c2aae8e0f39cd143",
       "firstSeenAt": "2026-12-30T03:39:29.416Z",
       "firstReason": "outra_falha",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
-      "reason": "outra_falha",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-30T03:40:05.352Z",
-      "nextAttemptAt": "2026-12-30T05:40:05.352Z",
-      "reading": null
+      "status": "recuperado",
+      "decision": "descartado",
+      "closedAt": "2026-12-30T14:51:23.006Z",
+      "reason": "",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-30T14:46:01.935Z",
+      "nextAttemptAt": null,
+      "reading": {
+        "at": "2026-12-30T14:46:04.295Z",
+        "sha256": "b9acfa5d5bf9e5f22bb1daf5dfaddd96e127e27d6c3e0181407c963c21d55649",
+        "reader": "pdf_integral_por_pagina"
+      },
+      "elapsedMinutes": 667
     },
     {
       "id": "031c7b4b9757ed4bb7686fbf7050c3ef1671e7a509d8e8b84eb5f3649a34f0e3",
@@ -33,14 +38,19 @@
       "id": "0347917ab9493d8c4e9f458165972e58e94c76589ab91ec8e8d1a483733d77ad",
       "firstSeenAt": "2026-12-29T13:34:09.632Z",
       "firstReason": "outra_falha",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
-      "reason": "outra_falha",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-29T13:34:35.656Z",
-      "nextAttemptAt": "2026-12-29T15:34:35.656Z",
-      "reading": null
+      "status": "recuperado",
+      "decision": "descartado",
+      "closedAt": "2026-12-30T14:51:23.006Z",
+      "reason": "",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-30T14:45:41.039Z",
+      "nextAttemptAt": null,
+      "reading": {
+        "at": "2026-12-30T14:45:43.096Z",
+        "sha256": "c7e6dcb9ba81c9932c02cf897d041418c9769229b21fb1fd68dfaa628d79ebd4",
+        "reader": "pdf_integral_por_pagina"
+      },
+      "elapsedMinutes": 1512
     },
     {
       "id": "0352c6bab60c90906988a323438e44ff6061462c0f5464d30e5e905725a88add",
@@ -59,14 +69,19 @@
       "id": "0519c98a81c70b4035f4eeab0afdd270c8493957e108cb9f4a613808ef30c316",
       "firstSeenAt": "2026-12-28T20:06:01.924Z",
       "firstReason": "outra_falha",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
-      "reason": "outra_falha",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-28T20:06:46.552Z",
-      "nextAttemptAt": "2026-12-28T22:06:46.552Z",
-      "reading": null
+      "status": "recuperado",
+      "decision": "descartado",
+      "closedAt": "2026-12-30T14:51:23.006Z",
+      "reason": "",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-30T14:45:19.446Z",
+      "nextAttemptAt": null,
+      "reading": {
+        "at": "2026-12-30T14:45:27.847Z",
+        "sha256": "3a6776a21444e5664556242706ccf7a509ec8907d5a3a254af675a73474b3924",
+        "reader": "pdf_paginas_ocr_seletivo"
+      },
+      "elapsedMinutes": 2560
     },
     {
       "id": "1369f5632227d7b4ad33d72b6c1e78f9005c43327559c0dbbd1f1b1df96263bc",
@@ -85,14 +100,19 @@
       "id": "2363339f63fefc6eae0be6147d7036382a611da8ccafce0bee3abb9b788e3ba4",
       "firstSeenAt": "2026-12-29T21:55:20.538Z",
       "firstReason": "outra_falha",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
-      "reason": "outra_falha",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-29T21:55:51.783Z",
-      "nextAttemptAt": "2026-12-29T23:55:51.783Z",
-      "reading": null
+      "status": "recuperado",
+      "decision": "descartado",
+      "closedAt": "2026-12-30T14:51:23.006Z",
+      "reason": "",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-30T14:45:53.980Z",
+      "nextAttemptAt": null,
+      "reading": {
+        "at": "2026-12-30T14:45:56.315Z",
+        "sha256": "00095bc85bd7b579d0e7da30ea86b8c979e238baaf97b78f160e3dd13dc9119f",
+        "reader": "pdf_integral_por_pagina"
+      },
+      "elapsedMinutes": 1011
     },
     {
       "id": "24ac57752e42eb2a26260d5e25806cfbd8efd5158127188da34b65ed64479f8a",
@@ -185,9 +205,9 @@
       "decision": "processando",
       "closedAt": null,
       "reason": "outra_falha",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-29T21:55:55.614Z",
-      "nextAttemptAt": "2026-12-29T23:55:55.614Z",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-30T14:45:59.148Z",
+      "nextAttemptAt": "2026-12-30T18:45:59.148Z",
       "reading": null
     },
     {
@@ -256,14 +276,19 @@
       "id": "596c0576fc4228c240d8511cd799719f382578ec9d69b864dca9193eec5db1e3",
       "firstSeenAt": "2026-12-28T01:06:57.996Z",
       "firstReason": "outra_falha",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
-      "reason": "outra_falha",
-      "recoveryAttempts": 2,
-      "attemptedAt": "2026-12-28T17:17:51.268Z",
-      "nextAttemptAt": "2026-12-28T21:17:51.268Z",
-      "reading": null
+      "status": "recuperado",
+      "decision": "descartado",
+      "closedAt": "2026-12-30T14:51:23.006Z",
+      "reason": "",
+      "recoveryAttempts": 3,
+      "attemptedAt": "2026-12-30T14:45:04.274Z",
+      "nextAttemptAt": null,
+      "reading": {
+        "at": "2026-12-30T14:45:16.590Z",
+        "sha256": "e9545953470d52d22f8314889504e9692698f943b83a5da9169bec926e250609",
+        "reader": "pdf_paginas_ocr_seletivo"
+      },
+      "elapsedMinutes": 3699
     },
     {
       "id": "606bf036180e3b27ac2505c8891dcfdf6996eb65a7aa918df03c3a5fdd90e327",
@@ -282,14 +307,19 @@
       "id": "7060b459e129f2c2d19177cf168e9c2da546c301d5eb38a21fcb7d7c72ddf66e",
       "firstSeenAt": "2026-12-29T13:34:09.632Z",
       "firstReason": "outra_falha",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
-      "reason": "outra_falha",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-29T13:34:37.420Z",
-      "nextAttemptAt": "2026-12-29T15:34:37.420Z",
-      "reading": null
+      "status": "recuperado",
+      "decision": "descartado",
+      "closedAt": "2026-12-30T14:51:23.006Z",
+      "reason": "",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-30T14:45:46.178Z",
+      "nextAttemptAt": null,
+      "reading": {
+        "at": "2026-12-30T14:45:50.965Z",
+        "sha256": "afc1d879ee48acf95da2a4cf596b08f80ec69e23d454565a755870a9847972fe",
+        "reader": "pdf_paginas_ocr_seletivo"
+      },
+      "elapsedMinutes": 1512
     },
     {
       "id": "75d9527744965481026a793e0be4aad8161675f31a4db08342538496d2d35789",
@@ -357,14 +387,19 @@
       "id": "911e2b2060694ba429a75fb65f1c7cf5833572bbd26e3d347b792e7c163bd6d6",
       "firstSeenAt": "2026-12-28T20:06:01.924Z",
       "firstReason": "outra_falha",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
-      "reason": "outra_falha",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-28T20:06:50.157Z",
-      "nextAttemptAt": "2026-12-28T22:06:50.157Z",
-      "reading": null
+      "status": "recuperado",
+      "decision": "descartado",
+      "closedAt": "2026-12-30T14:51:23.006Z",
+      "reason": "",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-30T14:45:30.838Z",
+      "nextAttemptAt": null,
+      "reading": {
+        "at": "2026-12-30T14:45:36.057Z",
+        "sha256": "ee6dd7d175334cec882b1bd7a969ee65f22224af2699eee046eb93619ce3326e",
+        "reader": "pdf_paginas_ocr_seletivo"
+      },
+      "elapsedMinutes": 2560
     },
     {
       "id": "9a655e6e7d9fbf6192767d92e2be912208b3ac206999b6e31d8221c261a8ca78",
@@ -479,13 +514,13 @@
       "id": "da5567ac956784ddc80521c6095c1ffcc456bef63c6781a17f64c3fb23af531d",
       "firstSeenAt": "2026-12-25T22:01:43.648Z",
       "firstReason": "outra_falha",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
+      "status": "barreira",
+      "decision": "descartado",
+      "closedAt": "2026-12-30T14:51:23.006Z",
       "reason": "outra_falha",
-      "recoveryAttempts": 4,
-      "attemptedAt": "2026-12-28T17:17:35.677Z",
-      "nextAttemptAt": "2026-12-29T09:17:35.677Z",
+      "recoveryAttempts": 5,
+      "attemptedAt": "2026-12-30T14:45:39.004Z",
+      "nextAttemptAt": null,
       "reading": null
     },
     {
@@ -509,23 +544,23 @@
   ],
   "summary": {
     "newPending": 0,
-    "priorWaiting": 16,
-    "recoveredSinceLast": 0,
+    "priorWaiting": 14,
+    "recoveredSinceLast": 7,
     "after429": 0,
     "integrityWarnings": 0,
-    "waiting": 14,
-    "older24": 4,
-    "older48": 2,
-    "barriers": 15,
-    "recovered": 7,
+    "waiting": 6,
+    "older24": 0,
+    "older48": 0,
+    "barriers": 16,
+    "recovered": 14,
     "windows": [
       {
         "hours": 24,
-        "due": 22,
+        "due": 24,
         "recovered": 7,
-        "outside": 15,
-        "tooEarly": 14,
-        "percent": 31.8
+        "outside": 17,
+        "tooEarly": 12,
+        "percent": 29.2
       },
       {
         "hours": 48,
