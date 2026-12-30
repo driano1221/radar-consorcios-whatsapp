@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "at": "2026-12-30T14:51:23.006Z",
-  "runId": "52772051112",
+  "at": "2026-12-30T20:25:32.607Z",
+  "runId": "52831182497",
   "records": [
     {
       "id": "028cbc41dc5325b47ad60309dca833d1d18a0af6f9736f05c2aae8e0f39cd143",
@@ -66,6 +66,19 @@
       "reading": null
     },
     {
+      "id": "03a4b60aaa0c1d79762c41db4d383e3d3692d533ed3fb7926ac604b1c197e01d",
+      "firstSeenAt": "2026-12-30T20:21:17.763Z",
+      "firstReason": "adiado",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "adiado",
+      "recoveryAttempts": 0,
+      "attemptedAt": null,
+      "nextAttemptAt": null,
+      "reading": null
+    },
+    {
       "id": "0519c98a81c70b4035f4eeab0afdd270c8493957e108cb9f4a613808ef30c316",
       "firstSeenAt": "2026-12-28T20:06:01.924Z",
       "firstReason": "outra_falha",
@@ -93,6 +106,32 @@
       "reason": "http_403",
       "recoveryAttempts": 3,
       "attemptedAt": "2026-12-30T12:55:18.049Z",
+      "nextAttemptAt": null,
+      "reading": null
+    },
+    {
+      "id": "1676f00623be757d8e7b7ed7d1c76bf0fc501942954c0982a2a0e4bc6acf15d2",
+      "firstSeenAt": "2026-12-30T20:21:17.763Z",
+      "firstReason": "adiado",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "adiado",
+      "recoveryAttempts": 0,
+      "attemptedAt": null,
+      "nextAttemptAt": null,
+      "reading": null
+    },
+    {
+      "id": "1afa028913672287858dbfc34887816683e2a496b142d297ac84fe6ded1ff8ba",
+      "firstSeenAt": "2026-12-30T20:21:17.763Z",
+      "firstReason": "adiado",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "adiado",
+      "recoveryAttempts": 0,
+      "attemptedAt": null,
       "nextAttemptAt": null,
       "reading": null
     },
@@ -192,9 +231,9 @@
       "decision": "processando",
       "closedAt": null,
       "reason": "http_403",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-29T21:55:58.974Z",
-      "nextAttemptAt": "2026-12-29T23:55:58.974Z",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-30T20:21:52.598Z",
+      "nextAttemptAt": "2026-12-31T00:21:52.598Z",
       "reading": null
     },
     {
@@ -298,9 +337,22 @@
       "decision": "processando",
       "closedAt": null,
       "reason": "http_403",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-30T03:40:04.457Z",
-      "nextAttemptAt": "2026-12-30T05:40:04.457Z",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-30T20:21:53.084Z",
+      "nextAttemptAt": "2026-12-31T00:21:53.084Z",
+      "reading": null
+    },
+    {
+      "id": "619abcae8371b2e09e3edf09d054e01ce967066a4ead9ce217caa3dd423898fd",
+      "firstSeenAt": "2026-12-30T20:21:17.763Z",
+      "firstReason": "adiado",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "adiado",
+      "recoveryAttempts": 0,
+      "attemptedAt": null,
+      "nextAttemptAt": null,
       "reading": null
     },
     {
@@ -415,6 +467,19 @@
       "reading": null
     },
     {
+      "id": "a08c198ae5f8ac8a04be516df387ea7351b6b34bc71895fe08721b573d0b5790",
+      "firstSeenAt": "2026-12-30T20:21:17.763Z",
+      "firstReason": "adiado",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "adiado",
+      "recoveryAttempts": 0,
+      "attemptedAt": null,
+      "nextAttemptAt": null,
+      "reading": null
+    },
+    {
       "id": "bc3333e78d9dada9620b2881a177e84ff27fe51a21bd0cda2e17bde732c54e3e",
       "firstSeenAt": "2026-12-29T21:55:20.538Z",
       "firstReason": "adiado",
@@ -422,9 +487,9 @@
       "decision": "processando",
       "closedAt": null,
       "reason": "http_403",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-30T12:55:17.744Z",
-      "nextAttemptAt": "2026-12-30T14:55:17.744Z",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2026-12-30T20:21:53.226Z",
+      "nextAttemptAt": "2026-12-31T00:21:53.226Z",
       "reading": null
     },
     {
@@ -498,6 +563,19 @@
       "reading": null
     },
     {
+      "id": "d8cb34f39c4e431197f83acbb3f238afb9cf2545fb4082de417e27d6df8a5c4b",
+      "firstSeenAt": "2026-12-30T20:21:17.763Z",
+      "firstReason": "adiado",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "adiado",
+      "recoveryAttempts": 0,
+      "attemptedAt": null,
+      "nextAttemptAt": null,
+      "reading": null
+    },
+    {
       "id": "d9bb1a80dfad5e951dd80f741090caacdd13d3b4ecefbdbd27006d0158e28cc2",
       "firstSeenAt": "2026-12-24T17:50:53.553Z",
       "firstReason": "adiado",
@@ -524,6 +602,19 @@
       "reading": null
     },
     {
+      "id": "edd6120ba3d30b965ef01f63d6f9202fc9911a293ed702cb888afedbc1b47e50",
+      "firstSeenAt": "2026-12-30T20:21:17.763Z",
+      "firstReason": "adiado",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "adiado",
+      "recoveryAttempts": 0,
+      "attemptedAt": null,
+      "nextAttemptAt": null,
+      "reading": null
+    },
+    {
       "id": "ff318a6ef06e4839fefca496e185d5f419f1c47292308b5a500a3a694d88ec52",
       "firstSeenAt": "2026-12-24T01:32:49.682Z",
       "firstReason": "http_403",
@@ -543,12 +634,12 @@
     }
   ],
   "summary": {
-    "newPending": 0,
-    "priorWaiting": 14,
-    "recoveredSinceLast": 7,
+    "newPending": 7,
+    "priorWaiting": 6,
+    "recoveredSinceLast": 0,
     "after429": 0,
     "integrityWarnings": 0,
-    "waiting": 6,
+    "waiting": 13,
     "older24": 0,
     "older48": 0,
     "barriers": 16,
@@ -559,16 +650,16 @@
         "due": 24,
         "recovered": 7,
         "outside": 17,
-        "tooEarly": 12,
+        "tooEarly": 19,
         "percent": 29.2
       },
       {
         "hours": 48,
-        "due": 17,
-        "recovered": 7,
-        "outside": 10,
-        "tooEarly": 19,
-        "percent": 41.2
+        "due": 22,
+        "recovered": 9,
+        "outside": 13,
+        "tooEarly": 21,
+        "percent": 40.9
       }
     ]
   },
