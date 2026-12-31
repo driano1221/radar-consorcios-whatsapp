@@ -1,6 +1,6 @@
 # Panorama da base histórica
 
-- 16858 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
+- 16873 documentos de origem no acervo; 10 fatos registrados separadamente dentro deles, cada um com decisão própria. As fontes desses fatos ficam rejeitadas como registros adicionais para evitar duplicação.
 - 640 registros relacionados a possíveis eventos de consórcios; 163 aceitos após revisão documental. Os demais não devem ser tratados como fatos confirmados.
 - 160 identidades candidatas de consórcios; 396 vínculos documentais, dos quais 88 apoiados em fonte complementar conferida. A identidade e os eventos ainda exigem validação independente.
 - 298 documentos relevantes sem identidade segura, listados em `identidade-pendente.csv`.

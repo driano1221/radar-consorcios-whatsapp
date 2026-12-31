@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "at": "2026-12-30T20:25:32.607Z",
-  "runId": "52831182497",
+  "at": "2026-12-31T01:53:16.956Z",
+  "runId": "52880587805",
   "records": [
     {
       "id": "028cbc41dc5325b47ad60309dca833d1d18a0af6f9736f05c2aae8e0f39cd143",
@@ -25,13 +25,13 @@
       "id": "031c7b4b9757ed4bb7686fbf7050c3ef1671e7a509d8e8b84eb5f3649a34f0e3",
       "firstSeenAt": "2026-12-29T21:55:20.538Z",
       "firstReason": "http_403",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
+      "status": "barreira",
+      "decision": "descartado",
+      "closedAt": "2026-12-31T01:53:16.956Z",
       "reason": "http_403",
-      "recoveryAttempts": 2,
-      "attemptedAt": "2026-12-30T12:55:19.463Z",
-      "nextAttemptAt": "2026-12-30T16:55:19.463Z",
+      "recoveryAttempts": 3,
+      "attemptedAt": "2026-12-31T01:50:07.514Z",
+      "nextAttemptAt": null,
       "reading": null
     },
     {
@@ -69,12 +69,12 @@
       "id": "03a4b60aaa0c1d79762c41db4d383e3d3692d533ed3fb7926ac604b1c197e01d",
       "firstSeenAt": "2026-12-30T20:21:17.763Z",
       "firstReason": "adiado",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
-      "reason": "adiado",
-      "recoveryAttempts": 0,
-      "attemptedAt": null,
+      "status": "barreira",
+      "decision": "descartado",
+      "closedAt": "2026-12-31T01:53:16.956Z",
+      "reason": "limite_documento",
+      "recoveryAttempts": 1,
+      "attemptedAt": "2026-12-31T01:50:08.323Z",
       "nextAttemptAt": null,
       "reading": null
     },
@@ -170,13 +170,13 @@
       "id": "27261878d7b8ba22117398bbca1519407a67a6891733b221a9719fa050f04c33",
       "firstSeenAt": "2026-12-29T21:55:20.538Z",
       "firstReason": "http_403",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
+      "status": "barreira",
+      "decision": "descartado",
+      "closedAt": "2026-12-31T01:53:16.956Z",
       "reason": "http_403",
-      "recoveryAttempts": 2,
-      "attemptedAt": "2026-12-30T12:55:19.560Z",
-      "nextAttemptAt": "2026-12-30T16:55:19.560Z",
+      "recoveryAttempts": 3,
+      "attemptedAt": "2026-12-31T01:50:08.102Z",
+      "nextAttemptAt": null,
       "reading": null
     },
     {
@@ -308,6 +308,19 @@
       "reason": "http_429",
       "recoveryAttempts": 5,
       "attemptedAt": "2026-12-25T16:39:15.619Z",
+      "nextAttemptAt": null,
+      "reading": null
+    },
+    {
+      "id": "5011512029607a8f8fb15b6010304f3e04d4baefbb35b2e9a93a3db9f6a0d4a1",
+      "firstSeenAt": "2026-12-31T01:49:37.895Z",
+      "firstReason": "adiado",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "adiado",
+      "recoveryAttempts": 0,
+      "attemptedAt": null,
       "nextAttemptAt": null,
       "reading": null
     },
@@ -634,31 +647,31 @@
     }
   ],
   "summary": {
-    "newPending": 7,
-    "priorWaiting": 6,
+    "newPending": 1,
+    "priorWaiting": 13,
     "recoveredSinceLast": 0,
     "after429": 0,
     "integrityWarnings": 0,
-    "waiting": 13,
-    "older24": 0,
+    "waiting": 11,
+    "older24": 4,
     "older48": 0,
-    "barriers": 16,
+    "barriers": 19,
     "recovered": 14,
     "windows": [
       {
         "hours": 24,
-        "due": 24,
-        "recovered": 7,
-        "outside": 17,
-        "tooEarly": 19,
-        "percent": 29.2
+        "due": 35,
+        "recovered": 8,
+        "outside": 27,
+        "tooEarly": 9,
+        "percent": 22.9
       },
       {
         "hours": 48,
         "due": 22,
         "recovered": 9,
         "outside": 13,
-        "tooEarly": 21,
+        "tooEarly": 22,
         "percent": 40.9
       }
     ]
