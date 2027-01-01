@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "at": "2027-01-01T00:41:44.629Z",
-  "runId": "53062276611",
+  "at": "2027-01-01T08:24:09.230Z",
+  "runId": "53111455158",
   "records": [
     {
       "id": "028cbc41dc5325b47ad60309dca833d1d18a0af6f9736f05c2aae8e0f39cd143",
@@ -414,10 +414,10 @@
       "status": "aguardando",
       "decision": "processando",
       "closedAt": null,
-      "reason": "adiado",
-      "recoveryAttempts": 0,
-      "attemptedAt": null,
-      "nextAttemptAt": null,
+      "reason": "http_403",
+      "recoveryAttempts": 1,
+      "attemptedAt": "2027-01-01T08:20:32.586Z",
+      "nextAttemptAt": "2027-01-01T10:20:32.586Z",
       "reading": null
     },
     {
@@ -565,9 +565,9 @@
       "decision": "processando",
       "closedAt": null,
       "reason": "http_403",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2027-01-01T00:37:20.343Z",
-      "nextAttemptAt": "2027-01-01T02:37:20.343Z",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2027-01-01T08:20:32.847Z",
+      "nextAttemptAt": "2027-01-01T12:20:32.847Z",
       "reading": null
     },
     {
@@ -577,10 +577,10 @@
       "status": "aguardando",
       "decision": "processando",
       "closedAt": null,
-      "reason": "adiado",
-      "recoveryAttempts": 0,
-      "attemptedAt": null,
-      "nextAttemptAt": null,
+      "reason": "outra_falha",
+      "recoveryAttempts": 1,
+      "attemptedAt": "2027-01-01T08:20:33.063Z",
+      "nextAttemptAt": "2027-01-01T10:20:33.063Z",
       "reading": null
     },
     {
@@ -655,10 +655,10 @@
       "status": "aguardando",
       "decision": "processando",
       "closedAt": null,
-      "reason": "adiado",
-      "recoveryAttempts": 0,
-      "attemptedAt": null,
-      "nextAttemptAt": null,
+      "reason": "http_403",
+      "recoveryAttempts": 1,
+      "attemptedAt": "2027-01-01T08:20:33.595Z",
+      "nextAttemptAt": "2027-01-01T10:20:33.595Z",
       "reading": null
     },
     {
@@ -758,6 +758,19 @@
       "reading": null
     },
     {
+      "id": "e49aee27b3ce76c380e36c68a336a4868d2f4cf43d80d497c13054914c84f07c",
+      "firstSeenAt": "2027-01-01T08:20:00.315Z",
+      "firstReason": "outra_falha",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "outra_falha",
+      "recoveryAttempts": 1,
+      "attemptedAt": "2027-01-01T08:20:32.886Z",
+      "nextAttemptAt": "2027-01-01T10:20:32.886Z",
+      "reading": null
+    },
+    {
       "id": "edd6120ba3d30b965ef01f63d6f9202fc9911a293ed702cb888afedbc1b47e50",
       "firstSeenAt": "2026-12-30T20:21:17.763Z",
       "firstReason": "adiado",
@@ -791,11 +804,11 @@
   ],
   "summary": {
     "newPending": 1,
-    "priorWaiting": 14,
+    "priorWaiting": 13,
     "recoveredSinceLast": 0,
     "after429": 0,
     "integrityWarnings": 0,
-    "waiting": 13,
+    "waiting": 14,
     "older24": 3,
     "older48": 1,
     "barriers": 28,
@@ -803,19 +816,19 @@
     "windows": [
       {
         "hours": 24,
-        "due": 43,
+        "due": 44,
         "recovered": 9,
-        "outside": 34,
+        "outside": 35,
         "tooEarly": 12,
-        "percent": 20.9
+        "percent": 20.5
       },
       {
         "hours": 48,
-        "due": 35,
-        "recovered": 12,
+        "due": 36,
+        "recovered": 13,
         "outside": 23,
         "tooEarly": 20,
-        "percent": 34.3
+        "percent": 36.1
       }
     ]
   },
