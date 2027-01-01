@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "at": "2026-12-31T18:55:41.676Z",
-  "runId": "53018869788",
+  "at": "2027-01-01T00:41:44.629Z",
+  "runId": "53062276611",
   "records": [
     {
       "id": "028cbc41dc5325b47ad60309dca833d1d18a0af6f9736f05c2aae8e0f39cd143",
@@ -183,13 +183,13 @@
       "id": "2d1106e522cf587cbb0b63cecc12de49a60fcf8754dee3bef5f34b44c1fea3c8",
       "firstSeenAt": "2026-12-31T10:55:35.787Z",
       "firstReason": "http_403",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
+      "status": "barreira",
+      "decision": "descartado",
+      "closedAt": "2027-01-01T00:41:44.629Z",
       "reason": "http_403",
-      "recoveryAttempts": 2,
-      "attemptedAt": "2026-12-31T14:57:38.060Z",
-      "nextAttemptAt": "2026-12-31T18:57:38.060Z",
+      "recoveryAttempts": 3,
+      "attemptedAt": "2027-01-01T00:37:18.659Z",
+      "nextAttemptAt": null,
       "reading": null
     },
     {
@@ -344,10 +344,10 @@
       "status": "aguardando",
       "decision": "processando",
       "closedAt": null,
-      "reason": "adiado",
-      "recoveryAttempts": 0,
-      "attemptedAt": null,
-      "nextAttemptAt": null,
+      "reason": "http_403",
+      "recoveryAttempts": 1,
+      "attemptedAt": "2027-01-01T00:37:20.835Z",
+      "nextAttemptAt": "2027-01-01T02:37:20.835Z",
       "reading": null
     },
     {
@@ -402,9 +402,9 @@
       "decision": "processando",
       "closedAt": null,
       "reason": "http_403",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2026-12-31T10:56:17.997Z",
-      "nextAttemptAt": "2026-12-31T12:56:17.997Z",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2027-01-01T00:37:20.525Z",
+      "nextAttemptAt": "2027-01-01T04:37:20.525Z",
       "reading": null
     },
     {
@@ -558,6 +558,19 @@
       "reading": null
     },
     {
+      "id": "a2a51ba5eec0c1ee30e044b5abf74ca6b790b9e0db576869c710525cf10af165",
+      "firstSeenAt": "2027-01-01T00:36:41.205Z",
+      "firstReason": "http_403",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "http_403",
+      "recoveryAttempts": 1,
+      "attemptedAt": "2027-01-01T00:37:20.343Z",
+      "nextAttemptAt": "2027-01-01T02:37:20.343Z",
+      "reading": null
+    },
+    {
       "id": "af7d33c5118653a66d1cbd17a091b8adf9b3adad4512e385d9bbb8ecdc2c5d47",
       "firstSeenAt": "2026-12-31T18:50:43.081Z",
       "firstReason": "adiado",
@@ -587,13 +600,13 @@
       "id": "bc3333e78d9dada9620b2881a177e84ff27fe51a21bd0cda2e17bde732c54e3e",
       "firstSeenAt": "2026-12-29T21:55:20.538Z",
       "firstReason": "adiado",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
+      "status": "barreira",
+      "decision": "descartado",
+      "closedAt": "2027-01-01T00:41:44.629Z",
       "reason": "http_403",
-      "recoveryAttempts": 2,
-      "attemptedAt": "2026-12-30T20:21:53.226Z",
-      "nextAttemptAt": "2026-12-31T00:21:53.226Z",
+      "recoveryAttempts": 3,
+      "attemptedAt": "2027-01-01T00:37:17.957Z",
+      "nextAttemptAt": null,
       "reading": null
     },
     {
@@ -777,32 +790,32 @@
     }
   ],
   "summary": {
-    "newPending": 6,
-    "priorWaiting": 10,
+    "newPending": 1,
+    "priorWaiting": 14,
     "recoveredSinceLast": 0,
     "after429": 0,
     "integrityWarnings": 0,
-    "waiting": 14,
-    "older24": 2,
-    "older48": 0,
-    "barriers": 26,
+    "waiting": 13,
+    "older24": 3,
+    "older48": 1,
+    "barriers": 28,
     "recovered": 14,
     "windows": [
       {
         "hours": 24,
-        "due": 36,
+        "due": 43,
         "recovered": 9,
-        "outside": 27,
-        "tooEarly": 18,
-        "percent": 25
+        "outside": 34,
+        "tooEarly": 12,
+        "percent": 20.9
       },
       {
         "hours": 48,
-        "due": 24,
-        "recovered": 11,
-        "outside": 13,
-        "tooEarly": 30,
-        "percent": 45.8
+        "due": 35,
+        "recovered": 12,
+        "outside": 23,
+        "tooEarly": 20,
+        "percent": 34.3
       }
     ]
   },
