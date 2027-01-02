@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "at": "2027-01-02T00:54:54.191Z",
-  "runId": "53224372319",
+  "at": "2027-01-02T07:56:24.949Z",
+  "runId": "53267640533",
   "records": [
     {
       "id": "028cbc41dc5325b47ad60309dca833d1d18a0af6f9736f05c2aae8e0f39cd143",
@@ -95,6 +95,19 @@
         "reader": "pdf_paginas_ocr_seletivo"
       },
       "elapsedMinutes": 2560
+    },
+    {
+      "id": "12f617feafadd22f9e3ab5cc1e5bd2f62eabd40f1bb415e3ce7754ae28bc93bd",
+      "firstSeenAt": "2027-01-02T07:51:19.398Z",
+      "firstReason": "http_403",
+      "status": "aguardando",
+      "decision": "processando",
+      "closedAt": null,
+      "reason": "http_403",
+      "recoveryAttempts": 1,
+      "attemptedAt": "2027-01-02T07:51:58.150Z",
+      "nextAttemptAt": "2027-01-02T09:51:58.150Z",
+      "reading": null
     },
     {
       "id": "1369f5632227d7b4ad33d72b6c1e78f9005c43327559c0dbbd1f1b1df96263bc",
@@ -411,13 +424,13 @@
       "id": "6a66406c1680154e36c2357120b8a6aa28bcb1ecabb06e2c5206d0fd58ad407c",
       "firstSeenAt": "2026-12-31T18:50:43.081Z",
       "firstReason": "adiado",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
+      "status": "barreira",
+      "decision": "descartado",
+      "closedAt": "2027-01-02T07:56:24.949Z",
       "reason": "http_403",
-      "recoveryAttempts": 2,
-      "attemptedAt": "2027-01-01T17:30:48.730Z",
-      "nextAttemptAt": "2027-01-01T21:30:48.730Z",
+      "recoveryAttempts": 3,
+      "attemptedAt": "2027-01-02T07:51:57.597Z",
+      "nextAttemptAt": null,
       "reading": null
     },
     {
@@ -578,9 +591,9 @@
       "decision": "processando",
       "closedAt": null,
       "reason": "outra_falha",
-      "recoveryAttempts": 2,
-      "attemptedAt": "2027-01-01T17:30:48.830Z",
-      "nextAttemptAt": "2027-01-01T21:30:48.830Z",
+      "recoveryAttempts": 3,
+      "attemptedAt": "2027-01-02T07:51:58.426Z",
+      "nextAttemptAt": "2027-01-02T15:51:58.426Z",
       "reading": null
     },
     {
@@ -652,13 +665,13 @@
       "id": "c8d46782ffa68351382dba110c1ebd539349ef91347d44e22ffb82363162246f",
       "firstSeenAt": "2026-12-31T18:50:43.081Z",
       "firstReason": "adiado",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
+      "status": "barreira",
+      "decision": "descartado",
+      "closedAt": "2027-01-02T07:56:24.949Z",
       "reason": "http_403",
-      "recoveryAttempts": 2,
-      "attemptedAt": "2027-01-02T00:50:36.068Z",
-      "nextAttemptAt": "2027-01-02T04:50:36.068Z",
+      "recoveryAttempts": 3,
+      "attemptedAt": "2027-01-02T07:51:59.150Z",
+      "nextAttemptAt": null,
       "reading": null
     },
     {
@@ -816,15 +829,15 @@
     }
   ],
   "summary": {
-    "newPending": 0,
-    "priorWaiting": 12,
+    "newPending": 1,
+    "priorWaiting": 10,
     "recoveredSinceLast": 0,
     "after429": 0,
     "integrityWarnings": 0,
-    "waiting": 10,
-    "older24": 8,
+    "waiting": 9,
+    "older24": 6,
     "older48": 1,
-    "barriers": 33,
+    "barriers": 35,
     "recovered": 14,
     "windows": [
       {
@@ -832,16 +845,16 @@
         "due": 55,
         "recovered": 9,
         "outside": 46,
-        "tooEarly": 2,
+        "tooEarly": 3,
         "percent": 16.4
       },
       {
         "hours": 48,
-        "due": 43,
+        "due": 44,
         "recovered": 13,
-        "outside": 30,
+        "outside": 31,
         "tooEarly": 14,
-        "percent": 30.2
+        "percent": 29.5
       }
     ]
   },
