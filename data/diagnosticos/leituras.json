@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "at": "2027-01-01T17:35:11.425Z",
-  "runId": "53172425751",
+  "at": "2027-01-02T00:54:54.191Z",
+  "runId": "53224372319",
   "records": [
     {
       "id": "028cbc41dc5325b47ad60309dca833d1d18a0af6f9736f05c2aae8e0f39cd143",
@@ -341,13 +341,13 @@
       "id": "57a8ec72b3de4123d8cb710d26cfdb75a4c597f6cb320eaaab421a1b4bc3ca66",
       "firstSeenAt": "2026-12-31T18:50:43.081Z",
       "firstReason": "adiado",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
+      "status": "barreira",
+      "decision": "descartado",
+      "closedAt": "2027-01-02T00:54:54.191Z",
       "reason": "http_403",
-      "recoveryAttempts": 2,
-      "attemptedAt": "2027-01-01T17:30:48.308Z",
-      "nextAttemptAt": "2027-01-01T21:30:48.308Z",
+      "recoveryAttempts": 3,
+      "attemptedAt": "2027-01-02T00:50:36.801Z",
+      "nextAttemptAt": null,
       "reading": null
     },
     {
@@ -656,9 +656,9 @@
       "decision": "processando",
       "closedAt": null,
       "reason": "http_403",
-      "recoveryAttempts": 1,
-      "attemptedAt": "2027-01-01T08:20:33.595Z",
-      "nextAttemptAt": "2027-01-01T10:20:33.595Z",
+      "recoveryAttempts": 2,
+      "attemptedAt": "2027-01-02T00:50:36.068Z",
+      "nextAttemptAt": "2027-01-02T04:50:36.068Z",
       "reading": null
     },
     {
@@ -774,13 +774,13 @@
       "id": "edd6120ba3d30b965ef01f63d6f9202fc9911a293ed702cb888afedbc1b47e50",
       "firstSeenAt": "2026-12-30T20:21:17.763Z",
       "firstReason": "adiado",
-      "status": "aguardando",
-      "decision": "processando",
-      "closedAt": null,
+      "status": "barreira",
+      "decision": "descartado",
+      "closedAt": "2027-01-02T00:54:54.191Z",
       "reason": "http_403",
-      "recoveryAttempts": 2,
-      "attemptedAt": "2027-01-01T15:22:03.537Z",
-      "nextAttemptAt": "2027-01-01T19:22:03.537Z",
+      "recoveryAttempts": 3,
+      "attemptedAt": "2027-01-02T00:50:36.615Z",
+      "nextAttemptAt": null,
       "reading": null
     },
     {
@@ -816,32 +816,32 @@
     }
   ],
   "summary": {
-    "newPending": 1,
-    "priorWaiting": 11,
+    "newPending": 0,
+    "priorWaiting": 12,
     "recoveredSinceLast": 0,
     "after429": 0,
     "integrityWarnings": 0,
-    "waiting": 12,
-    "older24": 5,
+    "waiting": 10,
+    "older24": 8,
     "older48": 1,
-    "barriers": 31,
+    "barriers": 33,
     "recovered": 14,
     "windows": [
       {
         "hours": 24,
-        "due": 48,
+        "due": 55,
         "recovered": 9,
-        "outside": 39,
-        "tooEarly": 9,
-        "percent": 18.8
+        "outside": 46,
+        "tooEarly": 2,
+        "percent": 16.4
       },
       {
         "hours": 48,
-        "due": 36,
+        "due": 43,
         "recovered": 13,
-        "outside": 23,
-        "tooEarly": 21,
-        "percent": 36.1
+        "outside": 30,
+        "tooEarly": 14,
+        "percent": 30.2
       }
     ]
   },
